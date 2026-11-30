@@ -236,7 +236,7 @@ export default async function AthleteDetailPage({
           </div>
         </details>
 
-        {trackKey === "phase0" && <Phase0Days week={week} audience={athlete.name} />}
+        {trackKey === "phase0" && <Phase0Days week={week} audience={athlete.name} position={athlete.position ?? null} />}
 
         {!isTestPeriod(period) && planDays.length > 0 && (
           <details className="bg-surface border border-line rounded-xl">

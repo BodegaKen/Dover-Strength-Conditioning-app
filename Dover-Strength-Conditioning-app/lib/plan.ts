@@ -27,10 +27,9 @@ export type PlanSection = "warmup" | "main" | "accessory" | "finisher";
 
 export const BACKOFF_BASE = 100; // back-off sets are stored as setNumber 101, 102...
 
-// Deadlift alternates with Romanian Deadlift "every other week" in both
-// phases but the written program doesn't say which weeks. Assumption: the
-// first training week of each phase is the conventional deadlift (the lift
-// that was tested), so conventional on even week numbers, RDL on odd ones.
+// Deadlift alternates with Romanian Deadlift every other week in Phases 1 and 2,
+// as the written program states: conventional deadlift on even week numbers
+// (so each phase's first training week, Week 2, is the tested lift), RDL on odd ones.
 export const RDL_ON_ODD_WEEKS = true;
 
 export type PlanExercise = {

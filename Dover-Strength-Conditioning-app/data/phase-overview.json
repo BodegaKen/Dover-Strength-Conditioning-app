@@ -21,7 +21,7 @@
    ],
    "keyDates": [
     "Prep sessions run Mon Nov 30 - Fri Dec 11 (eight sessions), on the Phase 1 day layout.",
-    "Testing Week opens Mon Dec 14. Each lift is tested after the coach signs off technique; missing Prep sessions alone does not stop a test."
+    "Testing Week opens Mon Dec 14."
    ],
    "weeksTitle": "A typical prep week",
    "weeks": [
@@ -34,7 +34,7 @@
        "title": "Squat",
        "lines": [
         "Warm-up",
-        "Back squat: Week 6 empty bar, then 2x5 at RPE 4-5; Week 7 3x5 at RPE 5-6",
+        "Back squat: Week 6 build up to 2x5 at RPE 4-5 (limit 135 lb); Week 7 warm-up sets, then 3x5 at your Week 6 weight + 10 lb (max +20)",
         "Day A circuit (light), shoulder finisher"
        ]
       },
@@ -44,7 +44,7 @@
        "title": "Hinge",
        "lines": [
         "Warm-up",
-        "Deadlift: Week 6 light technique load, then 2x5 at RPE 4-5; Week 7 3x5 at RPE 5-6",
+        "Deadlift: Week 6 build up to 2x5 at RPE 4-5 (limit 135 lb); Week 7 warm-up sets, then 3x5 at your Week 6 weight + 10 lb (max +20)",
         "Day B circuit (light), shoulder finisher"
        ]
       },
@@ -60,7 +60,7 @@
        "title": "Push",
        "lines": [
         "Warm-up",
-        "Bench press: Week 6 empty bar, then 2x5 at RPE 4-5; Week 7 3x5 at RPE 5-6",
+        "Bench press: Week 6 build up to 2x5 at RPE 4-5 (limit 95 lb); Week 7 warm-up sets, then 3x5 at your Week 6 weight + 5-10 lb (max +10)",
         "Day C circuit (light), shoulder finisher"
        ]
       },
@@ -70,7 +70,7 @@
        "title": "Pull",
        "lines": [
         "Warm-up",
-        "Pull-ups (easy reps) and overhead press: Week 6 empty bar, then 2x5 at RPE 4-5; Week 7 3x5 at RPE 5-6",
+        "Pull-ups (easy reps) and overhead press: Week 6 build up to 2x5 at RPE 4-5 (limit 95 lb); Week 7 warm-up sets, then 3x5 at your Week 6 weight + 5-10 lb (max +10)",
         "Day D circuit (light), shoulder finisher"
        ]
       }
@@ -79,8 +79,8 @@
    ],
    "progression": [
     "Weeks 1-5 (Oct 26 - Nov 29, recovery): no training, nothing expected.",
-    "Prep Week 1 (Nov 30 - Dec 4): the Phase 1 week at light loads: empty bar first, then 2x5 at RPE 4-5, circuits 1-2 rounds.",
-    "Prep Week 2 (Dec 7 - Dec 11): same days and lifts, 3x5 at RPE 5-6, one circuit round. Each lift's last Prep session is one week before its test."
+    "Prep Week 1 (Nov 30 - Dec 4): the Phase 1 week at light loads: empty bar first, then build up to 2x5 at RPE 4-5 (limit 135 lb squat and deadlift, 95 lb bench and overhead press), circuits 1-2 rounds. Write your weights down.",
+    "Prep Week 2 (Dec 7 - Dec 11): same days and lifts, warm-up sets off your Week 1 weight, then 3x5 at RPE 5-6 (+10 lb squat and deadlift, +5-10 lb bench and overhead press), one circuit round; skill positions swap one circuit station for box jumps. Each lift's last Prep session is 4 to 9 days before its test."
    ]
   },
   "1": {
@@ -263,7 +263,7 @@
     }
    ],
    "keyDates": [
-    "Test Week: Monday speed test (bodyweight, 10m/20m, 40-yard), Tuesday 300-yard shuttle, Wednesday first Day D (upper body only), Thursday makeups and buffer (the shuttle for an athlete who has not done a sprint runway, first-timers included, if the coach clears him, otherwise his first shuttle is Week 2's Thursday). Friday Jun 25 is a last resort only.",
+    "Test Week: Monday speed test (bodyweight, 10m/20m, 40-yard), Tuesday 300-yard shuttle, Wednesday first Day D (upper body only), Thursday makeups and buffer. Some athletes run their first shuttle Thursday or in Week 2 instead of Tuesday; your coach tells you which. Friday Jun 25 is a last resort only.",
     "Retest Week (Jul 26-29): Monday speed retest and Tuesday 300-yard shuttle retest, same protocol and same timers as Test Week; Wednesday an upper-body-only lift (2 x 5 at about 75%, no Squat, Deadlift or 5RM tests); Thursday makeups and buffer. Friday Jul 30 is a last resort only for a shuttle retest that could not run Thursday.",
     "No Nordic in Test Week or the Retest Week; the last Nordic is Thu Jul 22. No sled, plyometrics or SIT in the Retest Week. Hand timing: read group changes, and treat an individual change under about 0.15 s as noise (a coach-set rule of thumb).",
     "Sled load by week: 50-60% bodyweight (Week 2), 80-90% (Week 3), 90-100% technique-gated (Weeks 4-5). One sled session a week.",
@@ -292,7 +292,7 @@
        "title": "300-yard shuttle",
        "lines": [
         "NMT warm-up",
-        "One timed 300-yard shuttle (an athlete without a completed runway, first-timers included, runs it Thursday if the coach clears him; otherwise it waits for Week 2's Day C)",
+        "One timed 300-yard shuttle (some athletes run it Thursday or in Week 2 instead; your coach tells you which)",
         "No lifting today",
         "Then 7v7"
        ]
@@ -313,8 +313,8 @@
        "kind": "light",
        "title": "Makeups and buffer",
        "lines": [
-        "Shuttle for first-timers without a completed runway and for returning athletes who missed the Bridge, if the coach clears them (otherwise first shuttle is Week 2 Day C); heat or illness reschedule",
-        "Optional light upper/core block if nothing to make up",
+        "Shuttle for athletes your coach names; heat or illness reschedule",
+        "Light upper/core block if nothing to make up",
         "Then offense install"
        ]
       },

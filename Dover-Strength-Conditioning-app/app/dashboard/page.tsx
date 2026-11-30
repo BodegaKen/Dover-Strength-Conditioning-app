@@ -176,7 +176,7 @@ export default async function DashboardPage() {
         </div>
 
         {trackKey === "phase0" ? (
-          <Phase0Days week={week} />
+          <Phase0Days week={week} position={user.position ?? null} />
         ) : testWeek ? (
           <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-4">
             {testGroups.map((group) => (

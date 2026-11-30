@@ -8,7 +8,7 @@
 export const CALENDAR_PDF = {
   coachHref: "/coach/lifting-calendar-2026-27.pdf",
   playerHref: "/files/lifting-calendar-2026-27-athletes.pdf",
-  updated: "Nov 21, 2026",
+  updated: "Nov 30, 2026",
   prepDatesCurrent: true,
   playerVisible: true,
 };

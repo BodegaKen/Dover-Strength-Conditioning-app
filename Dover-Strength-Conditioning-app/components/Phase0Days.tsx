@@ -2,8 +2,8 @@ import { phase0Week } from "@/lib/phase0";
 
 // Display-only Phase 0 week: one collapsible card per session day, laid out like the Phase 1 day cards
 // (sections with the exercises listed) but with nothing to log.
-export default function Phase0Days({ week, audience }: { week: number; audience?: string }) {
-  const w = phase0Week(week);
+export default function Phase0Days({ week, audience, position }: { week: number; audience?: string; position?: string | null }) {
+  const w = phase0Week(week, position);
   if (!w) return null;
   const today = new Date().toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
 
