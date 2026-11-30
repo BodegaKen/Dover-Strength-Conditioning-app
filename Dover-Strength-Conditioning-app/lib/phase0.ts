@@ -73,7 +73,7 @@ const CIRCUIT_A = (r: string, lane: Lane = "NONE") => circuit(r, [
   { name: "Dumbbell bench press", detail: LIGHT },
   { name: "Cable row", detail: LIGHT },
   { name: "Plank", detail: "20-30 sec" },
-  lower(lane, { name: "Calf raise", detail: LIGHT }),
+  lower(lane, { name: "Bodyweight calf raise", detail: LIGHT }),
 ]);
 const CIRCUIT_B = (r: string, lane: Lane = "NONE") => circuit(r, [
   { name: "Dumbbell overhead press", detail: LIGHT },
@@ -82,14 +82,14 @@ const CIRCUIT_B = (r: string, lane: Lane = "NONE") => circuit(r, [
   { name: "Band Pallof press", detail: "8-10 reps per side" },
 ]);
 const CIRCUIT_C = (r: string, lane: Lane = "NONE") => circuit(r, [
-  { name: "Goblet squat", detail: LIGHT },
+  { name: "Goblet squat (light dumbbell)", detail: LIGHT },
   { name: "Dumbbell row", detail: LIGHT },
-  lower(lane, { name: "Walking lunge", detail: "8-10 reps per leg" }),
+  lower(lane, { name: "Bodyweight walking lunge", detail: "8-10 reps per leg" }),
   { name: "Hanging knee raise", detail: "10 reps (reverse crunch if no bar is free)" },
 ]);
 const CIRCUIT_D = (r: string, lane: Lane = "NONE") => circuit(r, [
-  { name: "Single-leg Romanian deadlift", detail: "8-10 reps per leg" },
-  lower(lane, { name: "Step-up", detail: "8-10 reps per leg" }),
+  { name: "Bodyweight single-leg Romanian deadlift", detail: "8-10 reps per leg" },
+  lower(lane, { name: "Bodyweight step-up", detail: "8-10 reps per leg" }),
   { name: "Cable woodchopper", detail: "8-10 reps per side" },
 ]);
 const SHOULDER: Phase0Block = {

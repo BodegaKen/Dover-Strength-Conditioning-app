@@ -188,12 +188,12 @@ function accessories(ctx: SessionCtx): PlanExercise[] {
             w("acc_db_bench", "Dumbbell Bench Press", "12-15"),
             w("acc_cable_row", "Cable Row", "12-15"),
             mk({ lift: "acc_plank", label: "Plank / Core", section: "accessory", entry: "time", sets: 3, reps: "30-45", unit: "sec" }),
-            swap ? jumpStation() : w("acc_calf_raise", "Calf Raise", "12-15", { allowBodyweight: true }),
+            swap ? jumpStation() : w("acc_calf_raise", "Dumbbell Calf Raise", "12-15", { allowBodyweight: true }),
           ]
         : [
-            w("acc_split_squat", "Split Squat", "10-12", { unit: "per leg", allowBodyweight: true, note: "COD / deceleration" }),
+            w("acc_split_squat", "Dumbbell Split Squat", "10-12", { unit: "per leg", allowBodyweight: true, note: "COD / deceleration" }),
             mk({ lift: "acc_plank", label: "Plank / Core", section: "accessory", entry: "time", sets: 3, reps: "30-45", unit: "sec" }),
-            w("acc_calf_raise", "Calf Raise", "12-15", { allowBodyweight: true }),
+            w("acc_calf_raise", "Dumbbell Calf Raise", "12-15", { allowBodyweight: true }),
           ];
     case "B":
       return p1
@@ -210,26 +210,26 @@ function accessories(ctx: SessionCtx): PlanExercise[] {
             r("acc_pullup_band", "Pull-up or Band-Assisted Pull-up", "8-12", {
               note: "Same band-tension method as Phase 1: stop ~2-3 clean reps short of failure.",
             }),
-            w("acc_lateral_lunge", "Lateral Lunge", "10-12", { unit: "per leg", allowBodyweight: true, note: "COD" }),
+            w("acc_lateral_lunge", "Dumbbell Lateral Lunge", "10-12", { unit: "per leg", allowBodyweight: true, note: "COD" }),
             r("acc_pallof", "Band Pallof Press", "10-12", { unit: "per side", note: "Band anchored to a rack." }),
           ];
     case "C":
       return [
         w("acc_front_squat", "Front Squat or Goblet Squat", "12-15", { note: "Lighter, technique-focused." }),
         w("acc_db_row", "Dumbbell Row", "12-15"),
-        swap ? jumpStation() : w("acc_walking_lunge", "Walking Lunge", "10-12", { unit: "per leg", allowBodyweight: true }),
+        swap ? jumpStation() : w("acc_walking_lunge", "Dumbbell Walking Lunge", "10-12", { unit: "per leg", allowBodyweight: true }),
         r("acc_knee_raise", "Hanging Knee Raise", "10-15", { note: "Reverse Crunch on the floor if there's no bar free." }),
       ];
     case "D":
       return p1
         ? [
-            w("acc_sl_rdl", "Single-leg Romanian Deadlift", "10-12", { unit: "per leg", allowBodyweight: true }),
-            swap ? jumpStation() : w("acc_step_up", "Step-up", "10-12", { unit: "per leg", allowBodyweight: true }),
+            w("acc_sl_rdl", "Dumbbell Single-leg Romanian Deadlift", "10-12", { unit: "per leg", allowBodyweight: true }),
+            swap ? jumpStation() : w("acc_step_up", "Dumbbell Step-up", "10-12", { unit: "per leg", allowBodyweight: true }),
             w("acc_woodchop", "Cable Woodchopper", "10-12", { unit: "per side", note: "Band woodchopper anchored to a rack works too." }),
           ]
         : [
-            w("acc_sl_rdl", "Single-leg Romanian Deadlift", "10-12", { unit: "per leg", allowBodyweight: true }),
-            w("acc_step_up", "Step-up", "10-12", { unit: "per leg", allowBodyweight: true }),
+            w("acc_sl_rdl", "Dumbbell Single-leg Romanian Deadlift", "10-12", { unit: "per leg", allowBodyweight: true }),
+            w("acc_step_up", "Dumbbell Step-up", "10-12", { unit: "per leg", allowBodyweight: true }),
             mk({ lift: "acc_side_plank", label: "Side Plank", section: "accessory", entry: "time", sets: 3, reps: "30-45", unit: "sec per side" }),
           ];
     default:
@@ -298,19 +298,19 @@ export const ITEM_LABEL: Record<string, string> = {
   acc_db_bench: "Dumbbell Bench Press",
   acc_cable_row: "Cable Row",
   acc_plank: "Plank / Core",
-  acc_calf_raise: "Calf Raise",
-  acc_split_squat: "Split Squat",
+  acc_calf_raise: "DB Calf Raise",
+  acc_split_squat: "DB Split Squat",
   acc_db_ohp: "Dumbbell Overhead Press",
   acc_pullup_band: "Pull-up / Band-Assisted",
   acc_leg_press: "Leg Press",
   acc_pallof: "Band Pallof Press",
-  acc_lateral_lunge: "Lateral Lunge",
+  acc_lateral_lunge: "DB Lateral Lunge",
   acc_front_squat: "Front / Goblet Squat",
   acc_db_row: "Dumbbell Row",
-  acc_walking_lunge: "Walking Lunge",
+  acc_walking_lunge: "DB Walking Lunge",
   acc_knee_raise: "Hanging Knee Raise",
-  acc_sl_rdl: "Single-leg RDL",
-  acc_step_up: "Step-up",
+  acc_sl_rdl: "DB Single-leg RDL",
+  acc_step_up: "DB Step-up",
   acc_woodchop: "Cable Woodchopper",
   acc_side_plank: "Side Plank",
   pl_jump_squat: "Trap Bar Jump Squat",

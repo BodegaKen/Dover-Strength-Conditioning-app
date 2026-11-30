@@ -64,8 +64,8 @@
        "mainLift": false
       },
       {
-       "item": "Calf Raise",
-       "primary": "Dumbbells (optional)",
+       "item": "Dumbbell Calf Raise",
+       "primary": "Dumbbells",
        "swap": "Bodyweight Calf Raise, paused at the top",
        "mainLift": false
       },
@@ -106,14 +106,14 @@
        "mainLift": false
       },
       {
-       "item": "Single-leg Romanian Deadlift",
-       "primary": "Dumbbell (optional)",
+       "item": "Dumbbell Single-leg Romanian Deadlift",
+       "primary": "Dumbbell",
        "swap": "Bodyweight single-leg RDL",
        "mainLift": false
       },
       {
-       "item": "Step-up",
-       "primary": "Plyo box or bench",
+       "item": "Dumbbell Step-up",
+       "primary": "Plyo box or bench, dumbbells",
        "swap": "Bottom bleacher step, or any stable platform roughly 12-18 inches",
        "mainLift": false
       },
