@@ -2,8 +2,10 @@
 // coach-run sessions with the actual exercises, laid out like the Phase 1 day cards but with nothing
 // to log (the sessions are optional; attendance is taken on the coach Attendance page).
 // Transcribed from the Pre-Testing Prep wall poster and Program Design section 3.
-// Dates assume the final game is Sunday Oct 25, 2026. Recovery runs Oct 26 - Nov 29; the eight optional
-// Pre-Testing Prep sessions run Mon/Tue/Thu/Fri at 3:30 PM, Nov 30 - Dec 11 (team decision, Nov 2026).
+// Dates assume the final game is Sunday Oct 25, 2026. Recovery runs Oct 26 - Nov 29; the eight
+// Pre-Testing Prep sessions run Mon/Tue/Thu/Fri at 3:30 PM, Nov 30 - Dec 11, laid out like the Phase 1 week
+// (Day A squat Mon, Day B hinge Tue, Day C push Thu, Day D pull + OHP Fri). Rebuilt Nov 30, 2026 (Ken).
+// Athlete-facing text says what and when only: no optional/required wording, no rationale.
 
 export type Phase0Item = { name: string; detail?: string };
 export type Phase0Block = { heading: string; intro?: string; items: Phase0Item[] };
@@ -19,8 +21,8 @@ export type Phase0Week = {
 };
 
 const WARMUP: Phase0Block = {
-  heading: "Warm-up (NMT) - do before everything else",
-  intro: "Trimmed NMT warm-up, about 5 min, every session: Part 2 plus two build-up sprints. Usually run together as a team.",
+  heading: "Warm-up - do before everything else",
+  intro: "About 5 min, every session, usually as a team.",
   items: [
     { name: "Plank hold with alternating shoulder taps", detail: "20-30 sec, 2 sets" },
     { name: "Side plank each side", detail: "20-30 sec, 2 sets" },
@@ -31,28 +33,48 @@ const WARMUP: Phase0Block = {
   ],
 };
 
-const CIRCUIT = (rounds: string, title = "Circuit"): Phase0Block => ({
-  heading: `${title} - ${rounds}`,
-  intro: "Go through the stations in order, then repeat. Technique over speed.",
-  items: [
-    { name: "Bodyweight / goblet-hold squat", detail: "10-12 reps. Technique focus, not load" },
-    { name: "Push-up", detail: "10-12 reps. Regress to knees if needed" },
-    { name: "Bodyweight row or band pull-apart", detail: "10-12 reps. Whichever equipment is free" },
-    { name: "Bodyweight RDL reach", detail: "8-10 reps per side. Hip hinge pattern, no load" },
-    { name: "Plank", detail: "20-30 sec. Front or side" },
-  ],
-});
-
-const EASY_COND = (min: string): Phase0Block => ({
-  heading: "Finisher - easy conditioning",
-  items: [{ name: `${min} of easy-paced conditioning`, detail: "Jog, bike or sled push. Conversational effort, not intervals" }],
-});
-
 const lift = (name: string, sets: string, intensity: string): Phase0Item => ({ name, detail: `${sets}. ${intensity}` });
+
+// Prep days follow the Phase 1 week: Day A squat (Mon), Day B hinge (Tue), Day C push (Thu), Day D pull (Fri).
+const MAIN = (what: string, items: Phase0Item[]): Phase0Block => ({ heading: `Main lift - ${what}`, items });
+const PULLUP = (sets: string): Phase0Item => ({ name: "Pull-up (band-assisted if needed)", detail: `${sets}. Stop with 2-3 clean reps left` });
+const LIGHT = "10-12 reps, light: stop with plenty left";
+const circuit = (rounds: string, items: Phase0Item[]): Phase0Block => ({
+  heading: `Circuit - ${rounds}`,
+  intro: "Go through the stations in order, then repeat if there is a second round.",
+  items,
+});
+const CIRCUIT_A = (r: string) => circuit(r, [
+  { name: "Dumbbell bench press", detail: LIGHT },
+  { name: "Cable row", detail: LIGHT },
+  { name: "Plank", detail: "20-30 sec" },
+  { name: "Calf raise", detail: LIGHT },
+]);
+const CIRCUIT_B = (r: string) => circuit(r, [
+  { name: "Dumbbell overhead press", detail: LIGHT },
+  { name: "Band-assisted pull-up", detail: "5-8 easy reps" },
+  { name: "Leg press", detail: LIGHT },
+  { name: "Band Pallof press", detail: "8-10 reps per side" },
+]);
+const CIRCUIT_C = (r: string) => circuit(r, [
+  { name: "Goblet squat", detail: LIGHT },
+  { name: "Dumbbell row", detail: LIGHT },
+  { name: "Walking lunge", detail: "8-10 reps per leg" },
+  { name: "Hanging knee raise", detail: "10 reps (reverse crunch if no bar is free)" },
+]);
+const CIRCUIT_D = (r: string) => circuit(r, [
+  { name: "Single-leg Romanian deadlift", detail: "8-10 reps per leg" },
+  { name: "Step-up", detail: "8-10 reps per leg" },
+  { name: "Cable woodchopper", detail: "8-10 reps per side" },
+]);
+const SHOULDER: Phase0Block = {
+  heading: "Finisher - shoulders",
+  items: [{ name: "Face pull or band pull-apart", detail: "2 x 15-20, light" }],
+};
 
 const GENERAL_FOOTER = [
   "RPE = effort on a 1-10 scale. 10 = max, no reps left; 8-9 = 1-2 reps left; 6-7 = several reps left; 3-5 = light, technique only. Every barbell touch in Phase 0 stays at RPE 5-6 or below.",
-  "Stop and tell the athletic trainer if anything hurts or feels wrong. A suspected concussion means stop immediately, no same-day return, and no lifting until medical clearance is complete. Coaches don't diagnose or clear anyone.",
+  "Stop and tell the athletic trainer if anything hurts or feels wrong. A suspected concussion means stop immediately, no same-day return, and no lifting until medical clearance is complete.",
 ];
 
 export const PHASE0_WEEKS: Phase0Week[] = [
@@ -88,40 +110,34 @@ export const PHASE0_WEEKS: Phase0Week[] = [
     label: "Week 5 - Recovery",
     dates: "Nov 23 - Nov 29, 2026",
     title: "Active recovery",
-    note: "Last recovery week (Thanksgiving Break Nov 26-27). Pre-Testing Prep sessions start Monday, Nov 30 at 3:30 PM and are optional.",
+    note: "Last recovery week (Thanksgiving Break Nov 26-27). Pre-Testing Prep sessions start Monday, Nov 30 at 3:30 PM.",
     days: [],
   },
   {
     label: "Week 6 - Prep Week 1",
     dates: "Nov 30 - Dec 6, 2026",
-    title: "Reactivation, then the bar comes back",
-    note: "Optional, coach-run, Monday, Tuesday, Thursday and Friday at 3:30 PM, about 30-35 min. Bodyweight first, then the empty bar for technique, then light touches. Attendance does not affect roster status or playing time.",
+    title: "Learn the lifting week",
+    note: "Monday, Tuesday, Thursday and Friday at 3:30 PM, about 35-40 min. Same days and order as the Phase 1 week: warm-up, main lift, short circuit, shoulder finisher. Light: empty bar first, then light sets.",
     days: [
-      { day: "Monday, Nov 30", blocks: [WARMUP, CIRCUIT("2-3 rounds"), EASY_COND("10-12 min")] },
+      {
+        day: "Monday, Nov 30",
+        blocks: [WARMUP, MAIN("Squat", [lift("Back squat", "2x5 empty bar, then 2x5", "RPE 4-5")]), CIRCUIT_A("1-2 rounds"), SHOULDER],
+      },
       {
         day: "Tuesday, Dec 1",
-        blocks: [
-          WARMUP,
-          CIRCUIT("2-3 rounds"),
-          { heading: "Barbell - technique only", items: [lift("Back squat", "2x5", "Empty bar (about 45 lb), RPE 3-4"), lift("Bench press", "2x5", "Empty bar (about 45 lb), RPE 3-4")] },
-          EASY_COND("10 min"),
-        ],
+        blocks: [WARMUP, MAIN("Hinge", [lift("Deadlift", "2x5 with a light technique load (bar on bumper plates), then 2x5", "RPE 4-5")]), CIRCUIT_B("1-2 rounds"), SHOULDER],
       },
       {
         day: "Thursday, Dec 3",
-        blocks: [
-          WARMUP,
-          CIRCUIT("2-3 rounds"),
-          { heading: "Barbell - technique only", items: [lift("Deadlift", "2x5", "Light technique load (bar on bumper plates), RPE 3-4"), lift("Overhead press", "2x5", "Empty bar (about 45 lb), RPE 3-4")] },
-          EASY_COND("10 min"),
-        ],
+        blocks: [WARMUP, MAIN("Push", [lift("Bench press", "2x5 empty bar, then 2x5", "RPE 4-5")]), CIRCUIT_C("1-2 rounds"), SHOULDER],
       },
       {
         day: "Friday, Dec 4",
         blocks: [
           WARMUP,
-          { heading: "Barbell - light touches", items: [lift("Back squat", "2-3x5", "RPE 5-6"), lift("Bench press", "2-3x5", "RPE 5-6")] },
-          CIRCUIT("1-2 rounds, short", "Bodyweight accessory circuit"),
+          MAIN("Pull", [PULLUP("2-3 sets of 3-5 easy reps"), lift("Overhead press", "2x5 empty bar, then 2x5", "RPE 4-5")]),
+          CIRCUIT_D("1-2 rounds"),
+          SHOULDER,
         ],
       },
     ],
@@ -130,37 +146,23 @@ export const PHASE0_WEEKS: Phase0Week[] = [
   {
     label: "Week 7 - Prep Week 2",
     dates: "Dec 7 - Dec 13, 2026",
-    title: "Light touches, then the Testing Week lead-in",
-    note: "Optional, Monday, Tuesday, Thursday and Friday at 3:30 PM. No conditioning this week. Thursday and Friday are the acclimation window before Testing Week: arrive fresh and technically sharp. Testing Week opens Monday, Dec 14.",
+    title: "Same week, a little heavier",
+    note: "Monday, Tuesday, Thursday and Friday at 3:30 PM. Same days and lifts as last week, one round of the circuit. Each lift is tested on the same day next week. Testing Week starts Monday, Dec 14.",
     days: [
-      {
-        day: "Monday, Dec 7",
-        blocks: [
-          WARMUP,
-          { heading: "Barbell - light touches", items: [lift("Deadlift", "2-3x5", "RPE 5-6"), lift("Overhead press", "2-3x5", "RPE 5-6")] },
-          CIRCUIT("1-2 rounds, short", "Bodyweight accessory circuit"),
-        ],
-      },
-      { day: "Tuesday, Dec 8", blocks: [WARMUP, CIRCUIT("2-3 rounds", "Bodyweight circuit (no barbell today)")] },
-      {
-        day: "Thursday, Dec 10",
-        blocks: [
-          WARMUP,
-          { heading: "Barbell - brief movement screen", items: [lift("Back squat", "1-2x5", "RPE 4-5"), lift("Bench press", "1-2x5", "RPE 4-5")] },
-        ],
-      },
+      { day: "Monday, Dec 7", blocks: [WARMUP, MAIN("Squat", [lift("Back squat", "Warm-up sets, then 3x5", "RPE 5-6")]), CIRCUIT_A("1 round"), SHOULDER] },
+      { day: "Tuesday, Dec 8", blocks: [WARMUP, MAIN("Hinge", [lift("Deadlift", "Warm-up sets, then 3x5", "RPE 5-6")]), CIRCUIT_B("1 round"), SHOULDER] },
+      { day: "Thursday, Dec 10", blocks: [WARMUP, MAIN("Push", [lift("Bench press", "Warm-up sets, then 3x5", "RPE 5-6")]), CIRCUIT_C("1 round"), SHOULDER] },
       {
         day: "Friday, Dec 11",
         blocks: [
           WARMUP,
-          { heading: "Barbell - brief movement screen", items: [lift("Deadlift", "1-2x5", "RPE 4-5"), lift("Overhead press", "1-2x5", "RPE 4-5")] },
+          MAIN("Pull", [PULLUP("3 sets of 3-5 easy reps"), lift("Overhead press", "Warm-up sets, then 3x5", "RPE 5-6")]),
+          CIRCUIT_D("1 round"),
+          SHOULDER,
         ],
       },
     ],
-    footer: [
-      "Missed both screen sessions (Thu Dec 10 and Fri Dec 11)? You run the movement screen on your first Testing Week day, and each lift is tested only after your coach signs off your technique on it.",
-      ...GENERAL_FOOTER,
-    ],
+    footer: GENERAL_FOOTER,
   },
 ];
 

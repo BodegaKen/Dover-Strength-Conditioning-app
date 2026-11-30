@@ -99,7 +99,7 @@ export default function MonthCalendar({
                 prefetch={false}
                 scroll={false}
                 style={tint ? { backgroundColor: closed ? "rgba(220, 90, 90, 0.2)" : "rgba(230, 190, 40, 0.25)" } : undefined}
-                title={closed ? "No school" : single ? "Single-session day" : plan && planPhase ? `${planPhase.label}${plan[1] === "o" ? " (optional)" : plan[1] === "t" ? " (test or retest week)" : plan[1] === "c" ? " (only if school is open)" : ""}` : undefined}
+                title={closed ? "No school" : single ? "Single-session day" : plan && planPhase ? `${planPhase.label}${plan[1] === "t" ? " (test or retest week)" : plan[1] === "c" ? " (only if school is open)" : ""}` : undefined}
                 className={`relative aspect-square rounded-md border flex flex-col items-center justify-center text-sm ${
                   isSel
                     ? "border-accent bg-accent text-accent-ink font-bold"
@@ -152,7 +152,7 @@ export default function MonthCalendar({
             {planPhases.length > 0 && (
             <div>
               Bar = scheduled session{planKinds.has("t") ? "; T = test or retest week" : ""}
-              {planKinds.has("o") ? "; dashed bar = optional session" : ""}
+              {planKinds.has("o") ? "; dashed bar = Prep or Bridge session" : ""}
               {planKinds.has("c") ? "; dotted bar = only if school is open that day (emergency make-up day)" : ""}.{showLog ? " Nothing here counts as missed; the green check only comes from what you log." : ""}
             </div>
             )}

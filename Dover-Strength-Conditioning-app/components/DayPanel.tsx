@@ -116,7 +116,7 @@ export default async function DayPanel({ iso, user }: { iso: string; user: DayPa
       const d = w?.days.find((x) => x.day.endsWith(label));
       body = d ? (
         <div className="flex flex-col gap-3">
-          <p className="text-sm text-muted">Optional Pre-Testing Prep session. Display-only: nothing to log here.</p>
+          <p className="text-sm text-muted">Pre-Testing Prep session. Nothing to log.</p>
           {d.blocks.map((b, bi) => (
             <div key={bi} className="flex flex-col gap-1.5">
               <div className="text-xs uppercase tracking-wide font-semibold text-accent">{b.heading}</div>
@@ -207,7 +207,7 @@ export default async function DayPanel({ iso, user }: { iso: string; user: DayPa
         {!heading && planPhase && (
           <div className="text-xs uppercase tracking-wide text-accent font-display font-semibold mt-0.5">
             {planPhase.label}
-            {plan[1] === "o" ? " · optional session" : plan[1] === "c" ? " · only if school is open" : plan[1] === "t" ? " · test or retest week" : ""}
+            {plan[1] === "c" ? " · only if school is open" : plan[1] === "t" ? " · test or retest week" : ""}
           </div>
         )}
       </div>

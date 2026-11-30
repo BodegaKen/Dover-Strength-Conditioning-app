@@ -85,8 +85,8 @@ function warmup(ctx: SessionCtx): PlanExercise[] {
   if (lateralPre) part2.push("Lateral bound, stick the landing, 6-8 per side");
 
   return [
-    info("wu_part2", "NMT Part 2 - Core, neck, balance & landing (about 4 min)", "warmup", { details: part2 }),
-    info("wu_part3", "NMT Part 3 - Build-up sprints (about 1 min)", "warmup", { details: PART3 }),
+    info("wu_part2", "Warm-up - core, neck, balance & landing (about 4 min)", "warmup", { details: part2 }),
+    info("wu_part3", "Warm-up - build-up sprints (about 1 min)", "warmup", { details: PART3 }),
   ];
 }
 
@@ -250,7 +250,7 @@ export function buildSessionExtras(ctx: SessionCtx): SessionExtras {
     accessory: accessories(ctx),
     finisher: finisher(ctx),
     notes: {
-      warmup: "Trimmed NMT warm-up (about 5 min, every session): Part 2 plus two build-up sprints, usually run together as a team. Nothing to check off here - it is on the page so you know it is part of the day.",
+      warmup: "About 5 min, every session, usually as a team. Nothing to check off.",
       accessory: accessoryNote(ctx),
     },
   };
@@ -278,7 +278,7 @@ export function inSeasonExtras(): SessionExtras {
       }),
     ],
     notes: {
-      warmup: "Trimmed NMT warm-up (about 5-7 min): Part 2 plus two build-up sprints, run with the team before practice every practice day. Nothing to check off - it is on the page so you know it is part of the day.",
+      warmup: "About 5-7 min, with the team before practice every practice day. Nothing to check off.",
       finisher: "Your coach runs these with you. Nothing to log - just do them after the lifts.",
     },
   };
@@ -287,8 +287,8 @@ export function inSeasonExtras(): SessionExtras {
 // Human labels for every storage key, so the calendar can show what was logged.
 export const ITEM_LABEL: Record<string, string> = {
   wu_part1: "NMT Part 1 (retired Oct 21, 2026)",
-  wu_part2: "NMT Part 2",
-  wu_part3: "NMT Part 3",
+  wu_part2: "Warm-up (core, neck, balance & landing)",
+  wu_part3: "Warm-up (build-up sprints)",
   nordic: "Nordic hamstring lower",
   lateral_bound: "Lateral bound",
   shoulder_health: "Shoulder-health work",

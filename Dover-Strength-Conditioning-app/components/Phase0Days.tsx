@@ -14,7 +14,7 @@ export default function Phase0Days({ week, audience }: { week: number; audience?
           Phase 0 &middot; {w.label} &middot; {w.title}
         </div>
         <div className="text-xs text-muted">
-          {w.dates}. {audience ? `This is what ${audience} sees. ` : ""}Display-only: nothing to log. Sessions are optional.
+          {w.dates}. {audience ? `This is what ${audience} sees. ` : ""}Nothing to log.
         </div>
         {w.note && <p className="text-sm">{w.note}</p>}
         {w.days.length === 0 && <p className="text-sm font-semibold">No sessions this week. Move around, sleep, eat.</p>}
@@ -31,7 +31,6 @@ export default function Phase0Days({ week, audience }: { week: number; audience?
               <span className="text-accent transition-transform group-open:rotate-90">&#9656;</span>
               <h3 className="text-base uppercase tracking-wide font-display">{d.day}</h3>
             </span>
-            <span className="text-xs rounded-full px-2.5 py-1 border border-line text-muted">Optional</span>
           </summary>
           <div className="px-4 pb-4 flex flex-col gap-4">
             {d.blocks.map((b, bi) => (
