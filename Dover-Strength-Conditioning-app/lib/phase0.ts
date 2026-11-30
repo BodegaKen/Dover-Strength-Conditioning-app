@@ -62,7 +62,7 @@ const circuit = (rounds: string, items: Phase0Item[]): Phase0Block => ({
 // Prep Week 2 lane split: the skill lane swaps the day's lower-body station for box jumps.
 // "ALL" (no position known, or the coach overview) shows the station with the skill-lane swap noted.
 type Lane = "LINE" | "SKILL" | "ALL" | "NONE";
-const BOX_JUMP = "2 sets of 3-5 reps, 12-inch box. Land softly, step down";
+const BOX_JUMP = "2 sets of 3-5 reps, 16-inch box. Land softly, step down";
 const lower = (lane: Lane, item: Phase0Item): Phase0Item =>
   lane === "SKILL"
     ? { name: "Box jump", detail: BOX_JUMP }
