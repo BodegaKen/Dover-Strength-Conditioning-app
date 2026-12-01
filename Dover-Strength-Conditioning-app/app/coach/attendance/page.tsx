@@ -2,7 +2,8 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getCoachPage } from "@/lib/admin";
 import { prisma } from "@/lib/db";
-import { todayISO, addDaysISO, weekdayOf, LIFTS } from "@/lib/calc";
+import { todayISO, addDaysISO, weekdayOf, mondayOf, LIFTS } from "@/lib/calc";
+import phaseCal from "@/data/phase-calendar.json";
 import { buildCalendarData } from "@/lib/calendar";
 import { getTrack, getPeriod } from "@/lib/prescription";
 import { buildPlanDays, dayProgress, isTestPeriod, type TrainingTrack, type PullupMode } from "@/lib/plan";
@@ -16,7 +17,7 @@ import AttendanceRoster, { type RosterRow } from "./AttendanceRoster";
 
 // Coach attendance: pick a day, mark the roster present or absent, and see for each athlete whether
 // they also completed the day in the app. Credit = coach-marked present OR completed in the app (a coach's
-// Absent mark overrides). The month tally measures credited days against counted days, not an assumed schedule.
+// Absent mark overrides). The month tally measures credited days against the month's scheduled sessions.
 export default async function AttendancePage({ searchParams: searchParamsP }: { searchParams: Promise<{ d?: string; t?: string; w?: string }> }) {
   const searchParams = await searchParamsP;
   const coach = await getCoachPage();
@@ -78,8 +79,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
 
   // Month tally. Credit rule: a coach's Absent mark always stands; otherwise a day counts for an athlete
   // if a coach marked them present OR they completed the day in the app (self-reported, e.g. lifting at
-  // another gym). Credited days are measured against "counted days": days a coach marked anyone, or
-  // any athlete completed the day.
+  // another gym). Credited days are measured against the month's scheduled sessions (monthDays below).
   const markByAthleteDay = new Map<string, boolean>(); // `${athleteId}|${date}` -> present
   for (const m of marks ?? []) markByAthleteDay.set(`${m.athleteId}|${m.date}`, m.present);
   const countedSet = new Set<string>((marks ?? []).map((m) => m.date));
@@ -87,18 +87,44 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
     for (const st of Array.from(m.values())) if (st === "complete") countedSet.add(d);
   }
   const rollCallDays = Array.from(countedSet).sort();
+  // Multi-Sport athletes are scheduled for 2 days a week in Prep and in Phase 1-2 training weeks, so there
+  // each week counts at most 2 days (credited and counted alike). Test days and Phase 3 count every day.
+  const CAL = phaseCal.days as unknown as Record<string, [string, string]>;
+  const twoDayWeek = (d: string) => ["prep", "p1", "p2"].includes(CAL[d]?.[0] ?? "") && CAL[d]?.[1] !== "t";
+  // Same basis as the weekly table: every session scheduled this month, including ones still ahead. "If school
+  // is open" make-up days count only once someone is marked or finishes that day. A month with no fixed
+  // schedule (Phase 4, camp) falls back to the days that were actually run.
+  const scheduled = Object.keys(CAL).filter((d) => d >= monthStart && d <= monthEnd && (CAL[d][1] !== "c" || countedSet.has(d)));
+  const monthDays = scheduled.length ? scheduled.sort() : rollCallDays;
   const tally = athletes.map((a) => {
+    const multi = a.trainingTrack === "MULTI_SPORT";
     let creditedDays = 0;
     let roomDays = 0;
     let appOnlyDays = 0;
-    for (const d of rollCallDays) {
+    let countedDays = 0;
+    const weekCounted = new Map<string, number>();
+    const weekCredited = new Map<string, number>();
+    for (const d of monthDays) {
+      const capped = multi && twoDayWeek(d);
+      const wk = mondayOf(d);
+      if (capped) {
+        const n = weekCounted.get(wk) ?? 0;
+        weekCounted.set(wk, n + 1);
+        if (n < 2) countedDays++;
+      } else countedDays++;
       const mark = markByAthleteDay.get(`${a.id}|${d}`);
       const done = appStateByDay.get(d)?.get(a.id) === "complete";
-      if (mark === false) continue;
-      if (mark === true) { creditedDays++; roomDays++; }
-      else if (done) { creditedDays++; appOnlyDays++; }
+      if (mark === false || (mark !== true && !done)) continue;
+      if (capped) {
+        const c = weekCredited.get(wk) ?? 0;
+        if (c >= 2) continue;
+        weekCredited.set(wk, c + 1);
+      }
+      creditedDays++;
+      if (mark === true) roomDays++;
+      else appOnlyDays++;
     }
-    return { id: a.id, name: a.name, creditedDays, roomDays, appOnlyDays };
+    return { id: a.id, name: a.name, creditedDays, countedDays, roomDays, appOnlyDays };
   });
 
   // ---- Weekly training log: each athlete's scheduled sessions for a week against what they did.
@@ -368,8 +394,9 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
         <div className="bg-surface border border-line rounded-xl p-4">
           <h3 className="text-base mb-1">{monthLabel} roll-call tally</h3>
           <p className="text-sm text-muted mb-3">
-            {rollCallDays.length} counted day{rollCallDays.length === 1 ? "" : "s"} this month (days a coach marked anyone, or any athlete
-            finished the day in the app). &ldquo;Credited&rdquo; = marked present by a coach, or finished in the app.
+            {monthDays.length} session{monthDays.length === 1 ? "" : "s"} this month, counted the same way as the weekly table above.
+            &ldquo;Credited&rdquo; = marked present by a coach, or finished in the app. Multi-Sport athletes count 2 sessions a week in
+            Prep and Phase 1-2 training weeks; test days count in full.
           </p>
           <div className="overflow-x-auto -mx-4 px-4">
             <table className="w-full text-sm border-collapse">
@@ -387,7 +414,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
                     <td className="py-1.5 pr-3 font-semibold whitespace-nowrap">
                       <Link href={`/coach/athletes/${t.id}`} className="hover:text-accent hover:underline">{t.name}</Link>
                     </td>
-                    <td className="py-1.5 pr-3 num whitespace-nowrap">{t.creditedDays} of {rollCallDays.length}</td>
+                    <td className="py-1.5 pr-3 num whitespace-nowrap">{t.creditedDays} of {t.countedDays}</td>
                     <td className="py-1.5 pr-3 num whitespace-nowrap">{t.roomDays}</td>
                     <td className="py-1.5 pr-3 num whitespace-nowrap">{t.appOnlyDays}</td>
                   </tr>
