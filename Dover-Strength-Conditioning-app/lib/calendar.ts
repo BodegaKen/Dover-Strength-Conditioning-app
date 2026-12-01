@@ -28,7 +28,20 @@ export async function getCalendarData(athleteId: string): Promise<CalendarData> 
   const rows: SetLogRecord[] = (await prisma.setLog.findMany({ where: { athleteId } })) as any;
   const tests = await prisma.testEntry.findMany({ where: { athleteId } });
   const athlete = await prisma.user.findUnique({ where: { id: athleteId } });
-  return buildCalendarData(athlete, rows as any[], tests);
+  const out = buildCalendarData(athlete, rows as any[], tests);
+  // A coach's Present mark counts the day as done (as on the coach attendance page), so it also gets the
+  // green check here. This is how Prep sessions, which have nothing to log, show as completed.
+  let present: { date: string }[] = [];
+  try {
+    present = await prisma.attendance.findMany({ where: { athleteId, present: true }, select: { date: true } });
+  } catch {
+    present = []; // attendance table not created yet
+  }
+  for (const { date } of present) {
+    if ((out[date] ?? []).some((e) => e.complete)) continue;
+    (out[date] ??= []).push({ kind: "day", label: "Session completed", complete: true, done: 1, total: 1, sets: [] });
+  }
+  return out;
 }
 
 // Pure builder, also used by the coach attendance page with rows fetched for the whole roster

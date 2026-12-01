@@ -153,7 +153,7 @@ export default function MonthCalendar({
             <div>
               Bar = scheduled session{planKinds.has("t") ? "; T = test or retest week" : ""}
               {planKinds.has("o") ? "; dashed bar = Prep or Bridge session" : ""}
-              {planKinds.has("c") ? "; dotted bar = only if school is open that day (emergency make-up day)" : ""}.{showLog ? " Nothing here counts as missed; the green check only comes from what you log." : ""}
+              {planKinds.has("c") ? "; dotted bar = only if school is open that day (emergency make-up day)" : ""}.{showLog ? " Nothing here counts as missed; the green check comes from what you log, or from your coach checking you in at a session." : ""}
             </div>
             )}
           </div>
