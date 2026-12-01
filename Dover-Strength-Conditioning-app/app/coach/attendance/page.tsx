@@ -220,16 +220,23 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
     return out;
   }
 
+  // Prep sessions show all four days, but a Multi-Sport athlete is scheduled for any 2 of them, as in Phase 1.
+  const PREP_MULTI_SPORT_DAYS = 2;
+  const weekCount = (a: (typeof athletes)[number], cs: Chip[]) => {
+    const target = logKey === "phase0" && a.trainingTrack === "MULTI_SPORT" ? Math.min(PREP_MULTI_SPORT_DAYS, cs.length) : cs.length;
+    return { target, done: Math.min(cs.filter((c) => c.state === "done").length, target) };
+  };
   const logRows = athletes.map((a) => {
     const thisWeek = chipsFor(a, logWeek);
+    const cur = weekCount(a, thisWeek);
     let sched = 0;
     let done = 0;
     for (let i = 1; i <= logWeek; i++) {
-      const cs = i === logWeek ? thisWeek : chipsFor(a, i);
-      sched += cs.length;
-      done += cs.filter((c) => c.state === "done").length;
+      const w = i === logWeek ? cur : weekCount(a, chipsFor(a, i));
+      sched += w.target;
+      done += w.done;
     }
-    return { id: a.id, name: a.name, thisWeek, weekDone: thisWeek.filter((c) => c.state === "done").length, sched, done };
+    return { id: a.id, name: a.name, thisWeek, weekDone: cur.done, weekSched: cur.target, sched, done };
   });
   const logHref = (w: number) => `/coach/attendance?t=${logKey}&w=${w}`;
 
@@ -261,7 +268,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
             session from Week 1 through the week shown. A coach&rsquo;s Present mark in the roll call below also counts a day as done (for
             athletes without a phone), and an Absent mark overrides what was logged. Phase 0 sessions and coach-run days (Phase 3&rsquo;s Tuesday and
             Thursday field days and the test and makeup days) have nothing to log, so they count only from the roll call, or from a time entered on the
-            Speed tab that day.
+            Speed tab that day. Multi-Sport athletes count against 2 Prep sessions a week (any 2 of the 4).
           </p>
           <div className="overflow-x-auto -mx-4 px-4">
             <table className="w-full text-sm border-collapse">
@@ -295,7 +302,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
                         ))}
                       </div>
                     </td>
-                    <td className="py-1.5 pr-3 num whitespace-nowrap">{r.thisWeek.length ? `${r.weekDone} of ${r.thisWeek.length}` : "\u2014"}</td>
+                    <td className="py-1.5 pr-3 num whitespace-nowrap">{r.weekSched ? `${r.weekDone} of ${r.weekSched}` : "\u2014"}</td>
                     <td className="py-1.5 pr-3 num whitespace-nowrap">
                       {r.sched ? `${r.done} of ${r.sched} (${Math.round((r.done / r.sched) * 100)}%)` : "\u2014"}
                     </td>
