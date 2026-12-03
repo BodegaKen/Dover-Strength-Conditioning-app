@@ -12,7 +12,7 @@ import { PHASE0_WEEKS } from "@/lib/phase0";
 import { validDate } from "@/lib/validate";
 import { rollCallDayFor, nextRollCallDate, dateOfPlanDay } from "@/lib/coachDays";
 import { sprintTable } from "@/lib/sprints";
-import { homeRowsFor, summarizeHomeDays, homeTag } from "@/lib/homePlan";
+import { homeRowsFor, summarizeHomeDays, VERSION_LABEL } from "@/lib/homePlan";
 import NavBar from "@/components/NavBar";
 import AttendanceRoster, { type RosterRow } from "./AttendanceRoster";
 
@@ -126,14 +126,22 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
 
   const dayMarks = new Map<string, boolean>();
   for (const m of marks ?? []) if (m.date === date) dayMarks.set(m.athleteId, m.present);
-  // At Home tab: tag athletes who logged a home version dated this day. Display only, no credit; an empty
-  // list if the HomeLog table hasn't been created yet.
-  const homeOnDay = new Map<string, string>();
+  // At Home days dated this day, folded into the athlete's one roll-call label ("App: at home - Dumbbells").
+  // credited = it counts (complete, no Present tap for that session, not also logged on This Week).
+  const homeOnDay = new Map<string, NonNullable<RosterRow["home"]>>();
   const home = await homeRowsFor({ athleteId: { in: ids }, date });
   if (home.ok) {
     for (const a of athletes) {
       const mine = home.rows.filter((r) => r.athleteId === a.id);
-      if (mine.length) homeOnDay.set(a.id, summarizeHomeDays(a, mine).map(homeTag).join(", "));
+      const h = mine.length ? summarizeHomeDays(a, mine)[0] : null;
+      if (h) {
+        homeOnDay.set(a.id, {
+          version: VERSION_LABEL[h.version],
+          done: h.done,
+          total: h.total,
+          credited: homeDoneSession.has(`${a.id}|${h.trackKey}|${h.week}|${h.planDay}`),
+        });
+      }
     }
   }
   const rows: RosterRow[] = athletes.map((a) => ({

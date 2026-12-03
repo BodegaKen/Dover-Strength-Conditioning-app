@@ -9,7 +9,8 @@ export type RosterRow = {
   position: string | null;
   present: boolean | null; // coach roll call: true present, false absent, null not marked
   appState: "complete" | "partial" | "none"; // from the athlete's own logging that day
-  home?: string | null; // At Home tab: "At home - Dumbbells ✓" when a home version is dated this day (display only)
+  // At Home day dated this day: which version, how much was logged, and whether it counts (see the attendance page).
+  home?: { version: string; done: number; total: number; credited: boolean } | null;
 };
 
 // Credit rule: a coach's Absent mark always stands; otherwise an athlete is credited as present if a
@@ -19,7 +20,9 @@ function stateOf(r: RosterRow): { label: string; tone: string } {
   if (r.present === false) return { label: "✗ Absent (coach)", tone: "border-danger bg-danger-bg text-danger" };
   if (r.present === true && r.appState === "complete") return { label: "✓ Weight room, all logged", tone: "border-good bg-good-bg text-good" };
   if (r.present === true) return { label: r.appState === "partial" ? "✓ Weight room, partly logged" : "✓ Weight room", tone: "border-good bg-good-bg text-good" };
+  if (r.home?.credited) return { label: `✓ App: at home - ${r.home.version}`, tone: "border-good bg-good-bg text-good" };
   if (r.appState === "complete") return { label: "✓ App: trained outside the weight room", tone: "border-good bg-good-bg text-good" };
+  if (r.home) return { label: `At home - ${r.home.version} ${r.home.done}/${r.home.total} (not credited)`, tone: "border-warning bg-warning-bg text-warning" };
   if (r.appState === "partial") return { label: "Partly logged in app (not credited)", tone: "border-warning bg-warning-bg text-warning" };
   return { label: "Not marked", tone: "border-line text-muted" };
 }
@@ -79,7 +82,6 @@ export default function AttendanceRoster({ date, rows }: { date: string; rows: R
                 {r.position && <span className="text-muted text-xs">{r.position}</span>}
               </div>
               <span className={`text-xs rounded-full px-2.5 py-1 border ${st.tone}`}>{st.label}</span>
-              {r.home && <span className="text-xs rounded-full px-2.5 py-1 border border-accent text-accent">{r.home}</span>}
               <div className="flex gap-1">
                 <button type="button" disabled={busy} onClick={() => send({ athleteId: r.id, present: r.present === true ? null : true })}
                   className={`text-xs uppercase tracking-wide rounded-md px-2.5 py-1.5 border ${r.present === true ? "border-good bg-good-bg text-good font-semibold" : "border-line"}`}>
