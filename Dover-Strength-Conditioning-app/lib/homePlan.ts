@@ -9,8 +9,9 @@
 // max-intent jumps and no Nordics when training alone, harder by tempo or a single-leg version, never by
 // grinding. v1 covers Phase 1 and Phase 2 training weeks only.
 
-import { buildPlanDays, type PlanDay, type PlanExercise, type EntryKind, type PlanSection, type TrainingTrack, type PullupMode } from "./plan";
+import { buildPlanDays, isTestPeriod, type PlanDay, type PlanExercise, type EntryKind, type PlanSection, type TrainingTrack, type PullupMode } from "./plan";
 import { getPeriod } from "./prescription";
+import { phase0Week } from "./phase0";
 import { prisma } from "./db";
 
 export type HomeVersion = "DUMBBELL" | "BODYWEIGHT";
@@ -177,32 +178,149 @@ const KEEP_NOTE: Record<string, string> = {
   lateral_bound: "Clear, flat, non-slip floor. Stick every landing.",
 };
 
-// v1 scope: Phase 1 and Phase 2 training weeks (Testing Weeks have no loggable days and are filtered by the caller).
-export function homeCovered(trackKey: string): boolean {
-  return trackKey === "phase1" || trackKey === "phase2";
+// Scope: Prep (Phase 0 Weeks 6-7), Phase 1, Phase 2 and the Phase 2-3 Bridge lift days. Testing Weeks have
+// no loggable days (callers check isTestPeriod); Phase 3, Phase 4 and camp are not covered.
+export const PREP_WEEKS = [6, 7];
+export function homeCovered(trackKey: string, week?: number): boolean {
+  if (trackKey === "phase0") return week == null || PREP_WEEKS.includes(week);
+  return trackKey === "phase1" || trackKey === "phase2" || trackKey === "bridge_2_3";
+}
+export function prepWeekOf(trackKey: string, week: number): 1 | 2 | null {
+  return trackKey === "phase0" && PREP_WEEKS.includes(week) ? (week === 6 ? 1 : 2) : null;
 }
 
 export const HOME_EFFORT =
   "No percentages at home. Every set: pick a weight or a version that leaves 2-3 reps in the tank. Too easy? Lower slower, pause at the bottom, or go single-leg. Never grind out a rep.";
+const PREP_EFFORT: Record<1 | 2, string> = {
+  1: "Light week. Main lift: start light and build up over a few warm-up sets to a weight you could lift about 10 times, then do your 2 sets of 5 there (about 5 reps left). Circuit: light, stop with plenty left. Write your main-lift weight down: next week starts from it.",
+  2: "A little heavier than last week. Main lift: 3 sets of 5 at your Week 1 home weight, or a little more only if it felt easy (4-5 reps left). Circuit: light, stop with plenty left. Never go past the written sets.",
+};
+export function homeEffort(trackKey: string, week: number): string {
+  const p = prepWeekOf(trackKey, week);
+  return p ? PREP_EFFORT[p] : HOME_EFFORT;
+}
 export const HOME_SAFETY =
   "Extreme soreness at rest, or dark brown urine: stop and tell your coach and the athletic trainer the same day.";
 
-export function buildHomeDay(day: PlanDay, version: HomeVersion): HomeDay {
+// ------------------------------------------------------------------ Prep (Phase 0 Weeks 6-7)
+// Prep is display-only at school (lib/phase0.ts); its home version is built from that same week text, each
+// exercise name mapped to the station key Phase 1 uses, so the home day follows phase0.ts if it changes.
+// Sets, reps and effort follow the "Prep at home" section of At Home - Dumbbell Swaps.md.
+const PREP_KEY: Record<string, string> = {
+  "Back squat": "squat",
+  Deadlift: "deadlift",
+  "Bench press": "bench",
+  "Overhead press": "ohp",
+  "Pull-up (band-assisted if needed)": "pullup",
+  "Dumbbell bench press": "acc_db_bench",
+  "Cable row": "acc_cable_row",
+  Plank: "acc_plank",
+  "Bodyweight calf raise": "acc_calf_raise",
+  "Dumbbell overhead press": "acc_db_ohp",
+  "Band-assisted pull-up": "acc_pullup_band",
+  "Leg press": "acc_leg_press",
+  "Band Pallof press": "acc_pallof",
+  "Goblet squat (light dumbbell)": "acc_front_squat",
+  "Dumbbell row": "acc_db_row",
+  "Bodyweight walking lunge": "acc_walking_lunge",
+  "Hanging knee raise": "acc_knee_raise",
+  "Bodyweight single-leg Romanian deadlift": "acc_sl_rdl",
+  "Bodyweight step-up": "acc_step_up",
+  "Cable woodchopper": "acc_woodchop",
+  "Box jump": "acc_jump_station",
+  "Face pull or band pull-apart": "shoulder_health",
+};
+const WEEKDAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+function prepExercise(p: Partial<PlanExercise> & Pick<PlanExercise, "lift" | "label" | "section" | "entry" | "sets" | "reps">): PlanExercise {
+  return { e1Lift: null, pctE1RM: null, atTestedWeight: false, ramp: false, backoff: null, ...p };
+}
+
+export function prepPlanDays(week: number, position: string | null): PlanDay[] {
+  const pw = prepWeekOf("phase0", week);
+  const src = phase0Week(week, position ?? null);
+  if (!pw || !src) return [];
+  return src.days.map((d) => {
+    const day = WEEKDAY_NAMES.find((w) => d.day.startsWith(w)) ?? d.day;
+    const exercises: PlanExercise[] = [];
+    for (const b of d.blocks) {
+      const h = b.heading.toLowerCase();
+      if (h.startsWith("warm-up")) {
+        exercises.push(prepExercise({ lift: "wu_part2", label: "Warm-up (about 5 min)", section: "warmup", entry: "info", sets: 0, reps: "", details: b.items.map((i) => (i.detail ? `${i.name}, ${i.detail}` : i.name)) }));
+        continue;
+      }
+      const section: PlanSection = h.startsWith("main") ? "main" : h.startsWith("circuit") ? "accessory" : "finisher";
+      for (const it of b.items) {
+        const key = PREP_KEY[it.name];
+        const unit = /per leg/.test(it.detail ?? "") ? "per leg" : /per side/.test(it.detail ?? "") ? "per side" : undefined;
+        const firstReps = /(\d+(?:-\d+)?)/.exec(it.detail ?? "")?.[1] ?? "";
+        if (!key) {
+          // Not mapped yet: shown as written, never counted, so a new Prep station can't break the day.
+          exercises.push(prepExercise({ lift: `prep_${exercises.length}`, label: it.name, section, entry: "info", sets: 0, reps: "", details: it.detail ? [it.detail] : undefined }));
+        } else if (section === "main") {
+          const pull = key === "pullup";
+          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: pull ? "reps" : "weight", sets: pw === 1 ? 2 : 3, reps: pull ? "3-5 easy" : "5" }));
+        } else if (key === "acc_jump_station") {
+          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: "check", sets: 1, reps: "" }));
+        } else if (key === "shoulder_health") {
+          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: "reps", sets: 2, reps: "15-20" }));
+        } else if (key === "acc_plank") {
+          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: "time", sets: 1, reps: firstReps }));
+        } else {
+          const bodyweight = it.name.startsWith("Bodyweight") || /pull-up|knee raise|pallof/i.test(it.name);
+          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: bodyweight ? "reps" : "weight", sets: 1, reps: firstReps, unit }));
+        }
+      }
+    }
+    return { day, isTest: false, exercises };
+  });
+}
+
+// The plan days the At Home page offers for a week, with the athlete's own settings (null = no home day).
+export function homePlanDays(
+  trackKey: string,
+  week: number,
+  athlete: { trainingTrack: string | null; pullupTrack: string | null; position: string | null }
+): PlanDay[] | null {
+  if (!homeCovered(trackKey, week)) return null;
+  if (trackKey === "phase0") return prepPlanDays(week, athlete.position);
+  const period = getPeriod(trackKey, week);
+  if (!period || isTestPeriod(period)) return null;
+  return buildPlanDays({
+    trackKey,
+    period,
+    variant: (athlete.trainingTrack ?? "FULL") as TrainingTrack,
+    pullupMode: (athlete.pullupTrack ?? "BODYWEIGHT") as PullupMode,
+    position: athlete.position,
+  }).filter((d) => !d.isTest);
+}
+
+// Prep stations that are bodyweight at school stay as written at home in both versions.
+const PREP_KEEP = new Set(["acc_calf_raise", "acc_walking_lunge", "acc_sl_rdl", "acc_step_up"]);
+
+export function buildHomeDay(day: PlanDay, version: HomeVersion, prepWeek: 1 | 2 | null = null): HomeDay {
   const items: HomeItem[] = [];
   for (const ex of day.exercises) {
-    const h = homeItem(ex, version);
+    const h = homeItem(ex, version, prepWeek);
     if (h) items.push(h);
   }
   const notes: Partial<Record<PlanSection, string>> = {
     warmup: "About 5 min. Nothing to log.",
   };
   if (items.some((i) => i.section === "accessory")) {
-    notes.accessory = "Go through the stations in order, then repeat for 3 rounds in total. Each row below is one round.";
+    notes.accessory = prepWeek
+      ? prepWeek === 1
+        ? "Go through the stations in order: 1 round, or 2 if it feels easy. Log the first round."
+        : "Go through the stations in order, 1 round."
+      : "Go through the stations in order, then repeat for 3 rounds in total. Each row below is one round.";
   }
   return { day: day.day, items, notes };
 }
 
-function homeItem(ex: PlanExercise, version: HomeVersion): HomeItem | null {
+function homeItem(ex: PlanExercise, version: HomeVersion, prepWeek: 1 | 2 | null = null): HomeItem | null {
+  if (prepWeek && PREP_KEEP.has(ex.lift)) {
+    return { item: ex.lift, section: ex.section, label: ex.label, sets: ex.sets, reps: ex.reps, unit: ex.unit, entry: "reps" };
+  }
   if (ex.entry === "info") {
     // The warm-up, shown from the day's own warm-up source. Build-up sprints (Phase 2) need a clear lane.
     if (ex.lift === "wu_part3") {
@@ -236,7 +354,14 @@ function homeItem(ex: PlanExercise, version: HomeVersion): HomeItem | null {
   const entry: EntryKind = s.entry ?? (version === "BODYWEIGHT" ? "reps" : ex.entry === "time" ? "time" : "weight");
   const main = ex.section === "main";
   let note = s.note;
-  if (main && entry === "weight") note = [note, "Warm up with one set of 5 at about half your working weight (not logged)."].filter(Boolean).join(" ");
+  if (main && entry === "weight" && ex.lift !== "pullup") {
+    const warm = prepWeek === 1
+      ? "Start light and build up over a few warm-up sets (not logged)."
+      : prepWeek === 2
+        ? "Warm up with a light set of 5, then a set of 3 at your Week 1 weight (not logged)."
+        : "Warm up with one set of 5 at about half your working weight (not logged).";
+    note = [note, warm].filter(Boolean).join(" ");
+  }
   return {
     item: ex.lift,
     section: ex.section,
@@ -297,14 +422,8 @@ export function summarizeHomeDays(
   for (const g of Array.from(groups.values())) {
     const f = g[0];
     if (!isHomeVersion(f.version)) continue;
-    const plan = buildPlanDays({
-      trackKey: f.trackKey,
-      period: getPeriod(f.trackKey, f.week),
-      variant: (athlete.trainingTrack ?? "FULL") as TrainingTrack,
-      pullupMode: (athlete.pullupTrack ?? "BODYWEIGHT") as PullupMode,
-      position: athlete.position,
-    }).find((d) => d.day === f.planDay && !d.isTest);
-    const p = plan ? homeProgress(buildHomeDay(plan, f.version), g) : { done: g.length, total: 0, complete: false };
+    const plan = homePlanDays(f.trackKey, f.week, athlete)?.find((d) => d.day === f.planDay);
+    const p = plan ? homeProgress(buildHomeDay(plan, f.version, prepWeekOf(f.trackKey, f.week)), g) : { done: g.length, total: 0, complete: false };
     const date = g.map((r) => r.date).sort().slice(-1)[0];
     out.push({ date, trackKey: f.trackKey, week: f.week, planDay: f.planDay, version: f.version, done: p.done, total: p.total, complete: p.complete });
   }

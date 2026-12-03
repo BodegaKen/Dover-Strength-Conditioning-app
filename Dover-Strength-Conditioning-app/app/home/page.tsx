@@ -2,17 +2,28 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { getPeriod, getTrack } from "@/lib/prescription";
-import { buildPlanDays, isTestPeriod, type TrainingTrack, type PullupMode } from "@/lib/plan";
+import { isTestPeriod } from "@/lib/plan";
 import { weekInfo } from "@/lib/schedule";
+import { phase0Week } from "@/lib/phase0";
 import { todayISO } from "@/lib/calc";
-import { buildHomeDay, homeCovered, homeRowsFor, HOME_EFFORT, HOME_SAFETY, isHomeVersion, type HomeVersion } from "@/lib/homePlan";
+import {
+  buildHomeDay,
+  homePlanDays,
+  homeRowsFor,
+  homeEffort,
+  HOME_SAFETY,
+  isHomeVersion,
+  prepWeekOf,
+  type HomeVersion,
+} from "@/lib/homePlan";
 import NavBar from "@/components/NavBar";
 import HomeWeek, { type HomeDayView } from "./HomeWeek";
 
-// At Home: the athlete's own plan days for the team's current week, each station swapped for its
-// dumbbell or no-equipment version (lib/homePlan.ts). Logs go to HomeLog only.
-// ?preview=phase1-2 shows any Phase 1/2 week display-only (no logging), so a coach can check the content
-// before the team reaches it.
+// At Home: the athlete's own lift days for the team's current week, each station swapped for its dumbbell or
+// no-equipment version (lib/homePlan.ts). Covers Prep (Phase 0 Weeks 6-7), Phase 1, Phase 2 and the Phase 2-3
+// Bridge. Logs go to HomeLog only.
+// ?preview=phase1-2 (or phase0-7, phase2-3, bridge_2_3-1) shows that week display-only, nothing saved, so a
+// coach can check content the team has not reached yet.
 export default async function HomePage({ searchParams: spP }: { searchParams: Promise<{ preview?: string }> }) {
   const sp = await spP;
   const session = await getSession();
@@ -24,7 +35,7 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
   const state = await prisma.programState.findUnique({ where: { id: "current" } });
   let trackKey = state?.trackKey ?? "phase1";
   let week = state?.week ?? 1;
-  const pm = /^(phase[12])-(\d{1,2})$/.exec(sp.preview ?? "");
+  const pm = /^(phase[012]|bridge_2_3)-(\d{1,2})$/.exec(sp.preview ?? "");
   const preview = !!pm && (pm[1] !== trackKey || Number(pm[2]) !== week);
   if (pm) {
     trackKey = pm[1];
@@ -32,9 +43,13 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
   }
   const readOnly = preview || user.role !== "PLAYER";
   const track = getTrack(trackKey);
+  const prepWeek = prepWeekOf(trackKey, week);
+  const p0 = trackKey === "phase0" ? phase0Week(week, user.position ?? null) : null;
   const period = getPeriod(trackKey, week);
   const info = weekInfo(trackKey, week);
   const role = user.role === "COACH" ? "COACH" : "PLAYER";
+  const weekLabel = p0?.label ?? period?.label ?? "This week";
+  const weekDates = p0?.dates ?? info?.dates;
 
   const shell = (children: React.ReactNode) => (
     <div>
@@ -42,36 +57,28 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
       <main className="max-w-3xl mx-auto px-4 py-5 flex flex-col gap-5">{children}</main>
     </div>
   );
-
-  if (!homeCovered(trackKey) || !period) {
-    return shell(
+  const none = (why: string) =>
+    shell(
       <div className="bg-surface border border-line rounded-xl p-4">
         <div className="text-xs uppercase tracking-wide text-accent font-display font-semibold">At Home</div>
-        <h2 className="text-lg mt-0.5">No at-home version this week</h2>
-        <p className="text-sm mt-2">
-          {trackKey === "phase0"
-            ? "The at-home version of your day starts with Phase 1's first training week, the week after Testing Week. Until then, follow This Week."
-            : "The at-home version covers Phase 1 and Phase 2 lift days. Follow This Week."}
-        </p>
+        <h2 className="text-lg mt-0.5">{weekLabel}</h2>
+        {weekDates && <div className="text-sm text-muted mt-0.5">{weekDates}</div>}
+        <p className="text-sm mt-2">No home day this week. {why}</p>
+        {preview && <p className="text-sm text-warning mt-2">Preview: display only.</p>}
       </div>
     );
-  }
-  if (isTestPeriod(period)) {
-    return shell(
-      <div className="bg-surface border border-line rounded-xl p-4">
-        <div className="text-xs uppercase tracking-wide text-accent font-display font-semibold">At Home</div>
-        <h2 className="text-lg mt-0.5">{period.label}</h2>
-        <p className="text-sm mt-2">Testing Week is done at school with a coach. The at-home version starts next week.</p>
-      </div>
-    );
-  }
 
-  const variant = (user.trainingTrack ?? "FULL") as TrainingTrack;
-  const pullupMode = (user.pullupTrack ?? "BODYWEIGHT") as PullupMode;
-  const planDays = buildPlanDays({ trackKey, period, variant, pullupMode, position: user.position }).filter((d) => !d.isTest);
+  const planDays = homePlanDays(trackKey, week, user);
+  if (!planDays || planDays.length === 0) {
+    if (trackKey === "phase0") return none("Recovery week: no sessions.");
+    if (period && isTestPeriod(period)) return none("Testing is done at school with a coach.");
+    return none("Follow This Week.");
+  }
 
   const [schoolRows, home] = await Promise.all([
-    readOnly ? Promise.resolve([]) : prisma.setLog.findMany({ where: { athleteId: user.id, trackKey, week }, select: { planDay: true } }),
+    readOnly || trackKey === "phase0"
+      ? Promise.resolve([] as { planDay: string }[])
+      : prisma.setLog.findMany({ where: { athleteId: user.id, trackKey, week }, select: { planDay: true } }),
     readOnly ? Promise.resolve({ ok: true as const, rows: [] }) : homeRowsFor({ athleteId: user.id, trackKey, week }),
   ]);
   const schoolDays = new Set(schoolRows.map((r) => r.planDay));
@@ -85,7 +92,7 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
       school: schoolDays.has(d.day),
       lockedVersion: used ?? null,
       date: rows[0]?.date ?? null,
-      versions: { DUMBBELL: buildHomeDay(d, "DUMBBELL"), BODYWEIGHT: buildHomeDay(d, "BODYWEIGHT") },
+      versions: { DUMBBELL: buildHomeDay(d, "DUMBBELL", prepWeek), BODYWEIGHT: buildHomeDay(d, "BODYWEIGHT", prepWeek) },
       rows: rows.map((r) => ({ item: r.item, setNumber: r.setNumber, weight: r.weight, reps: r.reps })),
     };
   });
@@ -97,12 +104,12 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
     <>
       <div className="bg-surface border border-line rounded-xl p-4">
         <div className="text-xs uppercase tracking-wide text-accent font-display font-semibold">At Home &middot; {track?.name ?? "Program"}</div>
-        <h2 className="text-lg mt-0.5">{period.label}</h2>
-        {info?.dates && <div className="text-sm text-muted mt-0.5">{info.dates}</div>}
-        <p className="text-sm mt-2">Can&rsquo;t make the weight room? Do your day here. Same days and sets as This Week, done with what you have.</p>
-        <p className="text-xs text-muted mt-2">{HOME_EFFORT}</p>
+        <h2 className="text-lg mt-0.5">{weekLabel}</h2>
+        {weekDates && <div className="text-sm text-muted mt-0.5">{weekDates}</div>}
+        <p className="text-sm mt-2">Can&rsquo;t make the weight room? Do your day here. Same days as This Week, done with what you have.</p>
+        <p className="text-xs text-muted mt-2">{homeEffort(trackKey, week)}</p>
         <p className="text-xs text-muted mt-1">{HOME_SAFETY}</p>
-        {preview && <p className="text-sm text-warning mt-2">Preview of {track?.name} week {week}: display only, nothing is saved.</p>}
+        {preview && <p className="text-sm text-warning mt-2">Preview of {track?.name ?? trackKey} {weekLabel}: display only, nothing is saved.</p>}
         {!home.ok && <p className="text-sm text-warning mt-2">At Home logging isn&rsquo;t switched on yet. Tell your coach.</p>}
       </div>
       <HomeWeek days={days} readOnly={readOnly || !home.ok} todayName={todayName} />

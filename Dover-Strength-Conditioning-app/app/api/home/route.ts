@@ -1,9 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getApiSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { getPeriod } from "@/lib/prescription";
-import { buildPlanDays, isTestPeriod, type TrainingTrack, type PullupMode } from "@/lib/plan";
-import { buildHomeDay, homeCovered, homeProgress, isHomeVersion, VERSION_LABEL } from "@/lib/homePlan";
+import { buildHomeDay, homePlanDays, homeProgress, isHomeVersion, prepWeekOf, VERSION_LABEL } from "@/lib/homePlan";
 import { todayISO, addDaysISO } from "@/lib/calc";
 import { validDate } from "@/lib/validate";
 
@@ -43,20 +41,11 @@ export async function POST(req: NextRequest) {
   const state = await prisma.programState.findUnique({ where: { id: "current" } });
   const trackKey = state?.trackKey ?? "phase1";
   const week = state?.week ?? 1;
-  const period = getPeriod(trackKey, week);
-  if (!homeCovered(trackKey) || isTestPeriod(period)) {
-    return NextResponse.json({ error: "There is no at-home version this week." }, { status: 400 });
-  }
-  const days = buildPlanDays({
-    trackKey,
-    period,
-    variant: (athlete.trainingTrack ?? "FULL") as TrainingTrack,
-    pullupMode: (athlete.pullupTrack ?? "BODYWEIGHT") as PullupMode,
-    position: athlete.position,
-  });
-  const plan = days.find((d) => d.day === planDay && !d.isTest);
+  const days = homePlanDays(trackKey, week, athlete);
+  if (!days) return NextResponse.json({ error: "There is no at-home day this week." }, { status: 400 });
+  const plan = days.find((d) => d.day === planDay);
   if (!plan) return NextResponse.json({ error: "That day isn't loggable this week." }, { status: 400 });
-  const day = buildHomeDay(plan, version);
+  const day = buildHomeDay(plan, version, prepWeekOf(trackKey, week));
 
   // Either/or per day: a day already logged in the weight room (This Week) takes no home log.
   const schoolRows = await prisma.setLog.count({ where: { athleteId, trackKey, week, planDay } });
