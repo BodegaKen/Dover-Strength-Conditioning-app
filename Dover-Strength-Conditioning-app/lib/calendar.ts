@@ -4,6 +4,7 @@ import { buildPlanDays, dayProgress, labelForKey, type TrainingTrack, type Pullu
 import { CHECK_KEYS, TIME_KEYS } from "./sessionContent";
 import { LIFT_LABEL, mondayOf } from "./calc";
 import type { SetLogRecord } from "./types";
+import { homeRowsFor, summarizeHomeDays, VERSION_LABEL } from "./homePlan";
 
 export type CalendarSet = { lift: string; setNumber: number; weight: number | null; reps: number | null };
 
@@ -44,6 +45,28 @@ export async function getCalendarData(athleteId: string): Promise<CalendarData> 
   for (const { date } of present) {
     if ((out[date] ?? []).some((e) => e.complete)) continue;
     (out[date] ??= []).push({ kind: "day", label: "Session completed", complete: true, done: 1, total: 1, sets: [] });
+  }
+  // At Home days (HomeLog), shown on the date they were done. Empty if the table doesn't exist.
+  if (athlete) {
+    const home = await homeRowsFor({ athleteId });
+    if (home.ok && home.rows.length) {
+      for (const h of summarizeHomeDays(athlete, home.rows)) {
+        const rows = home.rows.filter((r) => r.trackKey === h.trackKey && r.week === h.week && r.planDay === h.planDay && r.version === h.version);
+        (out[h.date] ??= []).push({
+          kind: "day",
+          label: `${h.planDay} at home (${VERSION_LABEL[h.version]})`,
+          trackKey: h.trackKey,
+          week: h.week,
+          planDay: h.planDay,
+          complete: h.complete,
+          done: h.done,
+          total: h.total,
+          sets: rows
+            .map((r) => ({ lift: r.item, setNumber: r.setNumber, weight: r.weight, reps: r.reps }))
+            .sort((x, y) => x.lift.localeCompare(y.lift) || x.setNumber - y.setNumber),
+        });
+      }
+    }
   }
   return out;
 }

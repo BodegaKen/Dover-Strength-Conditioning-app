@@ -96,6 +96,34 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
     }
   }
 
+  // At Home days count like app days ("App (outside)" in the tally), under the same rules: only a complete home
+  // day, never when the player was tapped Present for that session (the weight room wins), and never when the same
+  // session was also logged on This Week (one credit per session). An Absent mark still wins (applied below).
+  const homeDoneSession = new Set<string>(); // `${athleteId}|${trackKey}|${week}|${planDay}`
+  const allHome = await homeRowsFor({ athleteId: { in: ids } });
+  if (allHome.ok && allHome.rows.length > 0) {
+    const tracks = Array.from(new Set(allHome.rows.map((r) => r.trackKey)));
+    const schoolSessions = new Set<string>();
+    for (const r of await prisma.setLog.findMany({
+      where: { athleteId: { in: ids }, trackKey: { in: tracks } },
+      select: { athleteId: true, trackKey: true, week: true, planDay: true },
+      distinct: ["athleteId", "trackKey", "week", "planDay"],
+    })) schoolSessions.add(`${r.athleteId}|${r.trackKey}|${r.week}|${r.planDay}`);
+    for (const a of athletes) {
+      const mine = allHome.rows.filter((r) => r.athleteId === a.id);
+      if (!mine.length) continue;
+      for (const h of summarizeHomeDays(a, mine)) {
+        const key = `${a.id}|${h.trackKey}|${h.week}|${h.planDay}`;
+        if (!h.complete || schoolSessions.has(key) || coveredByPresent(a.id, h)) continue;
+        homeDoneSession.add(key);
+        if (h.date < monthStart || h.date > monthEnd) continue;
+        const m = appStateByDay.get(h.date) ?? new Map<string, "complete" | "partial">();
+        appStateByDay.set(h.date, m);
+        m.set(a.id, "complete");
+      }
+    }
+  }
+
   const dayMarks = new Map<string, boolean>();
   for (const m of marks ?? []) if (m.date === date) dayMarks.set(m.athleteId, m.present);
   // At Home tab: tag athletes who logged a home version dated this day. Display only, no credit; an empty
@@ -224,7 +252,8 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
         const m = d.day.match(/^(\w+),\s+([A-Z][a-z]{2}) (\d{1,2})$/);
         const iso = year && m && MONTH[m[2]] ? `${year}-${pad(MONTH[m[2]])}-${pad(Number(m[3]))}` : null;
         const mark = iso ? markKey.get(`${a.id}|${iso}`) : undefined;
-        return { label: m ? m[1].slice(0, 3) : d.day, title: d.day + (mark === false ? " (marked absent)" : mark === true ? " (marked present)" : ""), state: mark === true ? "done" : "none" } as Chip;
+        const home = m ? homeDoneSession.has(`${a.id}|phase0|${i}|${m[1]}`) : false;
+        return { label: m ? m[1].slice(0, 3) : d.day, title: d.day + (mark === false ? " (marked absent)" : mark === true ? " (marked present)" : home ? " (done at home)" : ""), state: mark === true || (mark !== false && home) ? "done" : "none" } as Chip;
       });
     }
     const out: Chip[] = [];
@@ -277,10 +306,11 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
       // Lifting day: a coach's Present mark counts (athletes without a phone), an Absent mark overrides the log.
       let present = mark === true;
       if (!iso) present = ++floatingSeen <= floatingPresent;
+      const home = homeDoneSession.has(`${a.id}|${logKey}|${i}|${d.day}`);
       out.push({
         label,
         title: (d.title ? `${d.day} - ${d.title}` : d.day) + (markNote || (present ? " - marked present" : "")),
-        state: mark === false ? "none" : present || prog.complete ? "done" : prog.started ? "partial" : "none",
+        state: mark === false ? "none" : present || prog.complete || home ? "done" : prog.started ? "partial" : "none",
       });
     }
     return out;
@@ -435,7 +465,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
           <h3 className="text-base mb-1">{monthLabel} roll-call tally</h3>
           <p className="text-sm text-muted mb-3">
             {monthDays.length} session{monthDays.length === 1 ? "" : "s"} this month, counted the same way as the weekly table above.
-            &ldquo;Credited&rdquo; = marked present by a coach (weight room), or finished in the app without a Present mark (outside the weight room). Multi-Sport athletes count 2 sessions a week in
+            &ldquo;Credited&rdquo; = marked present by a coach (weight room), or finished in the app without a Present mark (outside the weight room, including At Home days). Multi-Sport athletes count 2 sessions a week in
             Prep and Phase 1-2 training weeks; test days count in full.
           </p>
           <div className="overflow-x-auto -mx-4 px-4">
