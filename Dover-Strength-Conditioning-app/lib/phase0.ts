@@ -35,7 +35,6 @@ const WARMUP: Phase0Block = {
     { name: "Neck 4-way isometric hold", detail: "Press your own flat hand against forehead, back of head and each side, 6-8 sec each direction, 1 set" },
     { name: "Single-leg balance reach", detail: "Touch cone/ball in front, side, back; 6-8 reps per leg, 2 sets" },
     { name: "Bodyweight squat to calf/toe raise", detail: "10 reps, 2 sets" },
-    { name: "Build-up sprints", detail: "2 reps: jog to stride to about 85-90% effort over about 20 yards. Never all-out." },
   ],
 };
 

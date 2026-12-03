@@ -52,7 +52,8 @@ const info = (lift: string, label: string, section: PlanSection, extra: Partial<
 // ---------------------------------------------------------------- NMT warm-up
 
 // Trimmed NMT warm-up for the lift-only phases (decided Oct 21, 2026): Part 2 every
-// session plus two build-up sprints. Part 1 (activation jog/shuffle) and the rest of
+// session; Phase 2 and in-season add two build-up sprints (Phase 1 has none since Dec 3, 2026:
+// no indoor lane). Part 1 (activation jog/shuffle) and the rest of
 // Part 3 (bounding, plant-and-cut) come back in Phases 3-4, which are not encoded here.
 // A coaching decision to shorten the protocol, not an evidence-tested one.
 const PART3 = [
@@ -81,13 +82,13 @@ function warmup(ctx: SessionCtx): PlanExercise[] {
     "Bodyweight squat to calf/toe raise, 10 reps (2 sets)",
   ];
 
-  // Phase 1 Day C/D: the lateral bound sits in the warm-up (after Part 2, before Part 3).
+  // Phase 1 Day C/D: the lateral bound sits at the end of the warm-up.
   if (lateralPre) part2.push("Lateral bound, stick the landing, 6-8 per side");
 
-  return [
-    info("wu_part2", "Warm-up - core, neck, balance & landing (about 4 min)", "warmup", { details: part2 }),
-    info("wu_part3", "Warm-up - build-up sprints (about 1 min)", "warmup", { details: PART3 }),
-  ];
+  const out = [info("wu_part2", "Warm-up - core, neck, balance & landing (about 4 min)", "warmup", { details: part2 })];
+  // Phase 1 has no build-up sprints (no indoor lane). Phase 2 and in-season (which calls this with phase 2) keep them.
+  if (ctx.phase !== 1) out.push(info("wu_part3", "Warm-up - build-up sprints (about 1 min)", "warmup", { details: PART3 }));
+  return out;
 }
 
 // ------------------------------------------------------------ finisher blocks
