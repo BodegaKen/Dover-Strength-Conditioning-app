@@ -15,6 +15,7 @@ import { weekInfo } from "@/lib/schedule";
 import Phase0Days from "@/components/Phase0Days";
 import { homeRowsFor, summarizeHomeDays, VERSION_LABEL } from "@/lib/homePlan";
 import LiftTrend from "@/components/LiftTrend";
+import { onLeaderboard } from "@/lib/privateAccounts";
 import { LIFTS, LIFT_LABEL, computeLoadStats, acwrStatus, addDaysISO, todayISO, shownE1RM } from "@/lib/calc";
 import type { AthleteRecord, TestEntryRecord, SessionEntryRecord } from "@/lib/types";
 
@@ -183,6 +184,7 @@ export default async function AthleteDetailPage({
                 {athlete.bodyweight ? ` · ${athlete.bodyweight} lb` : ""}
                 {athlete.trainingTrack === "MULTI_SPORT" ? " · Multi-Sport track" : " · Full track"}
                 {!athlete.active ? " · Archived" : ""}
+                {!onLeaderboard(athlete.id) ? " · Private (not on leaderboard)" : ""}
               </div>
             </div>
             <span

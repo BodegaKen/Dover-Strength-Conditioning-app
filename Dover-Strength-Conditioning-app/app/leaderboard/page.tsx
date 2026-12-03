@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import NavBar from "@/components/NavBar";
 import { LIFTS, shownE1RM } from "@/lib/calc";
 import { sprintTable } from "@/lib/sprints";
+import { onLeaderboard } from "@/lib/privateAccounts";
 import type { AthleteRecord, TestEntryRecord } from "@/lib/types";
 
 // The four barbell lifts, plus the 40-yard dash (coach-entered, hand-timed).
@@ -16,8 +17,8 @@ export default async function LeaderboardPage() {
   if (!user) redirect("/login");
 
   // All-time: every athlete ever entered, active or archived, so a record
-  // set one season still stands after that player graduates.
-  const athletes: AthleteRecord[] = await prisma.user.findMany({ where: { role: "PLAYER" } });
+  // set one season still stands after that player graduates. Private accounts (lib/privateAccounts.ts) are left off.
+  const athletes: AthleteRecord[] = (await prisma.user.findMany({ where: { role: "PLAYER" } })).filter((a) => onLeaderboard(a.id));
   const tests: TestEntryRecord[] = await prisma.testEntry.findMany({ orderBy: { date: "desc" } });
 
   const latestByAthleteLift: Record<string, Record<string, number>> = {};
