@@ -4,7 +4,7 @@ import { buildPlanDays, dayProgress, labelForKey, type TrainingTrack, type Pullu
 import { CHECK_KEYS, TIME_KEYS } from "./sessionContent";
 import { LIFT_LABEL, mondayOf } from "./calc";
 import type { SetLogRecord } from "./types";
-import { homeRowsFor, summarizeHomeDays, VERSION_LABEL } from "./homePlan";
+import { homeRowsFor, summarizeHomeDays, homePlanDays, buildHomeDay, prepWeekOf, VERSION_LABEL } from "./homePlan";
 
 export type CalendarSet = { lift: string; setNumber: number; weight: number | null; reps: number | null };
 
@@ -52,6 +52,12 @@ export async function getCalendarData(athleteId: string): Promise<CalendarData> 
     if (home.ok && home.rows.length) {
       for (const h of summarizeHomeDays(athlete, home.rows)) {
         const rows = home.rows.filter((r) => r.trackKey === h.trackKey && r.week === h.week && r.planDay === h.planDay && r.version === h.version);
+        // List the sets under the home exercise names (floor press, reverse crunch...), not the weight-room ones.
+        // Check and timed items keep their key so they still read "done" / "30 sec".
+        const plan = homePlanDays(h.trackKey, h.week, athlete)?.find((d) => d.day === h.planDay);
+        const homeLabel = new Map<string, string>();
+        if (plan) for (const it of buildHomeDay(plan, h.version, prepWeekOf(h.trackKey, h.week)).items) homeLabel.set(it.item, it.label);
+        const shownAs = (item: string) => (CHECK_KEYS.has(item) || TIME_KEYS.has(item) ? item : homeLabel.get(item) ?? item);
         (out[h.date] ??= []).push({
           kind: "day",
           label: `${h.planDay} at home (${VERSION_LABEL[h.version]})`,
@@ -62,7 +68,7 @@ export async function getCalendarData(athleteId: string): Promise<CalendarData> 
           done: h.done,
           total: h.total,
           sets: rows
-            .map((r) => ({ lift: r.item, setNumber: r.setNumber, weight: r.weight, reps: r.reps }))
+            .map((r) => ({ lift: shownAs(r.item), setNumber: r.setNumber, weight: r.weight, reps: r.reps }))
             .sort((x, y) => x.lift.localeCompare(y.lift) || x.setNumber - y.setNumber),
         });
       }
