@@ -14,6 +14,7 @@ import { buildPlanDays, isTestPeriod, type TrainingTrack, type PullupMode } from
 import { weekInfo } from "@/lib/schedule";
 import Phase0Days from "@/components/Phase0Days";
 import { homeRowsFor, summarizeHomeDays, VERSION_LABEL } from "@/lib/homePlan";
+import LiftTrend from "@/components/LiftTrend";
 import { LIFTS, LIFT_LABEL, computeLoadStats, acwrStatus, addDaysISO, todayISO, shownE1RM } from "@/lib/calc";
 import type { AthleteRecord, TestEntryRecord, SessionEntryRecord } from "@/lib/types";
 
@@ -87,6 +88,11 @@ export default async function AthleteDetailPage({
   const latestShown: Record<string, number> = {};
   for (const t of tests) {
     if (!(t.lift in latestShown)) latestShown[t.lift] = shownE1RM(t.lift, t.e1RM, t.bodyweightAtTest);
+  }
+  // Progress per lift, oldest first, shown as a small trend under each current number (same values as /progress).
+  const trendByLift: Record<string, { date: string; value: number }[]> = {};
+  for (const t of [...tests].reverse()) {
+    (trendByLift[t.lift] ??= []).push({ date: t.date, value: shownE1RM(t.lift, t.e1RM, t.bodyweightAtTest) });
   }
   const latestByLift: Record<string, number> = {};
   for (const t of tests) {
@@ -206,7 +212,12 @@ export default async function AthleteDetailPage({
         />
 
         <div className="bg-surface border border-line rounded-xl p-4">
-          <h3 className="text-base mb-3">Current numbers</h3>
+          <div className="flex items-baseline justify-between gap-3 mb-3 flex-wrap">
+            <h3 className="text-base">Current numbers &amp; progress</h3>
+            <Link href={`/home?athlete=${athlete.id}`} className="text-xs uppercase tracking-wide text-accent font-semibold">
+              At-home workout &rarr;
+            </Link>
+          </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {LIFTS.map((l) => (
               <div key={l.key} className="rounded-md border border-line px-3 py-2">
@@ -218,9 +229,11 @@ export default async function AthleteDetailPage({
                     <span className="text-muted text-base">&mdash;</span>
                   )}
                 </div>
+                <LiftTrend series={trendByLift[l.key] ?? []} />
               </div>
             ))}
           </div>
+          <p className="text-[0.7rem] text-muted mt-2">Estimated 1RM from each test (pull-up: added weight), the same numbers the athlete sees on Progress.</p>
         </div>
 
         <details className="bg-surface border border-line rounded-xl">

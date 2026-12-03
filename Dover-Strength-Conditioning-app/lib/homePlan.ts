@@ -164,7 +164,7 @@ const SWAPS: Record<string, SwapPair> = {
   // Finisher
   shoulder_health: {
     DUMBBELL: { label: "Light Dumbbell Reverse Fly, bent over" },
-    BODYWEIGHT: { label: "Prone Y-T-W or Towel Pull-apart", note: "Y-T-W: lie face down, 8 of each, light. Towel Pull-apart: 15-20 pulls with a 1-second squeeze.", entry: "reps" },
+    BODYWEIGHT: { label: "Prone Y-T-W or Towel Pull-apart", note: "Y-T-W: lie face down, forehead on a towel, thumbs up. Lift both arms a few inches into a Y (overhead), then a T (straight out), then a W (elbows bent, pull them back), squeezing the shoulder blades; 2-second hold each, 8 of each, no weight. Towel Pull-apart: 15-20 pulls with a 1-second squeeze.", entry: "reps" },
   },
   ms_ohp_db: { DUMBBELL: { label: "Light Dumbbell Overhead Press" }, BODYWEIGHT: { label: "Pike Push-up", entry: "reps" } },
   ms_ohp_barbell: { DUMBBELL: { label: "Light Dumbbell Overhead Press" }, BODYWEIGHT: { label: "Pike Push-up", entry: "reps" } },

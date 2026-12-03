@@ -24,13 +24,20 @@ import HomeWeek, { type HomeDayView } from "./HomeWeek";
 // Bridge. Logs go to HomeLog only.
 // ?preview=phase1-2 (or phase0-7, phase2-3, bridge_2_3-1) shows that week display-only, nothing saved, so a
 // coach can check content the team has not reached yet.
-export default async function HomePage({ searchParams: spP }: { searchParams: Promise<{ preview?: string }> }) {
+export default async function HomePage({ searchParams: spP }: { searchParams: Promise<{ preview?: string; athlete?: string }> }) {
   const sp = await spP;
   const session = await getSession();
   if (!session) redirect("/login");
   const user = await prisma.user.findUnique({ where: { id: session.sub } });
   if (!user) redirect("/login");
   if (user.mustChangePin) redirect("/change-pin");
+
+  // A coach can open any athlete's at-home week from the coach athlete page (?athlete=<id>): that athlete's
+  // lane and track, with what they logged, read-only. Without it a coach sees the plain week (no lane).
+  const isCoach = user.role === "COACH";
+  const viewed =
+    isCoach && sp.athlete ? await prisma.user.findUnique({ where: { id: sp.athlete } }) : null;
+  const target = viewed && viewed.role === "PLAYER" ? viewed : user;
 
   const state = await prisma.programState.findUnique({ where: { id: "current" } });
   let trackKey = state?.trackKey ?? "phase1";
@@ -44,7 +51,7 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
   const readOnly = preview || user.role !== "PLAYER";
   const track = getTrack(trackKey);
   const prepWeek = prepWeekOf(trackKey, week);
-  const p0 = trackKey === "phase0" ? phase0Week(week, user.position ?? null) : null;
+  const p0 = trackKey === "phase0" ? phase0Week(week, target.position ?? null) : null;
   const period = getPeriod(trackKey, week);
   const info = weekInfo(trackKey, week);
   const role = user.role === "COACH" ? "COACH" : "PLAYER";
@@ -68,7 +75,7 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
       </div>
     );
 
-  const planDays = homePlanDays(trackKey, week, user);
+  const planDays = homePlanDays(trackKey, week, target);
   if (!planDays || planDays.length === 0) {
     if (trackKey === "phase0") return none("Recovery week: no sessions.");
     if (period && isTestPeriod(period)) return none("Testing is done at school with a coach.");
@@ -76,10 +83,10 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
   }
 
   const [schoolRows, home] = await Promise.all([
-    readOnly || trackKey === "phase0"
+    preview || target.role !== "PLAYER" || trackKey === "phase0"
       ? Promise.resolve([] as { planDay: string }[])
-      : prisma.setLog.findMany({ where: { athleteId: user.id, trackKey, week }, select: { planDay: true } }),
-    readOnly ? Promise.resolve({ ok: true as const, rows: [] }) : homeRowsFor({ athleteId: user.id, trackKey, week }),
+      : prisma.setLog.findMany({ where: { athleteId: target.id, trackKey, week }, select: { planDay: true } }),
+    preview || target.role !== "PLAYER" ? Promise.resolve({ ok: true as const, rows: [] }) : homeRowsFor({ athleteId: target.id, trackKey, week }),
   ]);
   const schoolDays = new Set(schoolRows.map((r) => r.planDay));
   const homeRows = home.ok ? home.rows : [];
@@ -106,11 +113,20 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
         <div className="text-xs uppercase tracking-wide text-accent font-display font-semibold">At Home &middot; {track?.name ?? "Program"}</div>
         <h2 className="text-lg mt-0.5">{weekLabel}</h2>
         {weekDates && <div className="text-sm text-muted mt-0.5">{weekDates}</div>}
+        {target.id !== user.id && (
+          <p className="text-sm mt-2">
+            Viewing <span className="font-semibold">{target.name}</span>&rsquo;s at-home week{target.position ? ` (${target.position})` : ""}. Read-only.{" "}
+            <a href={`/coach/athletes/${target.id}`} className="text-accent font-semibold">Back to {target.name}</a>
+          </p>
+        )}
+        {isCoach && target.id === user.id && (
+          <p className="text-sm mt-2">Coach view: the plain week. Open a player from the roster and tap At-home workout to see their lane and what they logged.</p>
+        )}
         <p className="text-sm mt-2">Can&rsquo;t make the weight room? Do your day here. Same days as This Week, done with what you have.</p>
         <p className="text-xs text-muted mt-2">{homeEffort(trackKey, week)}</p>
         <p className="text-xs text-muted mt-1">{HOME_SAFETY}</p>
         {preview && <p className="text-sm text-warning mt-2">Preview of {track?.name ?? trackKey} {weekLabel}: display only, nothing is saved.</p>}
-        {!home.ok && <p className="text-sm text-warning mt-2">At Home logging isn&rsquo;t switched on yet. Tell your coach.</p>}
+        {!home.ok && !isCoach && <p className="text-sm text-warning mt-2">At Home logging isn&rsquo;t switched on yet. Tell your coach.</p>}
       </div>
       <HomeWeek days={days} readOnly={readOnly || !home.ok} todayName={todayName} />
     </>
