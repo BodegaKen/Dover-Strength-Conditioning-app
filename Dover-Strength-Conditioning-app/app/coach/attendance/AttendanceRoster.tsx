@@ -17,10 +17,10 @@ export type RosterRow = {
 // another gym).
 function stateOf(r: RosterRow): { label: string; tone: string } {
   if (r.present === false) return { label: "✗ Absent (coach)", tone: "border-danger bg-danger-bg text-danger" };
-  if (r.present === true && r.appState === "complete") return { label: "✓ Present, completed", tone: "border-good bg-good-bg text-good" };
-  if (r.present === true) return { label: r.appState === "partial" ? "✓ Present, incomplete" : "✓ Present, nothing logged", tone: "border-good bg-good-bg text-good" };
-  if (r.appState === "complete") return { label: "✓ Credited: completed in app", tone: "border-good bg-good-bg text-good" };
-  if (r.appState === "partial") return { label: "Partly logged (not credited)", tone: "border-warning bg-warning-bg text-warning" };
+  if (r.present === true && r.appState === "complete") return { label: "✓ Weight room, all logged", tone: "border-good bg-good-bg text-good" };
+  if (r.present === true) return { label: r.appState === "partial" ? "✓ Weight room, partly logged" : "✓ Weight room", tone: "border-good bg-good-bg text-good" };
+  if (r.appState === "complete") return { label: "✓ App: trained outside the weight room", tone: "border-good bg-good-bg text-good" };
+  if (r.appState === "partial") return { label: "Partly logged in app (not credited)", tone: "border-warning bg-warning-bg text-warning" };
   return { label: "Not marked", tone: "border-line text-muted" };
 }
 

@@ -155,7 +155,9 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
   const logPeriod = getPeriod(logKey, logWeek);
   const logInfo = weekInfo(logKey, logWeek);
 
-  type Chip = { label: string; title: string; state: "done" | "partial" | "none" };
+  // source: where a done day came from. "room" = a coach's Present mark (in the school weight room; wins over any
+  // app logging that day), "app" = finished in the app with no Present mark (trained outside the weight room).
+  type Chip = { label: string; title: string; state: "done" | "partial" | "none"; source?: "room" | "app" };
   const MONTH: Record<string, number> = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
   const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -196,7 +198,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
         const m = d.day.match(/^(\w+),\s+([A-Z][a-z]{2}) (\d{1,2})$/);
         const iso = year && m && MONTH[m[2]] ? `${year}-${pad(MONTH[m[2]])}-${pad(Number(m[3]))}` : null;
         const mark = iso ? markKey.get(`${a.id}|${iso}`) : undefined;
-        return { label: m ? m[1].slice(0, 3) : d.day, title: d.day + (mark === false ? " (marked absent)" : mark === true ? " (marked present)" : ""), state: mark === true ? "done" : "none" } as Chip;
+        return { label: m ? m[1].slice(0, 3) : d.day, title: d.day + (mark === false ? " (marked absent)" : mark === true ? " (marked present)" : ""), state: mark === true ? "done" : "none", source: mark === true ? "room" : undefined } as Chip;
       });
     }
     const out: Chip[] = [];
@@ -243,6 +245,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
           label,
           title: `${d.day}${d.title ? ` - ${d.title}` : ""} (coach-run)${markNote || (timed ? " - time entered" : "")}`,
           state: mark !== false && (mark === true || timed) ? "done" : "none",
+          source: mark !== false && (mark === true || timed) ? "room" : undefined,
         });
         continue;
       }
@@ -253,6 +256,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
         label,
         title: (d.title ? `${d.day} - ${d.title}` : d.day) + (markNote || (present ? " - marked present" : "")),
         state: mark === false ? "none" : present || prog.complete ? "done" : prog.started ? "partial" : "none",
+        source: mark === false ? undefined : present ? "room" : prog.complete ? "app" : undefined,
       });
     }
     return out;
@@ -302,9 +306,11 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
           </div>
           <p className="text-sm text-muted my-2">
             Each athlete&rsquo;s scheduled sessions this week, from what they log in the app: <span className="text-good font-semibold">Done</span> = every
-            item logged, <span className="text-warning font-semibold">Partial</span> = some logged. &ldquo;Phase to date&rdquo; counts every scheduled
-            session from Week 1 through the week shown. A coach&rsquo;s Present mark in the roll call below also counts a day as done (for
-            athletes without a phone), and an Absent mark overrides what was logged. Phase 0 sessions and coach-run days (Phase 3&rsquo;s Tuesday and
+            item logged, <span className="text-warning font-semibold">Partial</span> = some logged. <span className="text-good font-semibold">Room</span> = marked
+            Present in the school weight room (logging on a phone that day doesn&rsquo;t change it); <span className="text-good font-semibold">App</span> =
+            finished in the app with no Present mark, so trained outside the weight room (a gym membership or home gym). &ldquo;Phase to date&rdquo; counts every scheduled
+            session from Week 1 through the week shown. A Present mark in the roll call below counts the day as done in the weight room, and an Absent mark overrides
+            what was logged. Phase 0 sessions and coach-run days (Phase 3&rsquo;s Tuesday and
             Thursday field days and the test and makeup days) have nothing to log, so they count only from the roll call, or from a time entered on the
             Speed tab that day. Multi-Sport athletes count against 2 Prep sessions a week (any 2 of the 4).
           </p>
@@ -336,6 +342,9 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
                             }`}
                           >
                             {c.label}
+                            {c.state === "done" && c.source && (
+                              <span className="opacity-80">{c.source === "room" ? " · Room" : " · App"}</span>
+                            )}
                           </span>
                         ))}
                       </div>
@@ -375,8 +384,8 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
                   </>
                 ) : (
                   <>
-                    <span className="font-semibold">Scheduled:</span> {coachDay.title}. Athletes who log in the app are credited automatically; mark
-                    Present for anyone training without a phone.
+                    <span className="font-semibold">Scheduled:</span> {coachDay.title}. Mark Present for everyone in the weight room. Anyone who finishes
+                    the day in the app without a Present mark is credited as training outside the weight room.
                   </>
                 )}
               </div>
@@ -407,7 +416,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
           <h3 className="text-base mb-1">{monthLabel} roll-call tally</h3>
           <p className="text-sm text-muted mb-3">
             {monthDays.length} session{monthDays.length === 1 ? "" : "s"} this month, counted the same way as the weekly table above.
-            &ldquo;Credited&rdquo; = marked present by a coach, or finished in the app. Multi-Sport athletes count 2 sessions a week in
+            &ldquo;Credited&rdquo; = marked present by a coach (weight room), or finished in the app without a Present mark (outside the weight room). Multi-Sport athletes count 2 sessions a week in
             Prep and Phase 1-2 training weeks; test days count in full.
           </p>
           <div className="overflow-x-auto -mx-4 px-4">
@@ -416,8 +425,8 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
                 <tr className="text-left text-muted uppercase text-xs tracking-wide">
                   <th className="py-1.5 pr-3">Athlete</th>
                   <th className="py-1.5 pr-3">Credited</th>
-                  <th className="py-1.5 pr-3">In the room</th>
-                  <th className="py-1.5 pr-3">App only</th>
+                  <th className="py-1.5 pr-3">Weight room</th>
+                  <th className="py-1.5 pr-3">App (outside)</th>
                 </tr>
               </thead>
               <tbody>
