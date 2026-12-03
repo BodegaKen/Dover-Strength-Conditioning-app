@@ -20,6 +20,7 @@ export default function NavBar({ role, name }: { role: "PLAYER" | "COACH"; name:
         ]
       : [
           { href: "/dashboard", label: "This Week" },
+          { href: "/home", label: "At Home" },
           { href: "/calendar", label: "Calendar" },
           { href: "/progress", label: "Progress" },
           { href: "/docs", label: "Docs" },

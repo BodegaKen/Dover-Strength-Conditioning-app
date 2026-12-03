@@ -9,6 +9,7 @@ export type RosterRow = {
   position: string | null;
   present: boolean | null; // coach roll call: true present, false absent, null not marked
   appState: "complete" | "partial" | "none"; // from the athlete's own logging that day
+  home?: string | null; // At Home tab: "At home - Dumbbells ✓" when a home version is dated this day (display only)
 };
 
 // Credit rule: a coach's Absent mark always stands; otherwise an athlete is credited as present if a
@@ -78,6 +79,7 @@ export default function AttendanceRoster({ date, rows }: { date: string; rows: R
                 {r.position && <span className="text-muted text-xs">{r.position}</span>}
               </div>
               <span className={`text-xs rounded-full px-2.5 py-1 border ${st.tone}`}>{st.label}</span>
+              {r.home && <span className="text-xs rounded-full px-2.5 py-1 border border-accent text-accent">{r.home}</span>}
               <div className="flex gap-1">
                 <button type="button" disabled={busy} onClick={() => send({ athleteId: r.id, present: r.present === true ? null : true })}
                   className={`text-xs uppercase tracking-wide rounded-md px-2.5 py-1.5 border ${r.present === true ? "border-good bg-good-bg text-good font-semibold" : "border-line"}`}>

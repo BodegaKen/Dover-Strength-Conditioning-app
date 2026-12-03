@@ -12,6 +12,7 @@ import { PHASE0_WEEKS } from "@/lib/phase0";
 import { validDate } from "@/lib/validate";
 import { rollCallDayFor, nextRollCallDate, dateOfPlanDay } from "@/lib/coachDays";
 import { sprintTable } from "@/lib/sprints";
+import { homeRowsFor, summarizeHomeDays, homeTag } from "@/lib/homePlan";
 import NavBar from "@/components/NavBar";
 import AttendanceRoster, { type RosterRow } from "./AttendanceRoster";
 
@@ -69,12 +70,23 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
 
   const dayMarks = new Map<string, boolean>();
   for (const m of marks ?? []) if (m.date === date) dayMarks.set(m.athleteId, m.present);
+  // At Home tab: tag athletes who logged a home version dated this day. Display only, no credit; an empty
+  // list if the HomeLog table hasn't been created yet.
+  const homeOnDay = new Map<string, string>();
+  const home = await homeRowsFor({ athleteId: { in: ids }, date });
+  if (home.ok) {
+    for (const a of athletes) {
+      const mine = home.rows.filter((r) => r.athleteId === a.id);
+      if (mine.length) homeOnDay.set(a.id, summarizeHomeDays(a, mine).map(homeTag).join(", "));
+    }
+  }
   const rows: RosterRow[] = athletes.map((a) => ({
     id: a.id,
     name: a.name,
     position: a.position,
     present: dayMarks.has(a.id) ? (dayMarks.get(a.id) as boolean) : null,
     appState: appStateByDay.get(date)?.get(a.id) ?? "none",
+    home: homeOnDay.get(a.id) ?? null,
   }));
 
   // Month tally. Credit rule: a coach's Absent mark always stands; otherwise a day counts for an athlete

@@ -13,6 +13,7 @@ import { getPeriod, getTrack } from "@/lib/prescription";
 import { buildPlanDays, isTestPeriod, type TrainingTrack, type PullupMode } from "@/lib/plan";
 import { weekInfo } from "@/lib/schedule";
 import Phase0Days from "@/components/Phase0Days";
+import { homeRowsFor, summarizeHomeDays, VERSION_LABEL } from "@/lib/homePlan";
 import { LIFTS, LIFT_LABEL, computeLoadStats, acwrStatus, addDaysISO, todayISO, shownE1RM } from "@/lib/calc";
 import type { AthleteRecord, TestEntryRecord, SessionEntryRecord } from "@/lib/types";
 
@@ -76,6 +77,9 @@ export default async function AthleteDetailPage({
   });
 
   const calendarData = await getCalendarData(athlete.id);
+  // At Home tab: home days this athlete logged (display only; empty until the HomeLog table exists).
+  const homeRes = await homeRowsFor({ athleteId: athlete.id });
+  const homeDays = homeRes.ok ? summarizeHomeDays(athlete, homeRes.rows) : [];
   const calMonth = /^\d{4}-\d{2}$/.test(searchParams?.m ?? "") ? (searchParams.m as string) : todayISO().slice(0, 7);
 
   // latestShown is what the "current numbers" panel displays (pull-up as added weight);
@@ -270,6 +274,28 @@ export default async function AthleteDetailPage({
             basePath={`/coach/athletes/${athlete.id}`}
           />
         </div>
+
+        {homeDays.length > 0 && (
+          <div className="flex flex-col gap-2">
+            <h3 className="text-base">At home</h3>
+            <p className="text-xs text-muted">Days done with the At Home tab. Logged apart from the weight room; never used for maxes, Progress or the leaderboard.</p>
+            <div className="bg-surface border border-line rounded-xl divide-y divide-line">
+              {homeDays.map((h) => (
+                <div key={`${h.trackKey}|${h.week}|${h.planDay}|${h.version}`} className="px-3 py-2 flex flex-wrap items-center gap-2 text-sm">
+                  <span className="num">{fmtDate(h.date)}</span>
+                  <span className="text-muted">
+                    {h.trackKey === "phase1" ? "Phase 1" : h.trackKey === "phase2" ? "Phase 2" : h.trackKey} week {h.week}, {h.planDay}
+                  </span>
+                  <span className="flex-1" />
+                  <span className="text-xs rounded-full px-2.5 py-1 border border-accent text-accent">At home - {VERSION_LABEL[h.version]}</span>
+                  <span className={`text-xs rounded-full px-2.5 py-1 border ${h.complete ? "border-good bg-good-bg text-good" : "border-warning bg-warning-bg text-warning"}`}>
+                    {h.complete ? "✓ Complete" : `${h.done}/${h.total}`}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-col gap-4">
           <h3 className="text-base">Weekly log (max tests &amp; session RPE)</h3>

@@ -51,6 +51,7 @@ model User {
   setLogs      SetLog[]
   attendance   Attendance[]
   sprintTests  SprintTest[]
+  homeLogs     HomeLog[]
 
   @@index([active])
 }
@@ -167,4 +168,29 @@ model SprintTest {
 
   @@unique([athleteId, event, date])
   @@index([event, date])
+}
+
+// At Home tab: sets an athlete logs for the home version of one of their plan days (dumbbells only, or no
+// equipment). Kept apart from SetLog on purpose, so a goblet squat or a push-up can never feed e1RM,
+// Progress or the leaderboard. trackKey/week/planDay name the program day, exactly as in SetLog; item is
+// that station's own storage key (e.g. "squat", "acc_db_bench"), not the home exercise name, so the home
+// day is always derived from the live plan. One version per day (enforced by /api/home).
+model HomeLog {
+  id          String   @id @default(cuid())
+  athleteId   String
+  athlete     User     @relation(fields: [athleteId], references: [id], onDelete: Cascade)
+  date        String   // ISO yyyy-mm-dd the work was actually done
+  trackKey    String   // "phase1" | "phase2"
+  week        Int
+  planDay     String   // "Monday", "Track Day 1", ...
+  version     String   // "DUMBBELL" | "BODYWEIGHT"
+  item        String   // the station's storage key
+  setNumber   Int
+  weight      Float?   // lb of dumbbells held; null for bodyweight work
+  reps        Int?     // reps, seconds for timed holds, or 1 for a done check
+  enteredAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([athleteId, trackKey, week, planDay, version, item, setNumber])
+  @@index([athleteId, date])
 }
