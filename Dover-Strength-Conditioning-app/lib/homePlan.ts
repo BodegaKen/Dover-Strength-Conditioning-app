@@ -164,7 +164,7 @@ const SWAPS: Record<string, SwapPair> = {
   // Finisher
   shoulder_health: {
     DUMBBELL: { label: "Light Dumbbell Reverse Fly, bent over" },
-    BODYWEIGHT: { label: "Prone Y-T-W or Towel Pull-apart", note: "Y-T-W: lie face down, forehead on a towel, thumbs up. Lift both arms a few inches into a Y (overhead), then a T (straight out), then a W (elbows bent, pull them back), squeezing the shoulder blades; 2-second hold each, 8 of each, no weight. Towel Pull-apart: 15-20 pulls with a 1-second squeeze.", entry: "reps" },
+    BODYWEIGHT: { label: "Prone Y-T-W or Towel Pull-apart", note: "Y-T-W: lie face down, forehead on a towel. 8 of each, no weight, 2-second hold at the top.\n1. Y: arms straight overhead at an angle, thumbs up. Lift both arms a few inches off the floor, hold, lower.\n2. T: arms straight out to the sides, thumbs up. Lift, squeeze your shoulder blades together, hold, lower.\n3. W: bend your elbows and pull them down toward your ribs so your arms make a W. Squeeze your shoulder blades together and down, hold, lower.\nSmall, slow lifts: feel it between your shoulder blades, not in your neck or lower back.\nTowel Pull-apart: 15-20 pulls with a 1-second squeeze.", entry: "reps" },
   },
   ms_ohp_db: { DUMBBELL: { label: "Light Dumbbell Overhead Press" }, BODYWEIGHT: { label: "Pike Push-up", entry: "reps" } },
   ms_ohp_barbell: { DUMBBELL: { label: "Light Dumbbell Overhead Press" }, BODYWEIGHT: { label: "Pike Push-up", entry: "reps" } },

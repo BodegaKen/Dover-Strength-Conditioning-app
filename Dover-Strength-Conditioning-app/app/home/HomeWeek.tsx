@@ -182,7 +182,7 @@ function DayPanel({ view, version, picked, readOnly }: { view: HomeDayView; vers
       <>
         <div className="font-bold">{it.label}</div>
         {it.replaces && <div className="text-xs text-muted">In place of: {it.replaces}</div>}
-        {it.note && <div className="text-xs text-muted mt-0.5">{it.note}</div>}
+        {it.note && <div className="text-xs text-muted mt-0.5 whitespace-pre-line">{it.note}</div>}
         {it.details && it.details.length > 0 && (
           <ul className="list-disc ml-5 mt-1 text-sm text-muted flex flex-col gap-0.5">
             {it.details.map((d, i) => <li key={i}>{d}</li>)}
