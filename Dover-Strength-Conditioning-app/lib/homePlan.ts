@@ -38,7 +38,7 @@ export type HomeItem = {
 
 export type HomeDay = { day: string; items: HomeItem[]; notes: Partial<Record<PlanSection, string>> };
 
-type Swap = { label: string; note?: string; unit?: string; entry?: EntryKind; details?: string[] };
+type Swap = { label: string; note?: string; unit?: string; entry?: EntryKind; details?: string[]; reps?: string }; // reps: replaces the programmed count (sets stay as programmed)
 type SwapPair = { DUMBBELL: Swap; BODYWEIGHT: Swap };
 
 const PULL: SwapPair = {
@@ -164,7 +164,7 @@ const SWAPS: Record<string, SwapPair> = {
   // Finisher
   shoulder_health: {
     DUMBBELL: { label: "Light Dumbbell Reverse Fly, bent over" },
-    BODYWEIGHT: { label: "Prone Y-T-W or Towel Pull-apart", note: "Y-T-W: lie face down, forehead on a towel. 8 of each, no weight, 2-second hold at the top.\n1. Y: arms straight overhead at an angle, thumbs up. Lift both arms a few inches off the floor, hold, lower.\n2. T: arms straight out to the sides, thumbs up. Lift, squeeze your shoulder blades together, hold, lower.\n3. W: bend your elbows and pull them down toward your ribs so your arms make a W. Squeeze your shoulder blades together and down, hold, lower.\nSmall, slow lifts: feel it between your shoulder blades, not in your neck or lower back.\nTowel Pull-apart: 15-20 pulls with a 1-second squeeze.", entry: "reps" },
+    BODYWEIGHT: { label: "Prone Y-T-W", reps: "8", note: "Lie face down, forehead on a towel, no weight. One rep = one Y, one T and one W, with a 2-second hold at the top of each.\n1. Y: arms straight overhead at an angle, thumbs up. Lift both arms a few inches off the floor, hold, lower.\n2. T: arms straight out to the sides, thumbs up. Lift, squeeze your shoulder blades together, hold, lower.\n3. W: bend your elbows and pull them down toward your ribs so your arms make a W. Squeeze your shoulder blades together and down, hold, lower.\nSmall, slow lifts: feel it between your shoulder blades, not in your neck or lower back.", entry: "reps" },
   },
   ms_ohp_db: { DUMBBELL: { label: "Light Dumbbell Overhead Press" }, BODYWEIGHT: { label: "Pike Push-up", entry: "reps" } },
   ms_ohp_barbell: { DUMBBELL: { label: "Light Dumbbell Overhead Press" }, BODYWEIGHT: { label: "Pike Push-up", entry: "reps" } },
@@ -368,7 +368,7 @@ function homeItem(ex: PlanExercise, version: HomeVersion, prepWeek: 1 | 2 | null
     label: s.label,
     replaces: s.label === ex.label ? undefined : ex.label,
     sets: entry === "check" ? 1 : ex.sets,
-    reps: repsText,
+    reps: s.reps ?? repsText,
     unit: s.unit ?? ex.unit,
     entry,
     note,
