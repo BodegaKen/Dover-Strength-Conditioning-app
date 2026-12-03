@@ -297,7 +297,10 @@ export default async function AthleteDetailPage({
                 <div key={`${h.trackKey}|${h.week}|${h.planDay}|${h.version}`} className="px-3 py-2 flex flex-wrap items-center gap-2 text-sm">
                   <span className="num">{fmtDate(h.date)}</span>
                   <span className="text-muted">
-                    {h.trackKey === "phase1" ? "Phase 1" : h.trackKey === "phase2" ? "Phase 2" : h.trackKey} week {h.week}, {h.planDay}
+                    {h.trackKey === "phase0"
+                      ? `Prep Week ${h.week - 5}`
+                      : `${h.trackKey === "phase1" ? "Phase 1" : h.trackKey === "phase2" ? "Phase 2" : h.trackKey === "bridge_2_3" ? "Bridge" : h.trackKey} week ${h.week}`}
+                    , {h.planDay}
                   </span>
                   <span className="flex-1" />
                   <span className="text-xs rounded-full px-2.5 py-1 border border-accent text-accent">At home - {VERSION_LABEL[h.version]}</span>
