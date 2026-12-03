@@ -15,6 +15,10 @@ export type CalendarEntry = {
   total: number;
   sets: CalendarSet[];
   detail?: string; // test entries: "5RM 315 -> e1RM 362.5"
+  // Day entries: which program session the sets belong to (used by the coach attendance page).
+  trackKey?: string;
+  week?: number;
+  planDay?: string;
 };
 
 // ISO date -> things the athlete did that day
@@ -73,6 +77,9 @@ export function buildCalendarData(
     (out[date] ??= []).push({
       kind: "day",
       label: first.planDay,
+      trackKey: first.trackKey,
+      week: first.week,
+      planDay: first.planDay,
       complete: progress.complete,
       done: progress.done,
       total: progress.total,

@@ -57,11 +57,39 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
   const byAthleteTests = new Map<string, any[]>();
   for (const t of tests) (byAthleteTests.get(t.athleteId) ?? byAthleteTests.set(t.athleteId, []).get(t.athleteId)!).push(t);
 
+  // Every Present tap (any date), to tell weight-room sessions from app sessions below.
+  const presentOn = new Set<string>(); // `${athleteId}|${date}`
+  try {
+    const ps = await prisma.attendance.findMany({ where: { athleteId: { in: ids }, present: true }, select: { athleteId: true, date: true } });
+    for (const p of ps) presentOn.add(`${p.athleteId}|${p.date}`);
+  } catch {
+    /* attendance table not created yet */
+  }
+  // A logged workout counts as an app session only if the player was NOT tapped Present for the session it belongs
+  // to. A player in the weight room still types their sets on a phone, sometimes that evening or the next day; that
+  // workout is filed under the day the sets were typed, so without this check it would add a second, App credit.
+  const coveredByPresent = (athleteId: string, e: { trackKey?: string; week?: number; planDay?: string }) => {
+    if (!e.trackKey || e.week == null || !e.planDay) return false;
+    const sched = dateOfPlanDay(e.trackKey, e.week, e.planDay);
+    if (sched) return presentOn.has(`${athleteId}|${sched}`);
+    // Multi-Sport "Track Day 1/2" have no fixed weekday: covered if the player was tapped Present that week.
+    const rng = weekRangeISO(e.trackKey, e.week);
+    if (!rng) return false;
+    for (let k = 0; k < 7; k++) {
+      const iso = addDaysISO(rng.start, k);
+      if (iso > rng.end) break;
+      if (presentOn.has(`${athleteId}|${iso}`)) return true;
+    }
+    return false;
+  };
+
   const appStateByDay = new Map<string, Map<string, "complete" | "partial">>(); // date -> athleteId -> state
   for (const a of athletes) {
     const cal = buildCalendarData(a, byAthleteRows.get(a.id) ?? [], byAthleteTests.get(a.id) ?? []);
-    for (const [d, entries] of Object.entries(cal)) {
+    for (const [d, all] of Object.entries(cal)) {
       if (d < monthStart || d > monthEnd) continue;
+      const entries = all.filter((e) => e.kind !== "day" || !coveredByPresent(a.id, e));
+      if (entries.length === 0) continue;
       const m = appStateByDay.get(d) ?? new Map<string, "complete" | "partial">();
       appStateByDay.set(d, m);
       m.set(a.id, entries.some((e) => e.complete) ? "complete" : "partial");
@@ -155,9 +183,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
   const logPeriod = getPeriod(logKey, logWeek);
   const logInfo = weekInfo(logKey, logWeek);
 
-  // source: where a done day came from. "room" = a coach's Present mark (in the school weight room; wins over any
-  // app logging that day), "app" = finished in the app with no Present mark (trained outside the weight room).
-  type Chip = { label: string; title: string; state: "done" | "partial" | "none"; source?: "room" | "app" };
+  type Chip = { label: string; title: string; state: "done" | "partial" | "none" };
   const MONTH: Record<string, number> = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
   const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -198,7 +224,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
         const m = d.day.match(/^(\w+),\s+([A-Z][a-z]{2}) (\d{1,2})$/);
         const iso = year && m && MONTH[m[2]] ? `${year}-${pad(MONTH[m[2]])}-${pad(Number(m[3]))}` : null;
         const mark = iso ? markKey.get(`${a.id}|${iso}`) : undefined;
-        return { label: m ? m[1].slice(0, 3) : d.day, title: d.day + (mark === false ? " (marked absent)" : mark === true ? " (marked present)" : ""), state: mark === true ? "done" : "none", source: mark === true ? "room" : undefined } as Chip;
+        return { label: m ? m[1].slice(0, 3) : d.day, title: d.day + (mark === false ? " (marked absent)" : mark === true ? " (marked present)" : ""), state: mark === true ? "done" : "none" } as Chip;
       });
     }
     const out: Chip[] = [];
@@ -245,7 +271,6 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
           label,
           title: `${d.day}${d.title ? ` - ${d.title}` : ""} (coach-run)${markNote || (timed ? " - time entered" : "")}`,
           state: mark !== false && (mark === true || timed) ? "done" : "none",
-          source: mark !== false && (mark === true || timed) ? "room" : undefined,
         });
         continue;
       }
@@ -256,7 +281,6 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
         label,
         title: (d.title ? `${d.day} - ${d.title}` : d.day) + (markNote || (present ? " - marked present" : "")),
         state: mark === false ? "none" : present || prog.complete ? "done" : prog.started ? "partial" : "none",
-        source: mark === false ? undefined : present ? "room" : prog.complete ? "app" : undefined,
       });
     }
     return out;
@@ -306,11 +330,9 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
           </div>
           <p className="text-sm text-muted my-2">
             Each athlete&rsquo;s scheduled sessions this week, from what they log in the app: <span className="text-good font-semibold">Done</span> = every
-            item logged, <span className="text-warning font-semibold">Partial</span> = some logged. <span className="text-good font-semibold">Room</span> = marked
-            Present in the school weight room (logging on a phone that day doesn&rsquo;t change it); <span className="text-good font-semibold">App</span> =
-            finished in the app with no Present mark, so trained outside the weight room (a gym membership or home gym). &ldquo;Phase to date&rdquo; counts every scheduled
-            session from Week 1 through the week shown. A Present mark in the roll call below counts the day as done in the weight room, and an Absent mark overrides
-            what was logged. Phase 0 sessions and coach-run days (Phase 3&rsquo;s Tuesday and
+            item logged, <span className="text-warning font-semibold">Partial</span> = some logged. &ldquo;Phase to date&rdquo; counts every scheduled
+            session from Week 1 through the week shown. A coach&rsquo;s Present mark in the roll call below also counts a day as done (for
+            athletes without a phone), and an Absent mark overrides what was logged. Phase 0 sessions and coach-run days (Phase 3&rsquo;s Tuesday and
             Thursday field days and the test and makeup days) have nothing to log, so they count only from the roll call, or from a time entered on the
             Speed tab that day. Multi-Sport athletes count against 2 Prep sessions a week (any 2 of the 4).
           </p>
@@ -342,9 +364,6 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
                             }`}
                           >
                             {c.label}
-                            {c.state === "done" && c.source && (
-                              <span className="opacity-80">{c.source === "room" ? " · Room" : " · App"}</span>
-                            )}
                           </span>
                         ))}
                       </div>
