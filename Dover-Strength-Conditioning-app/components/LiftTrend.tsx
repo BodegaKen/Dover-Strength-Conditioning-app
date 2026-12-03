@@ -32,11 +32,11 @@ export default function LiftTrend({ series }: { series: { date: string; value: n
             </ResponsiveContainer>
           </div>
           <div className="text-[0.7rem] text-muted">
-            {series.length} tests &middot; {fmt(first.date)} to {fmt(last.date)}
+            {series.length} tests &middot; {fmt(first.date)} to {fmtY(last.date)}
           </div>
         </>
       ) : (
-        <div className="text-xs text-muted">1 test &middot; {fmt(first.date)}</div>
+        <div className="text-xs text-muted">1 test &middot; {fmtY(first.date)}</div>
       )}
     </div>
   );
@@ -44,5 +44,10 @@ export default function LiftTrend({ series }: { series: { date: string; value: n
 
 function fmt(iso: string): string {
   const d = new Date(iso + "T00:00:00");
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "2-digit" });
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
+function fmtY(iso: string): string {
+  const d = new Date(iso + "T00:00:00");
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
