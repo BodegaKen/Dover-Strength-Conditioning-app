@@ -40,7 +40,7 @@ function countDone(day: HomeDay, vals: Record<string, { weight: string; reps: st
 
 export default function HomeWeek({ days, readOnly, todayName, gymOnThisWeek }: { days: HomeDayView[]; readOnly: boolean; todayName: string; gymOnThisWeek: boolean }) {
   const firstLocked = days.find((d) => d.lockedVersion)?.lockedVersion ?? null;
-  const [version, setVersion] = useState<HomeVersion>(firstLocked ?? "DUMBBELL");
+  const [version, setVersion] = useState<HomeVersion>(firstLocked ?? "GYM");
   const [dayName, setDayName] = useState<string>(
     (days.find((d) => d.day === todayName) ?? days.find((d) => !d.school && !d.lockedVersion) ?? days[0])?.day ?? ""
   );
