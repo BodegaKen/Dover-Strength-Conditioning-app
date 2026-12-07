@@ -15,8 +15,8 @@ import { phase0Week } from "./phase0";
 import { prisma } from "./db";
 
 // GYM = the weight-room day as written, for a player with full equipment outside the weight room (home gym,
-// local gym). Loggable here only in Prep, which has nothing to log on This Week; from Phase 1 on, This Week
-// is where weight-room work is logged (it feeds Progress), so the At Home page points there instead.
+// local gym). Offered only in Prep, which has nothing to log on This Week; from Phase 1 on the tab is hidden
+// and gym work is logged on This Week (Ken, Dec 7: only the Present tap makes a day Weight room).
 export type HomeVersion = "DUMBBELL" | "BODYWEIGHT" | "GYM";
 export const HOME_VERSIONS: HomeVersion[] = ["DUMBBELL", "BODYWEIGHT", "GYM"];
 export const VERSION_LABEL: Record<HomeVersion, string> = { DUMBBELL: "Dumbbells", BODYWEIGHT: "No equipment", GYM: "Full gym" };

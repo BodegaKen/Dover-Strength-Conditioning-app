@@ -38,9 +38,11 @@ function countDone(day: HomeDay, vals: Record<string, { weight: string; reps: st
   return { done, total, complete: total > 0 && done >= total };
 }
 
-export default function HomeWeek({ days, readOnly, todayName, gymOnThisWeek }: { days: HomeDayView[]; readOnly: boolean; todayName: string; gymOnThisWeek: boolean }) {
+// showGym: Full gym is offered only in Prep; from Phase 1 on, gym work is logged on This Week.
+export default function HomeWeek({ days, readOnly, todayName, showGym }: { days: HomeDayView[]; readOnly: boolean; todayName: string; showGym: boolean }) {
   const firstLocked = days.find((d) => d.lockedVersion)?.lockedVersion ?? null;
-  const [version, setVersion] = useState<HomeVersion>(firstLocked ?? "GYM");
+  const tabs = VERSIONS.filter((t) => showGym || t.v !== "GYM");
+  const [version, setVersion] = useState<HomeVersion>(firstLocked ?? tabs[0].v);
   const [dayName, setDayName] = useState<string>(
     (days.find((d) => d.day === todayName) ?? days.find((d) => !d.school && !d.lockedVersion) ?? days[0])?.day ?? ""
   );
@@ -51,7 +53,7 @@ export default function HomeWeek({ days, readOnly, todayName, gymOnThisWeek }: {
   return (
     <div className="flex flex-col gap-4">
       <div className="bg-surface border border-line rounded-xl p-1 flex gap-1" role="tablist" aria-label="Version">
-        {VERSIONS.map(({ v, label }) => (
+        {tabs.map(({ v, label }) => (
           <button
             key={v}
             type="button"
@@ -85,15 +87,7 @@ export default function HomeWeek({ days, readOnly, todayName, gymOnThisWeek }: {
         })}
       </div>
 
-      {version === "GYM" && gymOnThisWeek && !sel.lockedVersion ? (
-        <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-2">
-          <h3 className="text-base">{sel.day} with full gym equipment</h3>
-          <p className="text-sm">Do the day as written on This Week and log your sets there.</p>
-          <a href="/dashboard" className="self-start bg-accent text-accent-ink font-display uppercase tracking-wide font-bold rounded-md px-5 py-2.5">Open This Week</a>
-        </div>
-      ) : (
       <DayPanel key={`${sel.day}:${sel.lockedVersion ?? version}`} view={sel} version={sel.lockedVersion ?? version} picked={version} readOnly={readOnly} />
-      )}
     </div>
   );
 }
