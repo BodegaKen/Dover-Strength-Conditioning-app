@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { CalendarData } from "@/lib/calendar";
 import { summarizeSets } from "@/lib/calendar";
+import { mondayOf, addDaysISO } from "@/lib/calc";
 import phaseCal from "../data/phase-calendar.json";
 
 // Planned sessions from data/phase-calendar.json: a colored bar under the date. s = scheduled session,
@@ -52,6 +53,11 @@ export default function MonthCalendar({
 
   const monthDates = Object.keys(data).filter((d) => d.startsWith(month)).sort();
   const trainedDays = monthDates.filter((d) => data[d].some((e) => e.complete)).length;
+  // The logged list below the grid shows one week (Mon-Sun): the week of the picked day, else this week.
+  const weekStart = mondayOf(selected ?? today);
+  const weekEnd = addDaysISO(weekStart, 6);
+  const weekDates = Object.keys(data).filter((d) => d >= weekStart && d <= weekEnd).sort();
+  const weekTitle = `Week of ${fmtDate(weekStart)}`;
   const title = first.toLocaleDateString("en-US", { month: "long", year: "numeric" });
   const planInMonth = cells.filter((c): c is string => !!c && !!PLAN_DAYS[c]).map((c) => PLAN_DAYS[c]);
   const planPhases = Array.from(new Set(planInMonth.map((p) => p[0])));
@@ -164,8 +170,9 @@ export default function MonthCalendar({
 
       {showLog && (
       <div className="flex flex-col gap-3">
-        {monthDates.length === 0 && <p className="text-sm text-muted">Nothing logged this month yet.</p>}
-        {monthDates
+        <h3 className="text-sm uppercase tracking-wide text-muted font-display">{weekTitle}</h3>
+        {weekDates.length === 0 && <p className="text-sm text-muted">Nothing logged this week yet.</p>}
+        {weekDates
           .slice()
           .reverse()
           .map((d) => (

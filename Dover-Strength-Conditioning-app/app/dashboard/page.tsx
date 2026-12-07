@@ -11,6 +11,10 @@ import NavBar from "@/components/NavBar";
 import DayCards from "@/components/DayCards";
 import LogForms from "./LogForms";
 import Phase0Days from "@/components/Phase0Days";
+import HomeWeek from "@/app/home/HomeWeek";
+import { homeDayViews } from "@/lib/homeViews";
+import { prepWeekOf } from "@/lib/homePlan";
+import { phase0Week } from "@/lib/phase0";
 
 const DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
@@ -111,6 +115,11 @@ export default async function DashboardPage() {
       : null;
 
   const info = weekInfo(trackKey, week);
+  // Prep (Phase 0 Weeks 6-7): the weight-room day is loggable here, like Phase 1. Saved through /api/home as the
+  // Full gym version (HomeLog); a complete day counts on the attendance page (Present tap = weight room, else App).
+  const prepLog = prepWeekOf(trackKey, week) ? await homeDayViews(user, trackKey, week, ["GYM"], true) : null;
+  const p0w = trackKey === "phase0" ? phase0Week(week, user.position ?? null) : null;
+  const todayName = DAY_ORDER[(new Date(todayISO() + "T00:00:00").getDay() + 6) % 7];
   const progressByDay = planDays.map((d) => {
     const rows = setRows.filter((r) => r.planDay === d.day);
     return { day: d, rows, progress: dayProgress(d, rows) };
@@ -176,7 +185,29 @@ export default async function DashboardPage() {
         </div>
 
         {trackKey === "phase0" ? (
-          <Phase0Days week={week} position={user.position ?? null} />
+          prepLog?.days && p0w ? (
+            <div className="flex flex-col gap-3">
+              <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-1.5">
+                <div className="text-xs uppercase tracking-wide text-muted font-semibold">
+                  Phase 0 &middot; {p0w.label} &middot; {p0w.title}
+                </div>
+                <div className="text-xs text-muted">{p0w.dates}</div>
+                {p0w.note && <p className="text-sm">{p0w.note}</p>}
+                <p className="text-sm">Log your sets for the day below, then tap Save.</p>
+                {!prepLog.ok && <p className="text-sm text-warning">Logging isn&rsquo;t switched on yet. Tell your coach.</p>}
+              </div>
+              <HomeWeek days={prepLog.days} readOnly={user.role !== "PLAYER" || !prepLog.ok} todayName={todayName} versions={["GYM"]} where="week" />
+              {p0w.footer && (
+                <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-2 text-sm text-muted">
+                  {p0w.footer.map((f, i) => (
+                    <p key={i}>{f}</p>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <Phase0Days week={week} position={user.position ?? null} />
+          )
         ) : testWeek ? (
           <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-4">
             {testGroups.map((group) => (

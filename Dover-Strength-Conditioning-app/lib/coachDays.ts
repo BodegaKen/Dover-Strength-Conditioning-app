@@ -32,7 +32,10 @@ export function rollCallDayFor(date: string): RollCallDay | null {
   if (!entry) return null;
   const coach = coachRunDayFor(date);
   const title = coach?.title ?? `${CAL_PHASES[entry[0]]?.label ?? entry[0]} ${KIND_LABEL[entry[1]] ?? "session"}`;
-  return { title, coachRun: coach != null };
+  // Prep Weeks 6-7 (phase0 weeks 6 and 7, lib/homePlan.ts PREP_WEEKS) are loggable on This Week, so they are
+  // regular scheduled days here, not coach-run.
+  const loggablePrep = coach?.trackKey === "phase0" && (coach.week === 6 || coach.week === 7);
+  return { title, coachRun: coach != null && !loggablePrep };
 }
 
 // Nearest scheduled session date strictly after (dir = 1) or before (dir = -1) the given date.

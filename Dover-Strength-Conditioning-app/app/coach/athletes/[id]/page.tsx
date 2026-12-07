@@ -305,7 +305,7 @@ export default async function AthleteDetailPage({
                     , {h.planDay}
                   </span>
                   <span className="flex-1" />
-                  <span className="text-xs rounded-full px-2.5 py-1 border border-accent text-accent">At home - {VERSION_LABEL[h.version]}</span>
+                  <span className="text-xs rounded-full px-2.5 py-1 border border-accent text-accent">{h.version === "GYM" ? "This Week (Prep)" : `At home - ${VERSION_LABEL[h.version]}`}</span>
                   <span className={`text-xs rounded-full px-2.5 py-1 border ${h.complete ? "border-good bg-good-bg text-good" : "border-warning bg-warning-bg text-warning"}`}>
                     {h.complete ? "✓ Complete" : `${h.done}/${h.total}`}
                   </span>

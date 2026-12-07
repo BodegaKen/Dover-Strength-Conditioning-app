@@ -35,7 +35,7 @@ export async function getCalendarData(athleteId: string): Promise<CalendarData> 
   const athlete = await prisma.user.findUnique({ where: { id: athleteId } });
   const out = buildCalendarData(athlete, rows as any[], tests);
   // A coach's Present mark counts the day as done (as on the coach attendance page), so it also gets the
-  // green check here. This is how Prep sessions, which have nothing to log, show as completed.
+  // green check here (a tapped-in day with nothing logged shows as "Session completed").
   let present: { date: string }[] = [];
   try {
     present = await prisma.attendance.findMany({ where: { athleteId, present: true }, select: { date: true } });
@@ -60,7 +60,7 @@ export async function getCalendarData(athleteId: string): Promise<CalendarData> 
         const shownAs = (item: string) => (CHECK_KEYS.has(item) || TIME_KEYS.has(item) ? item : homeLabel.get(item) ?? item);
         (out[h.date] ??= []).push({
           kind: "day",
-          label: `${h.planDay} at home (${VERSION_LABEL[h.version]})`,
+          label: h.version === "GYM" ? h.planDay : `${h.planDay} at home (${VERSION_LABEL[h.version]})`,
           trackKey: h.trackKey,
           week: h.week,
           planDay: h.planDay,

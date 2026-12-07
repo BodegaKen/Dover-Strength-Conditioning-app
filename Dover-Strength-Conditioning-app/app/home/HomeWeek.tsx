@@ -10,7 +10,7 @@ export type HomeDayView = {
   school: boolean; // already logged in the weight room (This Week)
   lockedVersion: HomeVersion | null; // version this day was already logged in at home
   date: string | null;
-  versions: Record<HomeVersion, HomeDay>;
+  versions: Partial<Record<HomeVersion, HomeDay>>;
   rows: HomeRow[];
 };
 
@@ -38,10 +38,11 @@ function countDone(day: HomeDay, vals: Record<string, { weight: string; reps: st
   return { done, total, complete: total > 0 && done >= total };
 }
 
-// showGym: Full gym is offered only in Prep; from Phase 1 on, gym work is logged on This Week.
-export default function HomeWeek({ days, readOnly, todayName, showGym }: { days: HomeDayView[]; readOnly: boolean; todayName: string; showGym: boolean }) {
-  const firstLocked = days.find((d) => d.lockedVersion)?.lockedVersion ?? null;
-  const tabs = VERSIONS.filter((t) => showGym || t.v !== "GYM");
+// versions: the tabs this page offers. At Home: Dumbbells and No equipment. This Week in Prep: Full gym only
+// (no tab bar), the weight-room day as written. where: "home" (At Home tab) or "week" (This Week tab).
+export default function HomeWeek({ days, readOnly, todayName, versions, where }: { days: HomeDayView[]; readOnly: boolean; todayName: string; versions: HomeVersion[]; where: "home" | "week" }) {
+  const tabs = VERSIONS.filter((t) => versions.includes(t.v));
+  const firstLocked = days.find((d) => d.lockedVersion && versions.includes(d.lockedVersion))?.lockedVersion ?? null;
   const [version, setVersion] = useState<HomeVersion>(firstLocked ?? tabs[0].v);
   const [dayName, setDayName] = useState<string>(
     (days.find((d) => d.day === todayName) ?? days.find((d) => !d.school && !d.lockedVersion) ?? days[0])?.day ?? ""
@@ -52,6 +53,7 @@ export default function HomeWeek({ days, readOnly, todayName, showGym }: { days:
 
   return (
     <div className="flex flex-col gap-4">
+      {tabs.length > 1 && (
       <div className="bg-surface border border-line rounded-xl p-1 flex gap-1" role="tablist" aria-label="Version">
         {tabs.map(({ v, label }) => (
           <button
@@ -68,11 +70,12 @@ export default function HomeWeek({ days, readOnly, todayName, showGym }: { days:
           </button>
         ))}
       </div>
+      )}
 
       <div className="flex flex-wrap gap-2">
         {days.map((d) => {
           const active = d.day === sel.day;
-          const tag = d.school ? "Weight room" : d.lockedVersion ? VERSION_LABEL[d.lockedVersion] : null;
+          const tag = d.school ? "Weight room" : d.lockedVersion ? (d.lockedVersion === "GYM" ? (where === "week" ? "Logged" : "This Week") : VERSION_LABEL[d.lockedVersion]) : null;
           return (
             <button
               key={d.day}
@@ -87,14 +90,22 @@ export default function HomeWeek({ days, readOnly, todayName, showGym }: { days:
         })}
       </div>
 
-      <DayPanel key={`${sel.day}:${sel.lockedVersion ?? version}`} view={sel} version={sel.lockedVersion ?? version} picked={version} readOnly={readOnly} />
+      {sel.lockedVersion && !versions.includes(sel.lockedVersion) ? (
+        <div className="bg-surface border border-line rounded-xl p-4 text-sm">
+          {sel.lockedVersion === "GYM"
+            ? `${sel.day} is logged on This Week.`
+            : `${sel.day} is logged on At Home (${VERSION_LABEL[sel.lockedVersion]}).`}
+        </div>
+      ) : (
+        <DayPanel key={`${sel.day}:${sel.lockedVersion ?? version}`} view={sel} version={sel.lockedVersion ?? version} picked={version} readOnly={readOnly} where={where} />
+      )}
     </div>
   );
 }
 
-function DayPanel({ view, version, picked, readOnly }: { view: HomeDayView; version: HomeVersion; picked: HomeVersion; readOnly: boolean }) {
+function DayPanel({ view, version, picked, readOnly, where }: { view: HomeDayView; version: HomeVersion; picked: HomeVersion; readOnly: boolean; where: "home" | "week" }) {
   const router = useRouter();
-  const day = view.versions[version];
+  const day = view.versions[version] as HomeDay;
   const k = (item: string, n: number) => `${item}:${n}`;
   const [vals, setVals] = useState<Record<string, { weight: string; reps: string }>>(() => {
     const o: Record<string, { weight: string; reps: string }> = {};
@@ -224,7 +235,7 @@ function DayPanel({ view, version, picked, readOnly }: { view: HomeDayView; vers
   return (
     <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-4">
       <div>
-        <h3 className="text-base">{view.day} {version === "GYM" ? "with full gym equipment" : "at home"}</h3>
+        <h3 className="text-base">{where === "week" ? view.day : `${view.day} at home`}</h3>
         {view.school && (
           <p className="text-sm text-warning mt-1">You logged {view.day} in the weight room on This Week, so there&rsquo;s nothing to log here.</p>
         )}

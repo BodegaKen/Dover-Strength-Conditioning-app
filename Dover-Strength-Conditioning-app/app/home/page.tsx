@@ -6,19 +6,10 @@ import { isTestPeriod } from "@/lib/plan";
 import { weekInfo } from "@/lib/schedule";
 import { phase0Week } from "@/lib/phase0";
 import { todayISO } from "@/lib/calc";
-import {
-  buildHomeDay,
-  homePlanDays,
-  homeRowsFor,
-  homeEffort,
-  HOME_SAFETY,
-  isHomeVersion,
-  gymLoggable,
-  prepWeekOf,
-  type HomeVersion,
-} from "@/lib/homePlan";
+import { homeEffort, HOME_SAFETY } from "@/lib/homePlan";
+import { homeDayViews } from "@/lib/homeViews";
 import NavBar from "@/components/NavBar";
-import HomeWeek, { type HomeDayView } from "./HomeWeek";
+import HomeWeek from "./HomeWeek";
 
 // At Home: the athlete's own lift days for the team's current week, each station swapped for its dumbbell or
 // no-equipment version (lib/homePlan.ts). Covers Prep (Phase 0 Weeks 6-7), Phase 1, Phase 2 and the Phase 2-3
@@ -51,7 +42,6 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
   }
   const readOnly = preview || user.role !== "PLAYER";
   const track = getTrack(trackKey);
-  const prepWeek = prepWeekOf(trackKey, week);
   const p0 = trackKey === "phase0" ? phase0Week(week, target.position ?? null) : null;
   const period = getPeriod(trackKey, week);
   const info = weekInfo(trackKey, week);
@@ -76,34 +66,13 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
       </div>
     );
 
-  const planDays = homePlanDays(trackKey, week, target);
-  if (!planDays || planDays.length === 0) {
+  const { days, ok: homeOk } = await homeDayViews(target, trackKey, week, ["DUMBBELL", "BODYWEIGHT"], !preview);
+  if (!days) {
     if (trackKey === "phase0") return none("Recovery week: no sessions.");
     if (period && isTestPeriod(period)) return none("Testing is done at school with a coach.");
     return none("Follow This Week.");
   }
-
-  const [schoolRows, home] = await Promise.all([
-    preview || target.role !== "PLAYER" || trackKey === "phase0"
-      ? Promise.resolve([] as { planDay: string }[])
-      : prisma.setLog.findMany({ where: { athleteId: target.id, trackKey, week }, select: { planDay: true } }),
-    preview || target.role !== "PLAYER" ? Promise.resolve({ ok: true as const, rows: [] }) : homeRowsFor({ athleteId: target.id, trackKey, week }),
-  ]);
-  const schoolDays = new Set(schoolRows.map((r) => r.planDay));
-  const homeRows = home.ok ? home.rows : [];
-
-  const days: HomeDayView[] = planDays.map((d) => {
-    const rows = homeRows.filter((r) => r.planDay === d.day);
-    const used = rows.find((r) => isHomeVersion(r.version))?.version as HomeVersion | undefined;
-    return {
-      day: d.day,
-      school: schoolDays.has(d.day),
-      lockedVersion: used ?? null,
-      date: rows[0]?.date ?? null,
-      versions: { DUMBBELL: buildHomeDay(d, "DUMBBELL", prepWeek), BODYWEIGHT: buildHomeDay(d, "BODYWEIGHT", prepWeek), GYM: buildHomeDay(d, "GYM", prepWeek) },
-      rows: rows.map((r) => ({ item: r.item, setNumber: r.setNumber, weight: r.weight, reps: r.reps })),
-    };
-  });
+  const home = { ok: homeOk };
 
   const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   const todayName = weekdays[new Date(todayISO() + "T00:00:00").getDay()];
@@ -123,13 +92,13 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
         {isCoach && target.id === user.id && (
           <p className="text-sm mt-2">Coach view: the plain week. Open a player from the roster and tap At-home workout to see their lane and what they logged.</p>
         )}
-        <p className="text-sm mt-2">Can&rsquo;t make the weight room? Do your day here. Same days as This Week, done with what you have.{gymLoggable(trackKey, week) ? " Full gym: the weight-room day for a home gym or a local gym." : ""}</p>
+        <p className="text-sm mt-2">Can&rsquo;t make the weight room? Do your day here. Same days as This Week, done with what you have.</p>
         <p className="text-xs text-muted mt-2">{homeEffort(trackKey, week)}</p>
         <p className="text-xs text-muted mt-1">{HOME_SAFETY}</p>
         {preview && <p className="text-sm text-warning mt-2">Preview of {track?.name ?? trackKey} {weekLabel}: display only, nothing is saved.</p>}
         {!home.ok && !isCoach && <p className="text-sm text-warning mt-2">At Home logging isn&rsquo;t switched on yet. Tell your coach.</p>}
       </div>
-      <HomeWeek days={days} readOnly={readOnly || !home.ok} todayName={todayName} showGym={gymLoggable(trackKey, week)} />
+      <HomeWeek days={days} readOnly={readOnly || !home.ok} todayName={todayName} versions={["DUMBBELL", "BODYWEIGHT"]} where="home" />
     </>
   );
 }

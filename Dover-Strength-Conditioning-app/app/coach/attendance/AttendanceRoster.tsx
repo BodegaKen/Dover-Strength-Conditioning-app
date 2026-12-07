@@ -20,9 +20,10 @@ function stateOf(r: RosterRow): { label: string; tone: string } {
   if (r.present === false) return { label: "✗ Absent (coach)", tone: "border-danger bg-danger-bg text-danger" };
   if (r.present === true && r.appState === "complete") return { label: "✓ Weight room, all logged", tone: "border-good bg-good-bg text-good" };
   if (r.present === true) return { label: r.appState === "partial" ? "✓ Weight room, partly logged" : "✓ Weight room", tone: "border-good bg-good-bg text-good" };
-  if (r.home?.credited) return { label: `✓ App: at home - ${r.home.version}`, tone: "border-good bg-good-bg text-good" };
+  // home.version "Full gym" = a Prep day logged on This Week (HomeLog): reads like any app day.
+  if (r.home?.credited) return { label: r.home.version === "Full gym" ? "✓ App: trained outside the weight room" : `✓ App: at home - ${r.home.version}`, tone: "border-good bg-good-bg text-good" };
   if (r.appState === "complete") return { label: "✓ App: trained outside the weight room", tone: "border-good bg-good-bg text-good" };
-  if (r.home) return { label: `At home - ${r.home.version} ${r.home.done}/${r.home.total} (not credited)`, tone: "border-warning bg-warning-bg text-warning" };
+  if (r.home) return { label: r.home.version === "Full gym" ? `Partly logged in app ${r.home.done}/${r.home.total} (not credited)` : `At home - ${r.home.version} ${r.home.done}/${r.home.total} (not credited)`, tone: "border-warning bg-warning-bg text-warning" };
   if (r.appState === "partial") return { label: "Partly logged in app (not credited)", tone: "border-warning bg-warning-bg text-warning" };
   return { label: "Not marked", tone: "border-line text-muted" };
 }
@@ -52,7 +53,7 @@ export default function AttendanceRoster({ date, rows }: { date: string; rows: R
     }
   }
 
-  const credited = (r: RosterRow) => r.present === true || (r.present !== false && r.appState === "complete");
+  const credited = (r: RosterRow) => r.present === true || (r.present !== false && (r.appState === "complete" || !!r.home?.credited));
   const present = rows.filter(credited).length;
   const absent = rows.filter((r) => r.present === false).length;
 

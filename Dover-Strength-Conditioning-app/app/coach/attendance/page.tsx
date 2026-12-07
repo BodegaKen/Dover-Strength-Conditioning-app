@@ -369,7 +369,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
           <p className="text-sm text-muted my-2">
             Each athlete&rsquo;s scheduled sessions this week, from what they log in the app: <span className="text-good font-semibold">Done</span> = every
             item logged, <span className="text-warning font-semibold">Partial</span> = some logged. A coach&rsquo;s Present mark in the roll call below also counts a day as done (for
-            athletes without a phone), and an Absent mark overrides what was logged. Phase 0 sessions and coach-run days (Phase 3&rsquo;s Tuesday and
+            athletes without a phone), and an Absent mark overrides what was logged. Coach-run days (Phase 3&rsquo;s Tuesday and
             Thursday field days and the test and makeup days) have nothing to log, so they count only from the roll call, or from a time entered on the
             Speed tab that day. Multi-Sport athletes count against 2 Prep sessions a week (any 2 of the 4).
           </p>
