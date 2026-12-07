@@ -13,6 +13,10 @@ import { getPeriod, getTrack } from "@/lib/prescription";
 import { buildPlanDays, isTestPeriod, type TrainingTrack, type PullupMode } from "@/lib/plan";
 import { weekInfo } from "@/lib/schedule";
 import Phase0Days from "@/components/Phase0Days";
+import HomeWeek from "@/app/home/HomeWeek";
+import { homeDayViews } from "@/lib/homeViews";
+import { phase0Week } from "@/lib/phase0";
+import { prepWeekOf } from "@/lib/homePlan";
 import { homeRowsFor, summarizeHomeDays, VERSION_LABEL } from "@/lib/homePlan";
 import LiftTrend from "@/components/LiftTrend";
 import { onLeaderboard } from "@/lib/privateAccounts";
@@ -104,6 +108,11 @@ export default async function AthleteDetailPage({
   const state = await prisma.programState.findUnique({ where: { id: "current" } });
   const trackKey = state?.trackKey ?? "phase1";
   const week = state?.week ?? 1;
+  // Prep: the athlete's loggable This Week (day buttons), read-only, with what they logged.
+  const prepLog = prepWeekOf(trackKey, week) ? await homeDayViews(athlete, trackKey, week, ["GYM"], true) : null;
+  const p0w = trackKey === "phase0" ? phase0Week(week, athlete.position ?? null) : null;
+  const weekdayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const todayName = weekdayNames[(new Date(todayISO() + "T00:00:00").getDay() + 6) % 7];
   const period = getPeriod(trackKey, week);
   const planDays = buildPlanDays({
     trackKey,
@@ -255,7 +264,21 @@ export default async function AthleteDetailPage({
           </div>
         </details>
 
-        {trackKey === "phase0" && <Phase0Days week={week} audience={athlete.name} position={athlete.position ?? null} />}
+        {trackKey === "phase0" &&
+          (prepLog?.days && p0w ? (
+            <div className="flex flex-col gap-3">
+              <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-1.5">
+                <div className="text-xs uppercase tracking-wide text-muted font-semibold">
+                  Phase 0 &middot; {p0w.label} &middot; {p0w.title}
+                </div>
+                <div className="text-xs text-muted">{p0w.dates}. This is {athlete.name}&rsquo;s This Week with what they logged. Read-only.</div>
+                {p0w.note && <p className="text-sm">{p0w.note}</p>}
+              </div>
+              <HomeWeek days={prepLog.days} readOnly todayName={todayName} versions={["GYM"]} where="week" />
+            </div>
+          ) : (
+            <Phase0Days week={week} audience={athlete.name} position={athlete.position ?? null} />
+          ))}
 
         {!isTestPeriod(period) && planDays.length > 0 && (
           <details className="bg-surface border border-line rounded-xl">
