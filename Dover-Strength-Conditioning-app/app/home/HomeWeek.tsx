@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { todayISO } from "@/lib/calc";
-import type { HomeDay, HomeItem, HomeRow, HomeVersion } from "@/lib/homePlan";
+import { VERSION_LABEL, type HomeDay, type HomeItem, type HomeRow, type HomeVersion } from "@/lib/homePlan";
 
 export type HomeDayView = {
   day: string;
@@ -17,6 +17,7 @@ export type HomeDayView = {
 const VERSIONS: { v: HomeVersion; label: string }[] = [
   { v: "DUMBBELL", label: "Dumbbells" },
   { v: "BODYWEIGHT", label: "No equipment" },
+  { v: "GYM", label: "Full gym" },
 ];
 const SECTION_TITLE: Record<string, string> = {
   warmup: "Warm-up - do first",
@@ -37,7 +38,7 @@ function countDone(day: HomeDay, vals: Record<string, { weight: string; reps: st
   return { done, total, complete: total > 0 && done >= total };
 }
 
-export default function HomeWeek({ days, readOnly, todayName }: { days: HomeDayView[]; readOnly: boolean; todayName: string }) {
+export default function HomeWeek({ days, readOnly, todayName, gymOnThisWeek }: { days: HomeDayView[]; readOnly: boolean; todayName: string; gymOnThisWeek: boolean }) {
   const firstLocked = days.find((d) => d.lockedVersion)?.lockedVersion ?? null;
   const [version, setVersion] = useState<HomeVersion>(firstLocked ?? "DUMBBELL");
   const [dayName, setDayName] = useState<string>(
@@ -69,7 +70,7 @@ export default function HomeWeek({ days, readOnly, todayName }: { days: HomeDayV
       <div className="flex flex-wrap gap-2">
         {days.map((d) => {
           const active = d.day === sel.day;
-          const tag = d.school ? "Weight room" : d.lockedVersion ? (d.lockedVersion === "DUMBBELL" ? "Dumbbells" : "No equipment") : null;
+          const tag = d.school ? "Weight room" : d.lockedVersion ? VERSION_LABEL[d.lockedVersion] : null;
           return (
             <button
               key={d.day}
@@ -84,7 +85,15 @@ export default function HomeWeek({ days, readOnly, todayName }: { days: HomeDayV
         })}
       </div>
 
+      {version === "GYM" && gymOnThisWeek && !sel.lockedVersion ? (
+        <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-2">
+          <h3 className="text-base">{sel.day} with full gym equipment</h3>
+          <p className="text-sm">Do the day as written on This Week and log your sets there.</p>
+          <a href="/dashboard" className="self-start bg-accent text-accent-ink font-display uppercase tracking-wide font-bold rounded-md px-5 py-2.5">Open This Week</a>
+        </div>
+      ) : (
       <DayPanel key={`${sel.day}:${sel.lockedVersion ?? version}`} view={sel} version={sel.lockedVersion ?? version} picked={version} readOnly={readOnly} />
+      )}
     </div>
   );
 }
@@ -221,13 +230,13 @@ function DayPanel({ view, version, picked, readOnly }: { view: HomeDayView; vers
   return (
     <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-4">
       <div>
-        <h3 className="text-base">{view.day} at home</h3>
+        <h3 className="text-base">{view.day} {version === "GYM" ? "with full gym equipment" : "at home"}</h3>
         {view.school && (
           <p className="text-sm text-warning mt-1">You logged {view.day} in the weight room on This Week, so there&rsquo;s nothing to log here.</p>
         )}
         {!view.school && view.lockedVersion && view.lockedVersion !== picked && (
           <p className="text-sm text-muted mt-1">
-            {view.day} is logged as the {view.lockedVersion === "DUMBBELL" ? "Dumbbells" : "No equipment"} version. Clear every entry and save to
+            {view.day} is logged as the {VERSION_LABEL[view.lockedVersion]} version. Clear every entry and save to
             switch it.
           </p>
         )}

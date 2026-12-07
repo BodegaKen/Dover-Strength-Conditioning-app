@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getApiSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { buildHomeDay, homePlanDays, homeProgress, isHomeVersion, prepWeekOf, VERSION_LABEL } from "@/lib/homePlan";
+import { buildHomeDay, gymLoggable, homePlanDays, homeProgress, isHomeVersion, prepWeekOf, VERSION_LABEL } from "@/lib/homePlan";
 import { todayISO, addDaysISO } from "@/lib/calc";
 import { validDate } from "@/lib/validate";
 
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
 
   const planDay = String(body?.planDay ?? "");
   const version = body?.version;
-  if (!isHomeVersion(version)) return NextResponse.json({ error: "Pick Dumbbells or No equipment." }, { status: 400 });
+  if (!isHomeVersion(version)) return NextResponse.json({ error: "Pick Dumbbells, No equipment or Full gym." }, { status: 400 });
 
   if (body?.date != null && body.date !== "" && !validDate(String(body.date))) {
     return NextResponse.json({ error: "Bad date." }, { status: 400 });
@@ -41,6 +41,10 @@ export async function POST(req: NextRequest) {
   const state = await prisma.programState.findUnique({ where: { id: "current" } });
   const trackKey = state?.trackKey ?? "phase1";
   const week = state?.week ?? 1;
+  // Full gym is logged here only in Prep; from Phase 1 on it goes on This Week (SetLog, Progress).
+  if (version === "GYM" && !gymLoggable(trackKey, week)) {
+    return NextResponse.json({ error: "Log full-gym days on This Week." }, { status: 400 });
+  }
   const days = homePlanDays(trackKey, week, athlete);
   if (!days) return NextResponse.json({ error: "There is no at-home day this week." }, { status: 400 });
   const plan = days.find((d) => d.day === planDay);

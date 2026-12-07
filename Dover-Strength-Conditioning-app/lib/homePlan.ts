@@ -14,12 +14,18 @@ import { getPeriod } from "./prescription";
 import { phase0Week } from "./phase0";
 import { prisma } from "./db";
 
-export type HomeVersion = "DUMBBELL" | "BODYWEIGHT";
-export const HOME_VERSIONS: HomeVersion[] = ["DUMBBELL", "BODYWEIGHT"];
-export const VERSION_LABEL: Record<HomeVersion, string> = { DUMBBELL: "Dumbbells", BODYWEIGHT: "No equipment" };
+// GYM = the weight-room day as written, for a player with full equipment outside the weight room (home gym,
+// local gym). Loggable here only in Prep, which has nothing to log on This Week; from Phase 1 on, This Week
+// is where weight-room work is logged (it feeds Progress), so the At Home page points there instead.
+export type HomeVersion = "DUMBBELL" | "BODYWEIGHT" | "GYM";
+export const HOME_VERSIONS: HomeVersion[] = ["DUMBBELL", "BODYWEIGHT", "GYM"];
+export const VERSION_LABEL: Record<HomeVersion, string> = { DUMBBELL: "Dumbbells", BODYWEIGHT: "No equipment", GYM: "Full gym" };
+export function gymLoggable(trackKey: string, week: number): boolean {
+  return prepWeekOf(trackKey, week) != null;
+}
 
 export function isHomeVersion(v: unknown): v is HomeVersion {
-  return v === "DUMBBELL" || v === "BODYWEIGHT";
+  return v === "DUMBBELL" || v === "BODYWEIGHT" || v === "GYM";
 }
 
 // One station of the home day. item is the program station's own storage key (HomeLog.item).
@@ -39,7 +45,7 @@ export type HomeItem = {
 export type HomeDay = { day: string; items: HomeItem[]; notes: Partial<Record<PlanSection, string>> };
 
 type Swap = { label: string; note?: string; unit?: string; entry?: EntryKind; details?: string[]; reps?: string }; // reps: replaces the programmed count (sets stay as programmed)
-type SwapPair = { DUMBBELL: Swap; BODYWEIGHT: Swap };
+type SwapPair = { DUMBBELL: Swap; BODYWEIGHT: Swap }; // GYM never swaps (homeItem)
 
 const PULL: SwapPair = {
   DUMBBELL: {
@@ -193,7 +199,7 @@ export const HOME_EFFORT =
   "No percentages at home. Every set: pick a weight or a version that leaves 2-3 reps in the tank. Too easy? Lower slower, pause at the bottom, or go single-leg. Never grind out a rep.";
 const PREP_EFFORT: Record<1 | 2, string> = {
   1: "Light week. Main lift: start light and build up over a few warm-up sets to a weight you could lift about 10 times, then do your 2 sets of 5 there (about 5 reps left). Circuit: light, stop with plenty left. Write your main-lift weight down: next week starts from it.",
-  2: "A little heavier than last week. Main lift: 3 sets of 5 at your Week 1 home weight, or a little more only if it felt easy (4-5 reps left). Circuit: light, stop with plenty left. Never go past the written sets.",
+  2: "A little heavier than last week. Main lift: 3 sets of 5 at your Week 1 weight, or a little more only if it felt easy (4-5 reps left). Circuit: light, stop with plenty left. Never go past the written sets.",
 };
 export function homeEffort(trackKey: string, week: number): string {
   const p = prepWeekOf(trackKey, week);
@@ -259,16 +265,16 @@ export function prepPlanDays(week: number, position: string | null): PlanDay[] {
           exercises.push(prepExercise({ lift: `prep_${exercises.length}`, label: it.name, section, entry: "info", sets: 0, reps: "", details: it.detail ? [it.detail] : undefined }));
         } else if (section === "main") {
           const pull = key === "pullup";
-          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: pull ? "reps" : "weight", sets: pw === 1 ? 2 : 3, reps: pull ? "3-5 easy" : "5" }));
+          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: pull ? "reps" : "weight", sets: pw === 1 ? 2 : 3, reps: pull ? "3-5 easy" : "5", note: it.detail }));
         } else if (key === "acc_jump_station") {
-          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: "check", sets: 1, reps: "" }));
+          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: "check", sets: 1, reps: "", note: it.detail }));
         } else if (key === "shoulder_health") {
-          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: "reps", sets: 2, reps: "15-20" }));
+          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: "reps", sets: 2, reps: "15-20", note: it.detail }));
         } else if (key === "acc_plank") {
-          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: "time", sets: 1, reps: firstReps }));
+          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: "time", sets: 1, reps: firstReps, note: it.detail }));
         } else {
           const bodyweight = it.name.startsWith("Bodyweight") || /pull-up|knee raise|pallof/i.test(it.name);
-          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: bodyweight ? "reps" : "weight", sets: 1, reps: firstReps, unit }));
+          exercises.push(prepExercise({ lift: key, label: it.name, section, entry: bodyweight ? "reps" : "weight", sets: 1, reps: firstReps, unit, note: it.detail }));
         }
       }
     }
@@ -318,6 +324,11 @@ export function buildHomeDay(day: PlanDay, version: HomeVersion, prepWeek: 1 | 2
 }
 
 function homeItem(ex: PlanExercise, version: HomeVersion, prepWeek: 1 | 2 | null = null): HomeItem | null {
+  if (version === "GYM" && ex.entry !== "info") {
+    // As written for the weight room, with its own instructions.
+    const reps = ex.reps === "max" ? "max, stop 2-3 short" : ex.reps;
+    return { item: ex.lift, section: ex.section, label: ex.label, sets: ex.entry === "check" ? 1 : ex.sets, reps, unit: ex.unit, entry: ex.entry, note: ex.note, details: ex.details };
+  }
   if (prepWeek && PREP_KEEP.has(ex.lift)) {
     return { item: ex.lift, section: ex.section, label: ex.label, sets: ex.sets, reps: ex.reps, unit: ex.unit, entry: "reps" };
   }
@@ -350,7 +361,7 @@ function homeItem(ex: PlanExercise, version: HomeVersion, prepWeek: 1 | 2 | null
     // A station this table does not know yet: show it as programmed so the day still adds up.
     return { item: ex.lift, section: ex.section, label: ex.label, sets: ex.sets, reps: repsText, unit: ex.unit, entry: ex.entry === "weight" && version === "BODYWEIGHT" ? "reps" : ex.entry, note: ex.note };
   }
-  const s = pair[version];
+  const s = pair[version as "DUMBBELL" | "BODYWEIGHT"];
   const entry: EntryKind = s.entry ?? (version === "BODYWEIGHT" ? "reps" : ex.entry === "time" ? "time" : "weight");
   const main = ex.section === "main";
   let note = s.note;

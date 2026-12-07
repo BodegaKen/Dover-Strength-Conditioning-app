@@ -13,6 +13,7 @@ import {
   homeEffort,
   HOME_SAFETY,
   isHomeVersion,
+  gymLoggable,
   prepWeekOf,
   type HomeVersion,
 } from "@/lib/homePlan";
@@ -99,7 +100,7 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
       school: schoolDays.has(d.day),
       lockedVersion: used ?? null,
       date: rows[0]?.date ?? null,
-      versions: { DUMBBELL: buildHomeDay(d, "DUMBBELL", prepWeek), BODYWEIGHT: buildHomeDay(d, "BODYWEIGHT", prepWeek) },
+      versions: { DUMBBELL: buildHomeDay(d, "DUMBBELL", prepWeek), BODYWEIGHT: buildHomeDay(d, "BODYWEIGHT", prepWeek), GYM: buildHomeDay(d, "GYM", prepWeek) },
       rows: rows.map((r) => ({ item: r.item, setNumber: r.setNumber, weight: r.weight, reps: r.reps })),
     };
   });
@@ -122,13 +123,13 @@ export default async function HomePage({ searchParams: spP }: { searchParams: Pr
         {isCoach && target.id === user.id && (
           <p className="text-sm mt-2">Coach view: the plain week. Open a player from the roster and tap At-home workout to see their lane and what they logged.</p>
         )}
-        <p className="text-sm mt-2">Can&rsquo;t make the weight room? Do your day here. Same days as This Week, done with what you have.</p>
+        <p className="text-sm mt-2">Can&rsquo;t make the weight room? Do your day here. Same days as This Week, done with what you have. Full gym: the weight-room day for a home gym or a local gym.</p>
         <p className="text-xs text-muted mt-2">{homeEffort(trackKey, week)}</p>
         <p className="text-xs text-muted mt-1">{HOME_SAFETY}</p>
         {preview && <p className="text-sm text-warning mt-2">Preview of {track?.name ?? trackKey} {weekLabel}: display only, nothing is saved.</p>}
         {!home.ok && !isCoach && <p className="text-sm text-warning mt-2">At Home logging isn&rsquo;t switched on yet. Tell your coach.</p>}
       </div>
-      <HomeWeek days={days} readOnly={readOnly || !home.ok} todayName={todayName} />
+      <HomeWeek days={days} readOnly={readOnly || !home.ok} todayName={todayName} gymOnThisWeek={!gymLoggable(trackKey, week)} />
     </>
   );
 }
