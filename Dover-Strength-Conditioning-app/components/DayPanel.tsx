@@ -116,7 +116,6 @@ export default async function DayPanel({ iso, user }: { iso: string; user: DayPa
       const d = w?.days.find((x) => x.day.endsWith(label));
       body = d ? (
         <div className="flex flex-col gap-3">
-          <p className="text-sm text-muted">Pre-Testing Prep session. Nothing to log.</p>
           {d.blocks.map((b, bi) => (
             <div key={bi} className="flex flex-col gap-1.5">
               <div className="text-xs uppercase tracking-wide font-semibold text-accent">{b.heading}</div>
