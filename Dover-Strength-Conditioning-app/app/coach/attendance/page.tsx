@@ -342,7 +342,6 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
     }
     return { id: a.id, name: a.name, thisWeek, weekDone: cur.done, weekSched: cur.target, sched, done };
   });
-  const phaseById = new Map(logRows.map((r) => [r.id, r]));
   const logHref = (w: number) => `/coach/attendance?t=${logKey}&w=${w}`;
 
   const coachDay = rollCallDayFor(date);
@@ -471,7 +470,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
           <h3 className="text-base mb-1">{monthLabel} roll-call tally</h3>
           <p className="text-sm text-muted mb-3">
             {monthDays.length} session{monthDays.length === 1 ? "" : "s"} this month, counted the same way as the weekly table above.
-            A session counts when a coach marks it present (weight room), or when it is finished in the app without a Present mark (outside the weight room, including At Home days). &ldquo;Phase to date&rdquo; = {logTrack?.name ?? logKey} sessions done of those scheduled, Week 1 through the week shown in the training log above. Multi-Sport athletes count 2 sessions a week in
+            A session counts when a coach marks it present (weight room), or when it is finished in the app without a Present mark (outside the weight room, including At Home days). &ldquo;{monthLabel}&rdquo; = sessions credited this month of the month&rsquo;s scheduled sessions. Multi-Sport athletes count 2 sessions a week in
             Prep and Phase 1-2 training weeks; test days count in full.
           </p>
           <div className="overflow-x-auto -mx-4 px-4">
@@ -479,7 +478,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
               <thead>
                 <tr className="text-left text-muted uppercase text-xs tracking-wide">
                   <th className="py-1.5 pr-3">Athlete</th>
-                  <th className="py-1.5 pr-3">Phase to date</th>
+                  <th className="py-1.5 pr-3">{monthLabel}</th>
                   <th className="py-1.5 pr-3">Weight room</th>
                   <th className="py-1.5 pr-3">App (outside)</th>
                 </tr>
@@ -491,10 +490,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
                       <Link href={`/coach/athletes/${t.id}`} className="hover:text-accent hover:underline">{t.name}</Link>
                     </td>
                     <td className="py-1.5 pr-3 num whitespace-nowrap">
-                      {(() => {
-                        const r = phaseById.get(t.id);
-                        return r && r.sched ? `${r.done} of ${r.sched} (${Math.round((r.done / r.sched) * 100)}%)` : "\u2014";
-                      })()}
+                      {t.countedDays ? `${t.creditedDays} of ${t.countedDays} (${Math.round((t.creditedDays / t.countedDays) * 100)}%)` : "—"}
                     </td>
                     <td className="py-1.5 pr-3 num whitespace-nowrap">{t.roomDays}</td>
                     <td className="py-1.5 pr-3 num whitespace-nowrap">{t.appOnlyDays}</td>
