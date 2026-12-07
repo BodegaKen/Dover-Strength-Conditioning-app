@@ -191,8 +191,6 @@ export default async function DashboardPage() {
                 <div className="text-xs uppercase tracking-wide text-muted font-semibold">
                   Phase 0 &middot; {p0w.label} &middot; {p0w.title}
                 </div>
-                <div className="text-xs text-muted">{p0w.dates}</div>
-                {p0w.note && <p className="text-sm">{p0w.note}</p>}
                 <p className="text-sm">Log your sets for the day below, then tap Save.</p>
                 {!prepLog.ok && <p className="text-sm text-warning">Logging isn&rsquo;t switched on yet. Tell your coach.</p>}
               </div>

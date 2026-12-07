@@ -14,9 +14,9 @@ import { getPeriod } from "./prescription";
 import { phase0Week } from "./phase0";
 import { prisma } from "./db";
 
-// GYM = the weight-room day as written, for a player with full equipment outside the weight room (home gym,
-// local gym). Offered only in Prep, which has nothing to log on This Week; from Phase 1 on the tab is hidden
-// and gym work is logged on This Week (Ken, Dec 7: only the Present tap makes a day Weight room).
+// GYM = the Prep day as written for the weight room. It is how This Week logs in Prep (Weeks 6-7; Phase 0 has no
+// SetLog days), saved in HomeLog like the home versions; it is not an At Home tab. From Phase 1 on, This Week logs
+// to SetLog and the API refuses GYM. Credit (Ken, Dec 7): only the Present tap makes a day Weight room.
 export type HomeVersion = "DUMBBELL" | "BODYWEIGHT" | "GYM";
 export const HOME_VERSIONS: HomeVersion[] = ["DUMBBELL", "BODYWEIGHT", "GYM"];
 export const VERSION_LABEL: Record<HomeVersion, string> = { DUMBBELL: "Dumbbells", BODYWEIGHT: "No equipment", GYM: "Full gym" };
