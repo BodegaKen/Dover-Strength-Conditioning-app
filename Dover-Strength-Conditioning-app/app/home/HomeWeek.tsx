@@ -15,9 +15,9 @@ export type HomeDayView = {
 };
 
 const VERSIONS: { v: HomeVersion; label: string }[] = [
+  { v: "GYM", label: "Full gym" },
   { v: "DUMBBELL", label: "Dumbbells" },
   { v: "BODYWEIGHT", label: "No equipment" },
-  { v: "GYM", label: "Full gym" },
 ];
 const SECTION_TITLE: Record<string, string> = {
   warmup: "Warm-up - do first",
