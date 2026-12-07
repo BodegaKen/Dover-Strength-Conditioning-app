@@ -1,11 +1,10 @@
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { getPeriod, getTrack, computeTargetWeight, formatSetsReps, type RawLift } from "@/lib/prescription";
 import { LIFTS, todayISO, type LiftKey } from "@/lib/calc";
 import { selfTestWindow, selfTestOpenOn } from "@/lib/testWindow";
-import { buildPlanDays, dayProgress, isTestPeriod, laneFor, type TrainingTrack, type PullupMode } from "@/lib/plan";
+import { buildPlanDays, isTestPeriod, laneFor, type TrainingTrack, type PullupMode } from "@/lib/plan";
 import { weekInfo } from "@/lib/schedule";
 import NavBar from "@/components/NavBar";
 import DayCards from "@/components/DayCards";
@@ -120,10 +119,6 @@ export default async function DashboardPage() {
   const prepLog = prepWeekOf(trackKey, week) ? await homeDayViews(user, trackKey, week, ["GYM"], true) : null;
   const p0w = trackKey === "phase0" ? phase0Week(week, user.position ?? null) : null;
   const todayName = DAY_ORDER[(new Date(todayISO() + "T00:00:00").getDay() + 6) % 7];
-  const progressByDay = planDays.map((d) => {
-    const rows = setRows.filter((r) => r.planDay === d.day);
-    return { day: d, rows, progress: dayProgress(d, rows) };
-  });
 
   return (
     <div>
@@ -159,29 +154,6 @@ export default async function DashboardPage() {
           )}
           {track?.trailingNote && <p className="text-sm text-muted mt-2">{track.trailingNote}</p>}
 
-          {!testWeek && progressByDay.some((p) => p.progress.total > 0) && (
-            <div className="flex flex-wrap gap-2 mt-3">
-              {progressByDay.filter((p) => p.progress.total > 0).map(({ day, progress }) => (
-                <span
-                  key={day.day}
-                  className={`text-xs rounded-full px-3 py-1 border ${
-                    progress.complete
-                      ? "border-good bg-good-bg text-good font-semibold"
-                      : progress.started
-                      ? "border-warning bg-warning-bg text-warning"
-                      : "border-line text-muted"
-                  }`}
-                >
-                  {progress.complete ? "✓ " : ""}
-                  {day.day}
-                  {progress.started && !progress.complete ? ` ${progress.done}/${progress.total}` : ""}
-                </span>
-              ))}
-              <Link href="/calendar" className="text-xs uppercase tracking-wide text-accent font-semibold self-center ml-auto">
-                Calendar &rarr;
-              </Link>
-            </div>
-          )}
         </div>
 
         {trackKey === "phase0" ? (

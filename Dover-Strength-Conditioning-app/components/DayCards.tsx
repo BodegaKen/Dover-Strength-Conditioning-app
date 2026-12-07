@@ -1,12 +1,13 @@
 import SetLogger from "@/app/dashboard/SetLogger";
+import DayPicker from "@/components/DayPicker";
 import { dayProgress, type PlanDay } from "@/lib/plan";
 import { viewOf, type LatestTest } from "@/lib/planView";
 import { weekdayOf, todayISO } from "@/lib/calc";
 
 type Row = { lift: string; setNumber: number; weight: number | null; reps: number | null; date: string; planDay: string };
 
-// One collapsible card per plan day. Tap the day to open it. The day matching
-// today's Eastern weekday opens by default, otherwise the first unfinished day.
+// A row of day buttons with one day shown at a time (DayPicker), like the Prep week. The day matching
+// today's Eastern weekday shows by default, otherwise the first unfinished day.
 export default function DayCards({
   days,
   rows,
@@ -35,23 +36,19 @@ export default function DayCards({
   if (!openDay) openDay = info.find((i) => !i.progress.complete)?.d.day;
 
   return (
-    <div className="flex flex-col gap-3">
+    <DayPicker
+      days={info.map(({ d, progress }) => ({ day: d.day, complete: progress.complete, started: progress.started, done: progress.done, total: progress.total }))}
+      initial={openDay ?? info[0]?.d.day ?? ""}
+    >
       {info.map(({ d, dayRows, progress }) => {
         const latestDate = dayRows.map((r) => r.date).sort().pop();
         return (
-          <details
-            key={d.day}
-            open={d.day === openDay}
-            className="group bg-surface border border-line rounded-xl overflow-hidden"
-          >
-            <summary className="flex items-center justify-between gap-3 p-4 cursor-pointer list-none select-none">
-              <span className="flex items-center gap-2">
-                <span className="text-accent transition-transform group-open:rotate-90">&#9656;</span>
-                <h3 className="text-base uppercase tracking-wide font-display">
-                  {d.day}
-                  {d.title && <span className="normal-case tracking-normal text-muted font-sans text-sm"> &middot; {d.title}</span>}
-                </h3>
-              </span>
+          <div key={d.day} className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-base uppercase tracking-wide font-display">
+                {d.day}
+                {d.title && <span className="normal-case tracking-normal text-muted font-sans text-sm"> &middot; {d.title}</span>}
+              </h3>
               <span
                 className={`text-xs rounded-full px-2.5 py-1 border ${
                   progress.complete
@@ -63,25 +60,23 @@ export default function DayCards({
               >
                 {progress.total === 0 ? "Coach-run" : progress.complete ? "Complete ✓" : `${progress.done}/${progress.total} items`}
               </span>
-            </summary>
-            <div className="px-4 pb-4 flex flex-col gap-3">
-              {dayNotes?.[d.day] && (
-                <div className="text-sm rounded-md border border-warning bg-warning-bg px-3 py-2">{dayNotes[d.day]}</div>
-              )}
-              <SetLogger
-                planDay={d.day}
-                exercises={d.exercises.map((e) => viewOf(e, latest, bodyweight))}
-                initial={dayRows.map((r) => ({ lift: r.lift, setNumber: r.setNumber, weight: r.weight, reps: r.reps }))}
-                initialDate={latestDate}
-                sectionNotes={d.notes}
-                athleteId={athleteId}
-                askRpe={askRpe}
-                ratings={ratings}
-              />
             </div>
-          </details>
+            {dayNotes?.[d.day] && (
+              <div className="text-sm rounded-md border border-warning bg-warning-bg px-3 py-2">{dayNotes[d.day]}</div>
+            )}
+            <SetLogger
+              planDay={d.day}
+              exercises={d.exercises.map((e) => viewOf(e, latest, bodyweight))}
+              initial={dayRows.map((r) => ({ lift: r.lift, setNumber: r.setNumber, weight: r.weight, reps: r.reps }))}
+              initialDate={latestDate}
+              sectionNotes={d.notes}
+              athleteId={athleteId}
+              askRpe={askRpe}
+              ratings={ratings}
+            />
+          </div>
         );
       })}
-    </div>
+    </DayPicker>
   );
 }
