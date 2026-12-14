@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { getPeriod, getTrack, computeTargetWeight, formatSetsReps, type RawLift } from "@/lib/prescription";
-import { LIFTS, todayISO, type LiftKey } from "@/lib/calc";
+import { LIFTS, todayISO, mondayOf, type LiftKey } from "@/lib/calc";
 import { selfTestWindow, selfTestOpenOn } from "@/lib/testWindow";
 import { buildPlanDays, isTestPeriod, laneFor, type TrainingTrack, type PullupMode } from "@/lib/plan";
 import { weekInfo } from "@/lib/schedule";
@@ -10,6 +10,7 @@ import NavBar from "@/components/NavBar";
 import DayCards from "@/components/DayCards";
 import LogForms from "./LogForms";
 import Phase0Days from "@/components/Phase0Days";
+import DayPicker from "@/components/DayPicker";
 import HomeWeek from "@/app/home/HomeWeek";
 import { homeDayViews } from "@/lib/homeViews";
 import { prepWeekOf } from "@/lib/homePlan";
@@ -118,6 +119,7 @@ export default async function DashboardPage() {
   // Full gym version (HomeLog); a complete day counts on the attendance page (Present tap = weight room, else App).
   const prepLog = prepWeekOf(trackKey, week) ? await homeDayViews(user, trackKey, week, ["GYM"], true) : null;
   const p0w = trackKey === "phase0" ? phase0Week(week, user.position ?? null) : null;
+  const testWeekStart = mondayOf(todayISO()); // a test logged this week marks its day done on the buttons
   const todayName = DAY_ORDER[(new Date(todayISO() + "T00:00:00").getDay() + 6) % 7];
 
   return (
@@ -179,18 +181,26 @@ export default async function DashboardPage() {
             <Phase0Days week={week} position={user.position ?? null} />
           )
         ) : testWeek ? (
-          <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-4">
-            {testGroups.map((group) => (
-              <div key={group.day}>
-                <div className="text-xs uppercase tracking-wide text-muted font-semibold mb-1.5">{group.day}</div>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  {group.items.map((item) => (
-                    <TestCard key={item.key} item={item} />
-                  ))}
+          <div className="flex flex-col gap-3">
+            <DayPicker
+              days={testGroups.map((g) => {
+                const done = g.items.filter((it) => (latestByLift[it.key]?.date ?? "") >= testWeekStart).length;
+                return { day: g.day, complete: done === g.items.length, started: done > 0, done, total: g.items.length };
+              })}
+              initial={(testGroups.find((g) => g.day === todayName) ?? testGroups[0])?.day ?? ""}
+            >
+              {testGroups.map((group) => (
+                <div key={group.day} className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-3">
+                  <h3 className="text-base uppercase tracking-wide font-display">{group.day}</h3>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {group.items.map((item) => (
+                      <TestCard key={item.key} item={item} />
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
-            <p className="text-sm text-muted">
+              ))}
+            </DayPicker>
+            <p className="text-sm text-muted px-1">
               No test is scheduled Wednesday. Friday is for the overhead press and any make-ups (a missed squat or deadlift
               only if the other lower-body test was at least 48 hours earlier; otherwise it moves to Week 2). Log each max with
               &ldquo;Log a test max&rdquo; below. Start every test day with the NMT warm-up, and warm up to the top set with
