@@ -20,6 +20,15 @@ const DAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Satu
 
 type LiftItem = { key: LiftKey; label: string; lift: RawLift };
 
+// Pull-up test and retest days (Phase 1 Weeks 1 and 6, Phase 2 test and retest): the program's
+// bodyweight-then-weighted protocol (program-data "scheme"), in athlete wording (Phase 1 Wall Poster).
+const PULLUP_TEST: { lead?: string; text: string }[] = [
+  { text: "2 easy warm-up sets (3-5 reps), then as many strict bodyweight reps as you can: no added weight, no band." },
+  { lead: "8 or more:", text: "rest 5 min, then work up to a heavy 5 with added weight (belt or vest). Log the added weight and your bodyweight with \u201cLog a test max.\u201d" },
+  { lead: "Under 8:", text: "tell your coach your rep count." },
+  { lead: "Can\u2019t do one yet:", text: "your coach will test you on the lat pulldown or an assisted pull-up." },
+];
+
 export default async function DashboardPage() {
   const session = await getSession();
   if (!session) redirect("/login");
@@ -99,6 +108,15 @@ export default async function DashboardPage() {
         {target ? (
           <div className="num text-xl font-semibold mt-1">
             {target.high ? `${target.low}–${target.high}` : target.low} lb
+          </div>
+        ) : key === "pullup" && (lift.mode === "test" || lift.mode === "retest") && !lift.note ? (
+          <div className="text-sm text-muted mt-1 flex flex-col gap-1">
+            {PULLUP_TEST.map((p, i) => (
+              <p key={i}>
+                {p.lead && <span className="font-semibold text-fg">{p.lead} </span>}
+                {p.text}
+              </p>
+            ))}
           </div>
         ) : (
           <div className="text-sm text-muted mt-1">{lift.note}</div>
