@@ -10,6 +10,7 @@ import RosterAdmin from "./RosterAdmin";
 import CoachesAdmin from "./CoachesAdmin";
 import PhaseWeekSetter from "./PhaseWeekSetter";
 import ExportCsvButton from "./ExportCsvButton";
+import { repTestsFor, latestRepByAthlete, PULLUP_WEIGHTED_AT } from "@/lib/repTests";
 
 export default async function CoachPage() {
   const coach = await getCoachPage();
@@ -51,6 +52,12 @@ export default async function CoachPage() {
   const pullupTrackCheck = active.filter(
     (a: AthleteRecord) => a.pullupTrack === "BODYWEIGHT" && latestByAthleteLift[a.id]?.pullup != null
   );
+  // Hit 8+ strict bodyweight pull-ups at a rep test but no weighted 5RM on file yet: due a weighted 5RM test.
+  const repRes = await repTestsFor({});
+  const lastRep = latestRepByAthlete(repRes.ok ? repRes.rows : []);
+  const weightedTestDue = active.filter(
+    (a: AthleteRecord) => (lastRep.get(a.id)?.reps ?? 0) >= PULLUP_WEIGHTED_AT && latestByAthleteLift[a.id]?.pullup == null
+  );
   const rows = active.map((a: AthleteRecord) => {
     const mySessions = sessions
       .filter((s: SessionEntryRecord) => s.athleteId === a.id)
@@ -79,6 +86,13 @@ export default async function CoachPage() {
           </div>
         )}
 
+        {weightedTestDue.length > 0 && (
+          <div className="text-sm rounded-md border border-warning bg-warning-bg px-3 py-2">
+            <span className="font-semibold">Weighted pull-up test due:</span> {weightedTestDue.map((a) => `${a.name} (${lastRep.get(a.id)?.reps} reps)`).join(", ")}{" "}
+            did 8 or more strict bodyweight pull-ups but {weightedTestDue.length === 1 ? "has" : "have"} no weighted 5RM yet. Test it (Friday make-up
+            day, or the next retest), log it with Log a test max, then set Pull-ups to Weighted in the roster below.
+          </div>
+        )}
         {pullupTrackCheck.length > 0 && (
           <div className="text-sm rounded-md border border-warning bg-warning-bg px-3 py-2">
             <span className="font-semibold">Pull-up track check:</span> {pullupTrackCheck.map((a) => a.name).join(", ")}{" "}

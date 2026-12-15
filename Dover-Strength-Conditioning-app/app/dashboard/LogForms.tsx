@@ -87,6 +87,10 @@ function TestForm({
 }) {
   const router = useRouter();
   const [lift, setLift] = useState<LiftKey>(LIFTS[0].key);
+  // Pull-up only: "reps" = bodyweight rep test (under 8, saved to /api/rep-tests); "weighted" = weighted 5RM.
+  const [pullKind, setPullKind] = useState<"reps" | "weighted">("reps");
+  const [reps, setReps] = useState("");
+  const repMode = lift === "pullup" && pullKind === "reps";
   const [fiveRM, setFiveRM] = useState("");
   const [bw, setBw] = useState(bodyweight != null ? String(bodyweight) : "");
   const [date, setDate] = useState(todayISO());
@@ -106,6 +110,35 @@ function TestForm({
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (repMode) {
+      const n = Number(reps);
+      if (reps.trim() === "" || !Number.isInteger(n) || n < 0) return;
+      setLoading(true);
+      setFeedback(null);
+      try {
+        const res = await fetch("/api/rep-tests", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ reps: n, date, athleteId }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setFeedback({ msg: data.error ?? "Couldn't save that test.", err: true });
+          return;
+        }
+        setFeedback({
+          msg:
+            n >= 8
+              ? `Pull-up: ${n} strict bodyweight reps logged. 8 or more: next, test a weighted 5RM (pick "8 or more" above).`
+              : `Pull-up: ${n} strict bodyweight rep${n === 1 ? "" : "s"} logged.`,
+        });
+        setReps("");
+        router.refresh();
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
     if (!(parsed > 0)) return;
     setLoading(true);
     setFeedback(null);
@@ -150,6 +183,22 @@ function TestForm({
             ))}
           </select>
         </div>
+        {repMode ? (
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wide text-muted mb-1">Strict bodyweight reps</label>
+            <input
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={60}
+              step={1}
+              className="w-full bg-bg border border-line rounded-md px-3 py-2.5"
+              value={reps}
+              onChange={(e) => setReps(e.target.value)}
+              required
+            />
+          </div>
+        ) : (
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wide text-muted mb-1">
             {lift === "pullup" ? "Added weight for 5RM (lb)" : "Tested 5RM (lb)"}
@@ -165,6 +214,7 @@ function TestForm({
             required
           />
         </div>
+        )}
         <div>
           <label className="block text-xs font-semibold uppercase tracking-wide text-muted mb-1">Date</label>
           <input
@@ -176,13 +226,39 @@ function TestForm({
         </div>
       </div>
       {lift === "pullup" && (
-        <p className="text-sm rounded-md border border-line px-3 py-2">
-          Enter a pull-up here only if you did <strong>8 or more strict bodyweight reps</strong> and then tested a weighted 5RM. Type the{" "}
-          <strong>added weight</strong> on the belt or vest in pounds, not a rep count. Under 8 reps? Don&rsquo;t enter anything here: tell
-          your coach your rep count.
-        </p>
+        <div className="flex flex-col gap-2">
+          <div className="bg-bg border border-line rounded-lg p-1 flex gap-1" role="tablist" aria-label="Pull-up test">
+            {([
+              ["reps", "Under 8 reps"],
+              ["weighted", "8 or more: weighted 5RM"],
+            ] as const).map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={pullKind === k}
+                onClick={() => { setPullKind(k); setFeedback(null); }}
+                className={`flex-1 text-sm py-2 rounded-md ${pullKind === k ? "bg-accent text-accent-ink font-semibold" : "text-muted"}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <p className="text-sm rounded-md border border-line px-3 py-2">
+            {repMode ? (
+              <>
+                Type how many <strong>strict bodyweight pull-ups</strong> you did (no added weight, no band). Couldn&rsquo;t do one? Type 0.
+              </>
+            ) : (
+              <>
+                For <strong>8 or more strict bodyweight reps</strong>, after the weighted 5RM test. Type the <strong>added weight</strong> on the
+                belt or vest in pounds, not a rep count.
+              </>
+            )}
+          </p>
+        </div>
       )}
-      {lift === "pullup" && (
+      {lift === "pullup" && !repMode && (
         <div className="max-w-xs">
           <label className="block text-xs font-semibold uppercase tracking-wide text-muted mb-1">Bodyweight today (lb)</label>
           <input
@@ -197,7 +273,7 @@ function TestForm({
           />
         </div>
       )}
-      {preview != null && (
+      {preview != null && !repMode && (
         <div className="text-sm text-muted">
           {lift === "pullup" ? `Total-load e1RM (bodyweight + added weight) / 0.87: ${preview} lb` : `e1RM: ${preview} lb`}
         </div>

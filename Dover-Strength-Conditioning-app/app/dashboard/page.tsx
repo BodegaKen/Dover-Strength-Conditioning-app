@@ -25,7 +25,7 @@ type LiftItem = { key: LiftKey; label: string; lift: RawLift };
 const PULLUP_TEST: { lead?: string; text: string }[] = [
   { text: "2 easy warm-up sets (3-5 reps), then as many strict bodyweight reps as you can: no added weight, no band." },
   { lead: "8 or more:", text: "rest 5 min, then work up to a heavy 5 with added weight (belt or vest). Log the added weight and your bodyweight with \u201cLog a test max.\u201d" },
-  { lead: "Under 8:", text: "tell your coach your rep count." },
+  { lead: "Under 8:", text: "log your rep count with \u201cLog a test max\u201d (Pull-up, Under 8 reps)." },
   { lead: "Can\u2019t do one yet:", text: "your coach will test you on the lat pulldown or an assisted pull-up." },
 ];
 

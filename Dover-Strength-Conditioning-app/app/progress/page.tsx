@@ -6,6 +6,7 @@ import NavBar from "@/components/NavBar";
 import { shownE1RM } from "@/lib/calc";
 import { SPRINT_EVENTS, fmtSeconds, sprintTable } from "@/lib/sprints";
 import ProgressCharts from "./ProgressCharts";
+import { repTestsFor, PULLUP_WEIGHTED_AT } from "@/lib/repTests";
 
 export default async function ProgressPage() {
   const session = await getSession();
@@ -26,6 +27,10 @@ export default async function ProgressPage() {
   } catch {
     sprints = [];
   }
+  // Strict bodyweight pull-up rep tests (empty before the table exists).
+  const repRes = await repTestsFor({ athleteId: user.id });
+  const repTests = repRes.ok ? repRes.rows : [];
+  const fmt = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   const speedCards = SPRINT_EVENTS.map((ev) => ({ ev, rows: sprints.filter((s) => s.event === ev.key) })).filter((c) => c.rows.length > 0);
 
   return (
@@ -35,6 +40,34 @@ export default async function ProgressPage() {
         <ProgressCharts
           tests={tests.map((t: TestEntryRecord) => ({ date: t.date, lift: t.lift, e1RM: shownE1RM(t.lift, t.e1RM, t.bodyweightAtTest) }))}
         />
+        {repTests.length > 0 && (
+          <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-2">
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 className="text-base">Pull-up reps</h3>
+              <div className="num font-semibold">
+                {repTests[repTests.length - 1].reps} reps
+                {repTests.length > 1 && (() => {
+                  const d = repTests[repTests.length - 1].reps - repTests[0].reps;
+                  return <span className={`text-sm ml-2 ${d > 0 ? "text-good" : "text-muted"}`}>({d > 0 ? "+" : ""}{d} since first)</span>;
+                })()}
+              </div>
+            </div>
+            <p className="text-xs text-muted">Strict bodyweight pull-ups at each test: no added weight, no band.</p>
+            {repTests[repTests.length - 1].reps >= PULLUP_WEIGHTED_AT && (
+              <p className="text-sm">8 or more: your next pull-up test is a weighted 5RM.</p>
+            )}
+            {repTests.length > 1 && (
+              <ul className="text-sm text-muted flex flex-col gap-0.5">
+                {repTests.map((r) => (
+                  <li key={r.id} className="flex justify-between">
+                    <span>{fmt(r.date)}</span>
+                    <span className="num">{r.reps} reps</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
         {speedCards.length > 0 && (
           <div className="bg-surface border border-line rounded-xl p-4 flex flex-col gap-4">
             <div>

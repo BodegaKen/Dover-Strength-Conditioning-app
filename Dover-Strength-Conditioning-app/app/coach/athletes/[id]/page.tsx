@@ -7,6 +7,8 @@ import MonthCalendar from "@/components/MonthCalendar";
 import DayCards from "@/components/DayCards";
 import LogForms from "@/app/dashboard/LogForms";
 import EntryActions from "./EntryActions";
+import RepTestDelete from "./RepTestDelete";
+import { repTestsFor, PULLUP_WEIGHTED_AT } from "@/lib/repTests";
 import ProfileEditor from "./ProfileEditor";
 import { getCalendarData } from "@/lib/calendar";
 import { getPeriod, getTrack } from "@/lib/prescription";
@@ -95,6 +97,10 @@ export default async function AthleteDetailPage({
     if (!(t.lift in latestShown)) latestShown[t.lift] = shownE1RM(t.lift, t.e1RM, t.bodyweightAtTest);
   }
   // Progress per lift, oldest first, shown as a small trend under each current number (same values as /progress).
+  // Bodyweight pull-up rep tests (under the 8-rep line); empty before `prisma db push`.
+  const repRes = await repTestsFor({ athleteId: athlete.id });
+  const repTests = repRes.ok ? repRes.rows : [];
+  const lastRep = repTests[repTests.length - 1];
   const trendByLift: Record<string, { date: string; value: number }[]> = {};
   for (const t of [...tests].reverse()) {
     (trendByLift[t.lift] ??= []).push({ date: t.date, value: shownE1RM(t.lift, t.e1RM, t.bodyweightAtTest) });
@@ -241,9 +247,39 @@ export default async function AthleteDetailPage({
                   )}
                 </div>
                 <LiftTrend series={trendByLift[l.key] ?? []} />
+                {l.key === "pullup" && lastRep && (
+                  <div className="text-xs text-muted mt-1">
+                    Bodyweight test: <span className="num font-semibold text-fg">{lastRep.reps} reps</span> ({fmtDate(lastRep.date)})
+                  </div>
+                )}
               </div>
             ))}
           </div>
+          {lastRep && lastRep.reps >= PULLUP_WEIGHTED_AT && athlete.pullupTrack !== "WEIGHTED" && (
+            <p className="text-sm rounded-md border border-warning bg-warning-bg px-3 py-2 mt-3">
+              {lastRep.reps} strict bodyweight pull-ups on {fmtDate(lastRep.date)}: 8 or more.
+              {latestShown.pullup != null
+                ? " A weighted 5RM is on file: switch the Pull-up track to Weighted on the Coach page roster."
+                : " Next: a weighted 5RM test (Log a test max, 8 or more), then switch the Pull-up track to Weighted on the Coach page roster."}
+            </p>
+          )}
+          {repTests.length > 0 && (
+            <div className="mt-3">
+              <div className="text-xs uppercase tracking-wide text-muted mb-1">Pull-up rep tests (strict bodyweight)</div>
+              <ul className="text-sm flex flex-col divide-y divide-line border border-line rounded-md">
+                {repTests
+                  .slice()
+                  .reverse()
+                  .map((r) => (
+                    <li key={r.id} className="px-3 py-1.5 flex items-center gap-3">
+                      <span className="num">{fmtDate(r.date)}</span>
+                      <span className="num font-semibold flex-1">{r.reps} reps</span>
+                      <RepTestDelete id={r.id} label={`${r.reps} reps, ${fmtDate(r.date)}`} />
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          )}
           <p className="text-[0.7rem] text-muted mt-2">Estimated 1RM from each test (pull-up: added weight), the same numbers the athlete sees on Progress.</p>
         </div>
 

@@ -52,6 +52,7 @@ model User {
   attendance   Attendance[]
   sprintTests  SprintTest[]
   homeLogs     HomeLog[]
+  pullupRepTests PullupRepTest[]
 
   @@index([active])
 }
@@ -192,5 +193,19 @@ model HomeLog {
   updatedAt   DateTime @updatedAt
 
   @@unique([athleteId, trackKey, week, planDay, version, item, setNumber])
+  @@index([athleteId, date])
+}
+
+// Bodyweight pull-up rep test (Testing Week / retest): max strict bodyweight reps, for athletes under the
+// 8-rep line (the weighted 5RM lives in TestEntry). Display and the "8+, switch to Weighted" flag only;
+// never used for e1RM, Progress e1RM charts or the leaderboard.
+model PullupRepTest {
+  id        String   @id @default(cuid())
+  athleteId String
+  athlete   User     @relation(fields: [athleteId], references: [id], onDelete: Cascade)
+  reps      Int      // strict bodyweight reps, no added weight, no assistance (0 = could not do one)
+  date      String   // ISO yyyy-mm-dd of the test
+  enteredAt DateTime @default(now())
+
   @@index([athleteId, date])
 }
