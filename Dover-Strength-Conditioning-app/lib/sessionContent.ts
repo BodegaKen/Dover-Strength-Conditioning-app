@@ -18,6 +18,7 @@ export type SessionCtx = {
   skill: boolean; // skill-position athletes swap one circuit station for the Jump Station (Phase 1 only)
   beforeRetest: boolean; // the training week immediately before a retest week
   closedMonday?: boolean; // Phase 1 Weeks 4, 7, 8: Day A runs Tuesday, Day B Wednesday (four days in a row)
+  bridge?: boolean; // Phase 2-3 Bridge: Tue/Fri track days are always 72 h+ apart, so both carry the Nordic
 };
 
 export type SessionExtras = {
@@ -147,7 +148,8 @@ function finisher(ctx: SessionCtx): PlanExercise[] {
 
   // Twice a week only: Day A and Day C (Multi-Sport: the hinge day, Track Day 2); Day A's is skipped in a
   // closed-Monday week.
-  const nordicPost = (ctx.dayId === "A" && !ctx.closedMonday) || ctx.dayId === "C" || ctx.dayId === "MS2";
+  // The Phase 2-3 Bridge also puts it on Track Day 1 (its Tue/Fri days are never under 48 h apart).
+  const nordicPost = (ctx.dayId === "A" && !ctx.closedMonday) || ctx.dayId === "C" || ctx.dayId === "MS2" || (ctx.dayId === "MS1" && !!ctx.bridge);
   if (nordicPost) {
     out.push(
       mk({

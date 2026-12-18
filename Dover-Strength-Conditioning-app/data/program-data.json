@@ -1596,104 +1596,56 @@
       {
         "key": "bridge_2_3",
         "name": "Phase 2 to 3 Bridge (Multi-Sport Maintenance Track continuation, May 25 - June 15)",
-        "description": "Continues Phase 2's Multi-Sport Maintenance Track unchanged (2 days/week: Track Day 1 Squat+Bench, Track Day 2 Deadlift+Pull-up), at Week 11's load, with one re-entry dip on June 4. Closes the ~6-day gap before Phase 3's Test Week (down from 4.5 weeks unbridged).",
+        "description": "Continues Phase 2's Multi-Sport Maintenance Track on a Tuesday/Friday pattern (Tuesdays Track Day 1: Squat + Bench; Fridays Track Day 2: Romanian Deadlift + Pull-up), at Week 11's load, with re-entry dips on Fri June 4 and Tue June 8. Closes the gap before Phase 3's Test Week (about 6 days, down from 4.5 weeks unbridged).",
         "sessions": [
           {
             "date": "May 25",
-            "label": "full",
+            "label": "Track Day 1 - Tue May 25",
             "lifts": {
               "squat": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
+                "note": "Week 11's numbers: 86% x3. If you did not squat on Monday, May 17, do 78% x3 today."
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
+                "note": "Week 11's numbers: 86% x3.",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
                   "pctE1RM": 70,
-                  "note": "CAT Bench Press stays at its prescribed 70% e1RM throughout the bridge (already submaximal by design, not subject to the June 4 dip)."
+                  "note": "CAT Bench Press stays at 70% e1RM every Bridge session."
                 }
-              },
-              "deadlift": {
-                "sets": 3,
-                "reps": 3,
-                "pctE1RM": 86,
-                "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Alternates with RDL every other week, % is a ceiling on RDL weeks."
               },
               "ohp": {
                 "sets": 2,
                 "reps": "10-12",
                 "pctE1RM": null,
                 "mode": "fixed_touch",
-                "note": "Not a %e1RM lift on this track. Light, found-weight, submaximal dumbbell OHP touch (2x10-12) in the Track Day 1 finisher, to keep the overhead pattern trained."
-              },
-              "pullup": {
-                "mode": "weighted|bodyweight",
-                "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
-                "weightedPlan": {
-                  "sets": 3,
-                  "reps": "3",
-                  "pctE1RM": 86
-                },
-                "bodyweightPlan": {
-                  "sets": 4,
-                  "reps": "max"
-                }
+                "note": "Light dumbbell Overhead Press touch, 2 x 10-12 at a found weight, in the Track Day 1 finisher."
               }
             }
           },
           {
             "date": "May 28",
-            "label": "bonus - contingent emergency day, don't plan around it",
+            "label": "Track Day 2 - Fri May 28 (bonus)",
             "lifts": {
-              "squat": {
-                "sets": 3,
-                "reps": 3,
-                "pctE1RM": 86,
-                "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around. Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
-              },
-              "bench": {
-                "sets": 3,
-                "reps": 3,
-                "pctE1RM": 86,
-                "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around.",
-                "powerLaneCAT": {
-                  "sets": 5,
-                  "reps": 3,
-                  "pctE1RM": 70,
-                  "note": "CAT Bench Press stays at its prescribed 70% e1RM throughout the bridge (already submaximal by design, not subject to the June 4 dip)."
-                }
-              },
               "deadlift": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around. Alternates with RDL every other week, % is a ceiling on RDL weeks."
-              },
-              "ohp": {
-                "sets": 2,
-                "reps": "10-12",
-                "pctE1RM": null,
-                "mode": "fixed_touch",
-                "note": "Not a %e1RM lift on this track. Light, found-weight, submaximal dumbbell OHP touch (2x10-12) in the Track Day 1 finisher, to keep the overhead pattern trained."
+                "note": "Week 11's numbers: 86% x3. Bonus session: runs only if the school uses its emergency days."
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
-                "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around.",
+                "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM. Bodyweight/Assisted: 4 sets x max reps.",
+                "note": "Weighted track: Week 11's numbers, 86% x3. Bonus session: runs only if the school uses its emergency days.",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
@@ -1708,100 +1660,52 @@
           },
           {
             "date": "June 1",
-            "label": "bonus - contingent emergency day, don't plan around it",
+            "label": "Track Day 1 - Tue Jun 1 (bonus)",
             "lifts": {
               "squat": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around. Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
+                "note": "Week 11's numbers: 86% x3. Bonus session: runs only if the school uses its emergency days."
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around.",
+                "note": "Week 11's numbers: 86% x3. Bonus session: runs only if the school uses its emergency days.",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
                   "pctE1RM": 70,
-                  "note": "CAT Bench Press stays at its prescribed 70% e1RM throughout the bridge (already submaximal by design, not subject to the June 4 dip)."
+                  "note": "CAT Bench Press stays at 70% e1RM every Bridge session."
                 }
-              },
-              "deadlift": {
-                "sets": 3,
-                "reps": 3,
-                "pctE1RM": 86,
-                "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around. Alternates with RDL every other week, % is a ceiling on RDL weeks."
               },
               "ohp": {
                 "sets": 2,
                 "reps": "10-12",
                 "pctE1RM": null,
                 "mode": "fixed_touch",
-                "note": "Not a %e1RM lift on this track. Light, found-weight, submaximal dumbbell OHP touch (2x10-12) in the Track Day 1 finisher, to keep the overhead pattern trained."
-              },
-              "pullup": {
-                "mode": "weighted|bodyweight",
-                "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around.",
-                "weightedPlan": {
-                  "sets": 3,
-                  "reps": "3",
-                  "pctE1RM": 86
-                },
-                "bodyweightPlan": {
-                  "sets": 4,
-                  "reps": "max"
-                }
+                "note": "Light dumbbell Overhead Press touch, 2 x 10-12 at a found weight, in the Track Day 1 finisher."
               }
             }
           },
           {
             "date": "June 4",
-            "label": "re-entry ramp session (10 days after the last reliable session)",
+            "label": "Track Day 2 - Fri Jun 4 (re-entry session)",
             "lifts": {
-              "squat": {
-                "sets": 3,
-                "reps": 3,
-                "pctE1RM": 78,
-                "mode": "maintenance",
-                "note": "One-session re-entry ramp: 78% e1RM x3 (not Week 11's 86% x3) - the bridge's two most reliable sessions (May 25, June 4) sit 10 days apart once the two contingent bonus dates are discounted; holding Week 11's heaviest-week load across that internal gap would recreate a cold-start-at-high-load scenario. Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
-              },
-              "bench": {
-                "sets": 3,
-                "reps": 3,
-                "pctE1RM": 78,
-                "mode": "maintenance",
-                "note": "One-session re-entry ramp: 78% e1RM x3 (not Week 11's 86% x3) - the bridge's two most reliable sessions (May 25, June 4) sit 10 days apart once the two contingent bonus dates are discounted; holding Week 11's heaviest-week load across that internal gap would recreate a cold-start-at-high-load scenario.",
-                "powerLaneCAT": {
-                  "sets": 5,
-                  "reps": 3,
-                  "pctE1RM": 70,
-                  "note": "CAT Bench Press stays at its prescribed 70% e1RM throughout the bridge (already submaximal by design, not subject to the June 4 dip)."
-                }
-              },
               "deadlift": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 78,
                 "mode": "maintenance",
-                "note": "One-session re-entry ramp: 78% e1RM x3 (not Week 11's 86% x3) - the bridge's two most reliable sessions (May 25, June 4) sit 10 days apart once the two contingent bonus dates are discounted; holding Week 11's heaviest-week load across that internal gap would recreate a cold-start-at-high-load scenario. Alternates with RDL every other week, % is a ceiling on RDL weeks."
-              },
-              "ohp": {
-                "sets": 2,
-                "reps": "10-12",
-                "pctE1RM": null,
-                "mode": "fixed_touch",
-                "note": "Not a %e1RM lift on this track. Light, found-weight, submaximal dumbbell OHP touch (2x10-12) in the Track Day 1 finisher, to keep the overhead pattern trained."
+                "note": "Re-entry session: 78% x3 today."
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
-                "scheme": "Weighted track: 3 sets x 3 @ 78% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "One-session re-entry ramp: 78% e1RM x3 (not Week 11's 86% x3) - the bridge's two most reliable sessions (May 25, June 4) sit 10 days apart once the two contingent bonus dates are discounted; holding Week 11's heaviest-week load across that internal gap would recreate a cold-start-at-high-load scenario.",
+                "scheme": "Weighted track: 3 sets x 3 @ 78% of tested weighted e1RM. Bodyweight/Assisted: 4 sets x max reps.",
+                "note": "Weighted track: re-entry session, 78% x3 today.",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
@@ -1816,100 +1720,52 @@
           },
           {
             "date": "June 8",
-            "label": "full",
+            "label": "Track Day 1 - Tue Jun 8 (re-entry session)",
             "lifts": {
               "squat": {
                 "sets": 3,
                 "reps": 3,
-                "pctE1RM": 86,
+                "pctE1RM": 78,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
+                "note": "Re-entry session: 78% x3 today."
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
-                "pctE1RM": 86,
+                "pctE1RM": 78,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
+                "note": "Re-entry session: 78% x3 today.",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
                   "pctE1RM": 70,
-                  "note": "CAT Bench Press stays at its prescribed 70% e1RM throughout the bridge (already submaximal by design, not subject to the June 4 dip)."
+                  "note": "CAT Bench Press stays at 70% e1RM every Bridge session."
                 }
-              },
-              "deadlift": {
-                "sets": 3,
-                "reps": 3,
-                "pctE1RM": 86,
-                "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Alternates with RDL every other week, % is a ceiling on RDL weeks."
               },
               "ohp": {
                 "sets": 2,
                 "reps": "10-12",
                 "pctE1RM": null,
                 "mode": "fixed_touch",
-                "note": "Not a %e1RM lift on this track. Light, found-weight, submaximal dumbbell OHP touch (2x10-12) in the Track Day 1 finisher, to keep the overhead pattern trained."
-              },
-              "pullup": {
-                "mode": "weighted|bodyweight",
-                "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
-                "weightedPlan": {
-                  "sets": 3,
-                  "reps": "3",
-                  "pctE1RM": 86
-                },
-                "bodyweightPlan": {
-                  "sets": 4,
-                  "reps": "max"
-                }
+                "note": "Light dumbbell Overhead Press touch, 2 x 10-12 at a found weight, in the Track Day 1 finisher."
               }
             }
           },
           {
             "date": "June 11",
-            "label": "full",
+            "label": "Track Day 2 - Fri Jun 11",
             "lifts": {
-              "squat": {
-                "sets": 3,
-                "reps": 3,
-                "pctE1RM": 86,
-                "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
-              },
-              "bench": {
-                "sets": 3,
-                "reps": 3,
-                "pctE1RM": 86,
-                "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
-                "powerLaneCAT": {
-                  "sets": 5,
-                  "reps": 3,
-                  "pctE1RM": 70,
-                  "note": "CAT Bench Press stays at its prescribed 70% e1RM throughout the bridge (already submaximal by design, not subject to the June 4 dip)."
-                }
-              },
               "deadlift": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Alternates with RDL every other week, % is a ceiling on RDL weeks."
-              },
-              "ohp": {
-                "sets": 2,
-                "reps": "10-12",
-                "pctE1RM": null,
-                "mode": "fixed_touch",
-                "note": "Not a %e1RM lift on this track. Light, found-weight, submaximal dumbbell OHP touch (2x10-12) in the Track Day 1 finisher, to keep the overhead pattern trained."
+                "note": "Week 11's numbers: 86% x3."
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
-                "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
+                "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM. Bodyweight/Assisted: 4 sets x max reps.",
+                "note": "Weighted track: Week 11's numbers, 86% x3.",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
@@ -1924,62 +1780,40 @@
           },
           {
             "date": "June 15",
-            "label": "full - last confirmed bridge session",
+            "label": "Track Day 1 - Tue Jun 15 (last Bridge session)",
             "lifts": {
               "squat": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
+                "note": "Week 11's numbers: 86% x3."
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
+                "note": "Week 11's numbers: 86% x3.",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
                   "pctE1RM": 70,
-                  "note": "CAT Bench Press stays at its prescribed 70% e1RM throughout the bridge (already submaximal by design, not subject to the June 4 dip)."
+                  "note": "CAT Bench Press stays at 70% e1RM every Bridge session."
                 }
-              },
-              "deadlift": {
-                "sets": 3,
-                "reps": 3,
-                "pctE1RM": 86,
-                "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Alternates with RDL every other week, % is a ceiling on RDL weeks."
               },
               "ohp": {
                 "sets": 2,
                 "reps": "10-12",
                 "pctE1RM": null,
                 "mode": "fixed_touch",
-                "note": "Not a %e1RM lift on this track. Light, found-weight, submaximal dumbbell OHP touch (2x10-12) in the Track Day 1 finisher, to keep the overhead pattern trained."
-              },
-              "pullup": {
-                "mode": "weighted|bodyweight",
-                "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
-                "weightedPlan": {
-                  "sets": 3,
-                  "reps": "3",
-                  "pctE1RM": 86
-                },
-                "bodyweightPlan": {
-                  "sets": 4,
-                  "reps": "max"
-                }
+                "note": "Light dumbbell Overhead Press touch, 2 x 10-12 at a found weight, in the Track Day 1 finisher."
               }
             }
           }
         ],
         "notEncoded": [
-          "Which specific weekday (Track Day 1 vs Track Day 2) each date maps to isn't itemized here - both lift pairs are shown as available each listed date per the Multi-Sport Track's normal weekly rotation.",
-          "Nordic hamstring lower, shoulder-health finisher, NMT warm-up - continue unchanged, not lift-prescription data."
+          "Nordic hamstring lower, shoulder-health finisher and NMT warm-up come from the Multi-Sport track code (lib/plan.ts, lib/sessionContent.ts), not from this data."
         ]
       },
       {

@@ -101,7 +101,9 @@ function exerciseFor(
   phaseNum: number,
   rampOn: false | "full" | "capped"
 ): PlanExercise | null {
-  const cap = (n: number) => (variant === "MULTI_SPORT" && multiSportEligible ? Math.min(n, 3) : n);
+  // Multi-Sport athletes' work sets are capped at 3 in Phases 1-2. The Bridge's data is already written at the
+  // track's dose (pull-up bodyweight 4 x max), so it is not capped (phaseNum is 0 there).
+  const cap = (n: number) => (variant === "MULTI_SPORT" && multiSportEligible && phaseNum > 0 ? Math.min(n, 3) : n);
 
   if (key === "pullup") {
     const wantWeighted = pullupMode === "WEIGHTED" && !!lift.weightedPlan;
@@ -258,9 +260,13 @@ export function buildPlanDays(args: {
 
   const isTestWeek = isTestPeriod(period);
   const phaseNum = trackKey === "phase1" ? 1 : trackKey === "phase2" ? 2 : 0;
+  // Phase 2-3 Bridge: Phase 2's Multi-Sport Maintenance Track continued, one date per period (Tuesdays Track
+  // Day 1, Fridays Track Day 2), run as Phase 2 Week 11 for the warm-up, ramp, Power Lane, finisher and Nordic.
+  // The hinge is the Romanian Deadlift on every date (Week 11's lift; the % is a ceiling).
+  const isBridge = trackKey === "bridge_2_3";
   const week = period.index;
-  const rdlWeek = phaseNum > 0 && (week % 2 === 1) === RDL_ON_ODD_WEEKS;
-  const rampOn: false | "full" | "capped" = phaseNum > 0 ? "full" : trackKey === "phase5" ? "capped" : false;
+  const rdlWeek = isBridge || (phaseNum > 0 && (week % 2 === 1) === RDL_ON_ODD_WEEKS);
+  const rampOn: false | "full" | "capped" = phaseNum > 0 || isBridge ? "full" : trackKey === "phase5" ? "capped" : false;
   const skill = laneFor(args.position, week).lane === "SKILL";
 
   let beforeRetest = false;
@@ -272,7 +278,7 @@ export function buildPlanDays(args: {
   // Multi-Sport Maintenance Track only exists in Phase 1 and Phase 2's
   // training weeks: 2 days (Squat+Bench / Deadlift+Pull-up), work sets capped
   // at 3, no Overhead Press line. Testing weeks keep their normal test days.
-  const multiSport = variant === "MULTI_SPORT" && phaseNum > 0 && !isTestWeek;
+  const multiSport = (variant === "MULTI_SPORT" && phaseNum > 0 && !isTestWeek) || isBridge;
 
   const byDay = new Map<string, PlanDay>();
   const dayFor = (name: string, isTest: boolean) => {
@@ -301,14 +307,14 @@ export function buildPlanDays(args: {
     if (!ex) continue;
     const d = dayFor(dayName, false);
     d.exercises.push(ex);
-    const pl = powerLane(l.key, lift, phaseNum);
+    const pl = powerLane(l.key, lift, isBridge ? 2 : phaseNum);
     if (pl) d.exercises.push(pl);
     // Phase 2 Day D: rotational power follows the pull-up, ahead of the OHP station.
     if (phaseNum === 2 && l.key === "pullup" && !multiSport) d.exercises.push(rotationalPower());
   }
 
   // Wrap the barbell work with the warm-up, accessory circuit and finisher.
-  if (phaseNum > 0 && !isTestWeek) {
+  if ((phaseNum > 0 || isBridge) && !isTestWeek) {
     for (const d of byDay.values()) {
       if (d.isTest) continue;
       const dayId: DayId | undefined = multiSport
@@ -318,7 +324,9 @@ export function buildPlanDays(args: {
         : WEEKDAY_TO_DAYID[d.day];
       if (!dayId) continue;
       const closedMonday = phaseNum === 1 && PHASE1_CLOSED_MONDAY_WEEKS.includes(week);
-      const extras = buildSessionExtras({ phase: phaseNum as 1 | 2, week, dayId, skill, beforeRetest, closedMonday });
+      const extras = isBridge
+        ? buildSessionExtras({ phase: 2, week: 11, dayId, skill: false, beforeRetest: false, bridge: true })
+        : buildSessionExtras({ phase: phaseNum as 1 | 2, week, dayId, skill, beforeRetest, closedMonday });
       d.exercises = [...extras.warmup, ...d.exercises, ...extras.accessory, ...extras.finisher];
       d.notes = extras.notes;
     }
