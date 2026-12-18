@@ -90,6 +90,21 @@ const P3: Record<number, WeekInfo> = {
   6: { dates: "Jul 26-29, 2027" },
 };
 
+// Phase 2-3 Bridge 2027: one session per date (period index = session), Tuesdays Track Day 1 and Fridays Track
+// Day 2, matching data/program-data.json bridge_2_3 sessions (dateHint) and the Phase 2 Coaching Copy. May 28 and
+// Jun 1 are bonus dates that run only if the district uses its emergency days.
+const BRIDGE: Record<number, { iso: string; dates: string; day: "Track Day 1" | "Track Day 2"; note?: string }> = {
+  1: { iso: "2027-05-25", dates: "Tue May 25, 2027", day: "Track Day 1" },
+  2: { iso: "2027-05-28", dates: "Fri May 28, 2027", day: "Track Day 2", note: "Bonus session: runs only if the school uses its emergency days." },
+  3: { iso: "2027-06-01", dates: "Tue Jun 1, 2027", day: "Track Day 1", note: "Bonus session: runs only if the school uses its emergency days." },
+  4: { iso: "2027-06-04", dates: "Fri Jun 4, 2027", day: "Track Day 2" },
+  5: { iso: "2027-06-08", dates: "Tue Jun 8, 2027", day: "Track Day 1" },
+  6: { iso: "2027-06-11", dates: "Fri Jun 11, 2027", day: "Track Day 2" },
+  7: { iso: "2027-06-15", dates: "Tue Jun 15, 2027", day: "Track Day 1" },
+};
+const BRIDGE_DAY_ON: Record<string, string> = Object.fromEntries(Object.values(BRIDGE).map((b) => [b.iso, b.day]));
+export const BRIDGE_DATES = BRIDGE;
+
 export function weekInfo(trackKey: string, week: number): WeekInfo | null {
   if (trackKey === "phase0") {
     const w = phase0Week(week);
@@ -98,6 +113,10 @@ export function weekInfo(trackKey: string, week: number): WeekInfo | null {
   if (trackKey === "phase1") return P1[week] ?? null;
   if (trackKey === "phase2") return P2[week] ?? null;
   if (trackKey === "phase3") return P3[week] ?? null;
+  if (trackKey === "bridge_2_3") {
+    const b = BRIDGE[week];
+    return b ? { dates: b.dates, note: b.note } : null;
+  }
   return null;
 }
 
@@ -106,6 +125,10 @@ const MONTH_NUM: Record<string, number> = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May:
 // ISO start/end dates of a week, parsed from its display string ("Jan 11-15, 2027", "Jun 28-Jul 1, 2027",
 // "Oct 26 - Nov 1, 2026"). Null when the week has no dates (e.g. in-season weeks).
 export function weekRangeISO(trackKey: string, week: number): { start: string; end: string } | null {
+  if (trackKey === "bridge_2_3") {
+    const b = BRIDGE[week];
+    return b ? { start: b.iso, end: b.iso } : null; // a Bridge "week" is its one session date
+  }
   const info = weekInfo(trackKey, week);
   if (!info) return null;
   const m = info.dates.match(/^([A-Z][a-z]{2}) (\d{1,2})\s*-\s*(?:([A-Z][a-z]{2}) )?(\d{1,2}), (\d{4})$/);
@@ -127,6 +150,7 @@ export function weekForDate(iso: string): { trackKey: string; week: number } | n
     ["phase1", Object.keys(P1).length],
     ["phase2", Object.keys(P2).length],
     ["phase3", Object.keys(P3).length],
+    ["bridge_2_3", Object.keys(BRIDGE).length],
   ];
   for (const [trackKey, n] of tracks) {
     for (let week = 1; week <= n; week++) {
@@ -153,5 +177,6 @@ const DAY_ON_DATE: Record<string, string | null> = {
 };
 
 export function planDayForDate(iso: string, weekday: string): string | null {
+  if (iso in BRIDGE_DAY_ON) return BRIDGE_DAY_ON[iso]; // Bridge days are named Track Day 1 / 2, not weekdays
   return iso in DAY_ON_DATE ? DAY_ON_DATE[iso] : weekday;
 }
