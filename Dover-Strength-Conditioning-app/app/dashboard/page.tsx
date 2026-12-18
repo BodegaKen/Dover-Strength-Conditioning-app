@@ -155,7 +155,7 @@ export default async function DashboardPage() {
           {(trackKey === "phase1" || trackKey === "phase2") && !testWeek && (
             <p className="text-xs text-muted mt-2">
               Load bias: linemen train at the upper end of the +/-2.5 percentage-point band around the prescribed %, skill
-              positions at the lower end (never above 87% of your e1RM in the peak weeks). Your coach will tell you which you are.
+              positions at the lower end (never above 87% of your e1RM in the heaviest weeks). Your coach will tell you which you are.
             </p>
           )}
           {(trackKey === "phase1" || trackKey === "phase2") && !testWeek && laneFor(user.position, period?.index ?? 1).mixed && (

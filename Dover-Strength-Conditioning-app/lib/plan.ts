@@ -31,6 +31,9 @@ export const BACKOFF_BASE = 100; // back-off sets are stored as setNumber 101, 1
 // as the written program states: conventional deadlift on even week numbers
 // (so each phase's first training week, Week 2, is the tested lift), RDL on odd ones.
 export const RDL_ON_ODD_WEEKS = true;
+// Phase 1 weeks with a Monday closure (MLK Day, staff in-service, Presidents' Day): Day A runs Tuesday and
+// Day B Wednesday (lib/schedule.ts), so the week has one Nordic session (Day C).
+export const PHASE1_CLOSED_MONDAY_WEEKS = [4, 7, 8];
 
 export type PlanExercise = {
   lift: string; // storage key: a LiftKey for barbell lifts, or an item key like "acc_cable_row"
@@ -142,7 +145,7 @@ function exerciseFor(
   const bo = lift.backoff;
   const boSets = bo ? asCount(bo.sets) : null;
   const isDeadlift = key === "deadlift";
-  const isOhpAccessory = key === "ohp" && phaseNum > 0;
+  const isOhpPhase12 = key === "ohp" && phaseNum > 0; // Day D second main lift (Phases 1 and 2)
   let note = lift.note ?? undefined;
   if (isDeadlift && rdlWeek) {
     note =
@@ -153,14 +156,15 @@ function exerciseFor(
     lift: key,
     e1Lift: key,
     section: "main",
-    label: isDeadlift && rdlWeek ? "Romanian Deadlift (RDL)" : isOhpAccessory ? "Overhead Press (barbell)" : label,
+    label: isDeadlift && rdlWeek ? "Romanian Deadlift (RDL)" : isOhpPhase12 ? "Overhead Press (barbell)" : label,
     sets: cap(sets),
     reps: String(lift.reps ?? ""),
     pctE1RM: lift.pctE1RM ?? null,
     atTestedWeight: false,
     entry: "weight",
-    // The 50/65/75% warm-up ramp is written into Phases 1, 2 and 5. Phase 3/4 maintenance lifts are straight work sets.
-    ramp: rampOn !== false && (key === "squat" || key === "bench" || key === "deadlift"),
+    // The 50/65/75% warm-up ramp is written into Phases 1, 2 and 5 (in Phases 1 and 2 also on the Overhead Press,
+    // Day D's second main lift). Phase 3/4 maintenance lifts are straight work sets.
+    ramp: rampOn !== false && (key === "squat" || key === "bench" || key === "deadlift" || isOhpPhase12),
     rampCapped: rampOn === "capped",
     backoff: bo && boSets ? { sets: boSets, reps: String(bo.reps ?? ""), pctE1RM: bo.pctE1RM ?? null } : null,
     note,
@@ -277,8 +281,8 @@ export function buildPlanDays(args: {
     return d;
   };
 
-  // OHP last: in Phase 1/2 it is dosed like the circuit's heaviest station,
-  // after the day's pull-up and (Phase 2) rotational power work.
+  // OHP last: in Phases 1 and 2 it is Day D's second main lift, after the pull-up and (Phase 2) the
+  // rotational power work.
   const order = [...LIFTS.filter((l) => l.key !== "ohp"), ...LIFTS.filter((l) => l.key === "ohp")];
   for (const l of order) {
     const lift = lifts[l.key] as RawLift | undefined;
@@ -313,7 +317,8 @@ export function buildPlanDays(args: {
           : "MS2"
         : WEEKDAY_TO_DAYID[d.day];
       if (!dayId) continue;
-      const extras = buildSessionExtras({ phase: phaseNum as 1 | 2, week, dayId, skill, beforeRetest });
+      const closedMonday = phaseNum === 1 && PHASE1_CLOSED_MONDAY_WEEKS.includes(week);
+      const extras = buildSessionExtras({ phase: phaseNum as 1 | 2, week, dayId, skill, beforeRetest, closedMonday });
       d.exercises = [...extras.warmup, ...d.exercises, ...extras.accessory, ...extras.finisher];
       d.notes = extras.notes;
     }

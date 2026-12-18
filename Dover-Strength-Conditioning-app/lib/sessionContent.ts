@@ -17,6 +17,7 @@ export type SessionCtx = {
   dayId: DayId;
   skill: boolean; // skill-position athletes swap one circuit station for the Jump Station (Phase 1 only)
   beforeRetest: boolean; // the training week immediately before a retest week
+  closedMonday?: boolean; // Phase 1 Weeks 4, 7, 8: Day A runs Tuesday, Day B Wednesday (four days in a row)
 };
 
 export type SessionExtras = {
@@ -60,7 +61,8 @@ const PART3 = [
   "Build-up sprints, 2 reps: jog to stride to ~85-90% effort over ~20 yards on a clear lane. Never all-out.",
 ];
 
-// Nordic hamstring lower: 2 sets, twice a week (Day B and Day D, after the lift).
+// Nordic hamstring lower: 2 sets, twice a week (Day A and Day C, after the shoulder work; Multi-Sport: Track
+// Day 2). Closed-Monday weeks have one Nordic session, Day C: Day A's is skipped, not made up.
 // Reps per set: 4-6 (Phase 1 weeks 1-3), 6-8 (weeks 4-6), 8-10 (week 7 on, and all of Phase 2).
 export function nordicReps(phase: 1 | 2, week: number): string {
   if (phase === 2) return "8-10";
@@ -70,9 +72,9 @@ export function nordicReps(phase: 1 | 2, week: number): string {
 }
 
 function warmup(ctx: SessionCtx): PlanExercise[] {
-  // Phase 1 only: Day C/D keep the lateral bound in the warm-up; Day A/B and both
+  // Phase 1 only: Day B/D keep the lateral bound in the warm-up; Day A/C (squat, hinge) and both
   // Multi-Sport days move it after lifting. Phase 2 has no lateral bound.
-  const lateralPre = ctx.phase === 1 && (ctx.dayId === "C" || ctx.dayId === "D");
+  const lateralPre = ctx.phase === 1 && (ctx.dayId === "B" || ctx.dayId === "D");
 
   const part2 = [
     "Plank hold with alternating shoulder taps, 20-30 sec (2 sets)",
@@ -82,7 +84,7 @@ function warmup(ctx: SessionCtx): PlanExercise[] {
     "Bodyweight squat to calf/toe raise, 10 reps (2 sets)",
   ];
 
-  // Phase 1 Day C/D: the lateral bound sits at the end of the warm-up.
+  // Phase 1 Day B/D: the lateral bound sits at the end of the warm-up.
   if (lateralPre) part2.push("Lateral bound, stick the landing, 6-8 per side");
 
   const out = [info("wu_part2", "Warm-up - core, neck, balance & landing (about 4 min)", "warmup", { details: part2 })];
@@ -134,7 +136,7 @@ function finisher(ctx: SessionCtx): PlanExercise[] {
     }
   }
 
-  const lateralPost = ctx.phase === 1 && (ctx.dayId === "A" || ctx.dayId === "B" || ctx.dayId === "MS1" || ctx.dayId === "MS2");
+  const lateralPost = ctx.phase === 1 && (ctx.dayId === "A" || ctx.dayId === "C" || ctx.dayId === "MS1" || ctx.dayId === "MS2");
   if (lateralPost) {
     out.push(
       chk("lateral_bound", "Lateral bound, stick the landing (6-8 per side)", "finisher", {
@@ -143,8 +145,9 @@ function finisher(ctx: SessionCtx): PlanExercise[] {
     );
   }
 
-  // Twice a week only: Day B and Day D (Multi-Sport: the hinge day, Track Day 2).
-  const nordicPost = ctx.dayId === "B" || ctx.dayId === "D" || ctx.dayId === "MS2";
+  // Twice a week only: Day A and Day C (Multi-Sport: the hinge day, Track Day 2); Day A's is skipped in a
+  // closed-Monday week.
+  const nordicPost = (ctx.dayId === "A" && !ctx.closedMonday) || ctx.dayId === "C" || ctx.dayId === "MS2";
   if (nordicPost) {
     out.push(
       mk({
@@ -179,59 +182,61 @@ const w = (lift: string, label: string, reps: string, extra: Partial<PlanExercis
 const r = (lift: string, label: string, reps: string, extra: Partial<PlanExercise> = {}) =>
   mk({ lift, label, section: "accessory", entry: "reps", sets: 3, reps, ...extra });
 
+// Each circuit is listed in its run order (station 1, 2, 3, 4, then back to 1), per the Phase 1 and Phase 2
+// Coaching Copies' Weekly Template. Phase 1 skill positions swap one lower-body station for the Jump Station:
+// Day A the calf raise, Day C the leg press, Day D the step-up; Day B has no swap.
 function accessories(ctx: SessionCtx): PlanExercise[] {
   const p1 = ctx.phase === 1;
   const swap = p1 && ctx.skill;
+  const plank = () => mk({ lift: "acc_plank", label: "Plank / Core", section: "accessory", entry: "time", sets: 3, reps: "30-45", unit: "sec" });
+  const slRdl = () => w("acc_sl_rdl", "Dumbbell Single-leg Romanian Deadlift", "10-12", { unit: "per leg", allowBodyweight: true });
+  const calf = () => w("acc_calf_raise", "Dumbbell Calf Raise", "12-15", { allowBodyweight: true });
+  const kneeRaise = () => r("acc_knee_raise", "Hanging Knee Raise", "10-15", { note: "Reverse Crunch on the floor if there's no bar free." });
+  const dbOhp = () => w("acc_db_ohp", "Dumbbell Overhead Press", "12-15");
+  const dbRow = () => w("acc_db_row", "Dumbbell Row", "12-15");
+  const pallof = () => r("acc_pallof", "Band Pallof Press", "10-12", { unit: "per side", note: "Band anchored to a rack." });
+  const walkLunge = () => w("acc_walking_lunge", "Dumbbell Walking Lunge", "10-12", { unit: "per leg", allowBodyweight: true });
+  const frontSquat = () => w("acc_front_squat", "Front Squat or Goblet Squat", "12-15", { note: "Lighter, technique-focused." });
+  const stepUp = () => w("acc_step_up", "Dumbbell Step-up", "10-12", { unit: "per leg", allowBodyweight: true });
   switch (ctx.dayId) {
     case "A":
       return p1
-        ? [
-            w("acc_db_bench", "Dumbbell Bench Press", "12-15"),
-            w("acc_cable_row", "Cable Row", "12-15"),
-            mk({ lift: "acc_plank", label: "Plank / Core", section: "accessory", entry: "time", sets: 3, reps: "30-45", unit: "sec" }),
-            swap ? jumpStation() : w("acc_calf_raise", "Dumbbell Calf Raise", "12-15", { allowBodyweight: true }),
-          ]
+        ? [slRdl(), w("acc_cable_row", "Cable Row", "12-15"), swap ? jumpStation() : calf(), kneeRaise()]
         : [
             w("acc_split_squat", "Dumbbell Split Squat", "10-12", { unit: "per leg", allowBodyweight: true, note: "COD / deceleration" }),
-            mk({ lift: "acc_plank", label: "Plank / Core", section: "accessory", entry: "time", sets: 3, reps: "30-45", unit: "sec" }),
-            w("acc_calf_raise", "Dumbbell Calf Raise", "12-15", { allowBodyweight: true }),
+            kneeRaise(),
+            slRdl(),
+            calf(),
           ];
     case "B":
       return p1
         ? [
-            w("acc_db_ohp", "Dumbbell Overhead Press", "12-15"),
+            dbOhp(),
             r("acc_pullup_band", "Pull-up or Band-Assisted Pull-up", "8-12", {
               note: "Bar-based, not the cable machine. Stop each set with ~2-3 clean reps left. Band tension is the variable: too easy means a lighter band, can't reach 8 means a heavier band.",
             }),
-            swap ? jumpStation() : w("acc_leg_press", "Leg Press", "12-15"),
-            r("acc_pallof", "Band Pallof Press", "10-12", { unit: "per side", note: "Band anchored to a rack." }),
+            w("acc_db_bench", "Dumbbell Bench Press", "12-15"),
+            dbRow(),
           ]
         : [
-            w("acc_db_ohp", "Dumbbell Overhead Press", "12-15"),
+            dbOhp(),
             r("acc_pullup_band", "Pull-up or Band-Assisted Pull-up", "8-12", {
               note: "Same band-tension method as Phase 1: stop ~2-3 clean reps short of failure.",
             }),
-            w("acc_lateral_lunge", "Dumbbell Lateral Lunge", "10-12", { unit: "per leg", allowBodyweight: true, note: "COD" }),
-            r("acc_pallof", "Band Pallof Press", "10-12", { unit: "per side", note: "Band anchored to a rack." }),
+            pallof(),
+            dbRow(),
           ];
     case "C":
-      return [
-        w("acc_front_squat", "Front Squat or Goblet Squat", "12-15", { note: "Lighter, technique-focused." }),
-        w("acc_db_row", "Dumbbell Row", "12-15"),
-        swap ? jumpStation() : w("acc_walking_lunge", "Dumbbell Walking Lunge", "10-12", { unit: "per leg", allowBodyweight: true }),
-        r("acc_knee_raise", "Hanging Knee Raise", "10-15", { note: "Reverse Crunch on the floor if there's no bar free." }),
-      ];
+      return p1
+        ? [swap ? jumpStation() : w("acc_leg_press", "Leg Press", "12-15"), plank(), walkLunge(), pallof()]
+        : [walkLunge(), plank(), w("acc_lateral_lunge", "Dumbbell Lateral Lunge", "10-12", { unit: "per leg", allowBodyweight: true, note: "COD" })];
     case "D":
       return p1
-        ? [
-            w("acc_sl_rdl", "Dumbbell Single-leg Romanian Deadlift", "10-12", { unit: "per leg", allowBodyweight: true }),
-            swap ? jumpStation() : w("acc_step_up", "Dumbbell Step-up", "10-12", { unit: "per leg", allowBodyweight: true }),
-            w("acc_woodchop", "Cable Woodchopper", "10-12", { unit: "per side", note: "Band woodchopper anchored to a rack works too." }),
-          ]
+        ? [frontSquat(), w("acc_woodchop", "Cable Woodchopper", "10-12", { unit: "per side", note: "Band woodchopper anchored to a rack works too." }), swap ? jumpStation() : stepUp()]
         : [
-            w("acc_sl_rdl", "Dumbbell Single-leg Romanian Deadlift", "10-12", { unit: "per leg", allowBodyweight: true }),
-            w("acc_step_up", "Dumbbell Step-up", "10-12", { unit: "per leg", allowBodyweight: true }),
+            frontSquat(),
             mk({ lift: "acc_side_plank", label: "Side Plank", section: "accessory", entry: "time", sets: 3, reps: "30-45", unit: "sec per side" }),
+            stepUp(),
           ];
     default:
       return []; // Multi-Sport tracks have no accessory circuit

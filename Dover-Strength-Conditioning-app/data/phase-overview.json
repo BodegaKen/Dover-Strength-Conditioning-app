@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-18",
  "note": "Phase dates and a typical week for each phase, shown at the top of each phase tab on the coach and athlete Docs pages.",
  "phases": {
   "0": {
@@ -102,9 +102,9 @@
     }
    ],
    "keyDates": [
-    "Week 6 (Feb 1-5) is the retest week. Weeks 5 and 9 are the peak weeks.",
+    "Week 6 (Feb 1-5) is the retest week. Weeks 5 and 9 are the heaviest weeks.",
     "Weeks 2, 4 and 8 are lighter 3-set weeks.",
-    "Mon Jan 18, Mon Feb 8 and Mon Feb 15 have no school: Day A moves to Tuesday and Day B to Wednesday that week."
+    "Mon Jan 18, Mon Feb 8 and Mon Feb 15 have no school: Day A moves to Tuesday and Day B to Wednesday that week, with one Nordic session (Thursday)."
    ],
    "weeksTitle": "A typical week (Weeks 2-9)",
    "weeks": [
@@ -116,19 +116,19 @@
        "kind": "lift",
        "title": "Day A - Squat",
        "lines": [
-        "Back Squat, 4 x 5 at the week's % of e1RM",
-        "Accessory circuit: DB bench, cable row, core, DB calf raise",
-        "Finisher: shoulder health, lateral bound"
+        "Back Squat, 4 x 5 at the week's % of e1RM, plus one back-off set of 10-12",
+        "Circuit: DB single-leg RDL, cable row, DB calf raise, hanging knee raise",
+        "Finisher: shoulder health, lateral bound, Nordic"
        ]
       },
       {
        "day": "Tue",
        "kind": "lift",
-       "title": "Day B - Hinge",
+       "title": "Day B - Push",
        "lines": [
-        "Deadlift (even weeks) or Romanian Deadlift (odd weeks), 4 x 5",
-        "Circuit: DB overhead press, pull-up, leg press, Pallof press",
-        "Finisher: shoulder health, lateral bound, Nordic"
+        "Bench Press, 4 x 5, plus one back-off set of 10-12",
+        "Circuit: DB overhead press, pull-up, DB bench, DB row",
+        "Finisher: shoulder health"
        ]
       },
       {
@@ -140,22 +140,22 @@
       {
        "day": "Thu",
        "kind": "lift",
-       "title": "Day C - Push",
+       "title": "Day C - Hinge",
        "lines": [
-        "Bench Press, 4 x 5, plus one back-off set of 10-12",
-        "Circuit: front or goblet squat, DB row, lunge, hanging knee raise",
-        "Finisher: shoulder health"
+        "Deadlift (even weeks) or Romanian Deadlift (odd weeks), 4 x 5, plus one back-off set of 10-12",
+        "Circuit: leg press, core, DB walking lunge, Pallof press",
+        "Finisher: shoulder health, lateral bound, Nordic"
        ]
       },
       {
        "day": "Fri",
        "kind": "lift",
-       "title": "Day D - Pull",
+       "title": "Day D - Pull / Press",
        "lines": [
         "Pull-up (weighted or bodyweight track), 4 x 5",
-        "Barbell overhead press, 3 x 5",
-        "Circuit: DB single-leg RDL, DB step-up, woodchopper",
-        "Finisher: shoulder health, Nordic"
+        "Barbell overhead press, 3 x 5, plus one back-off set of 10-12",
+        "Circuit: front or goblet squat, woodchopper, DB step-up",
+        "Finisher: shoulder health"
        ]
       }
      ]
@@ -197,19 +197,19 @@
        "lines": [
         "Strength Lane: Back Squat, 3 work sets",
         "Power Lane: Trap Bar Jump Squat, 5 x 3 light and fast",
-        "Circuit: DB split squat, core, DB calf raise",
-        "Finisher: shoulder health"
+        "Circuit: DB split squat, hanging knee raise, DB single-leg RDL, DB calf raise",
+        "Finisher: shoulder health, Nordic"
        ]
       },
       {
        "day": "Tue",
        "kind": "lift",
-       "title": "Day B - Hinge",
+       "title": "Day B - Push",
        "lines": [
-        "Strength Lane: Deadlift or Romanian Deadlift, 3 work sets",
-        "Power Lane: Trap Bar Jump Shrug, 5 x 3",
-        "Circuit: DB overhead press, pull-up, DB lateral lunge, Pallof press",
-        "Finisher: shoulder health, Nordic"
+        "Strength Lane: Bench Press, 3 work sets",
+        "Power Lane: CAT Bench Press, 5 x 3 at 50-70%, max bar speed",
+        "Circuit: DB overhead press, pull-up, Pallof press, DB row",
+        "Finisher: shoulder health"
        ]
       },
       {
@@ -221,23 +221,24 @@
       {
        "day": "Thu",
        "kind": "lift",
-       "title": "Day C - Push",
+       "title": "Day C - Hinge",
        "lines": [
-        "Strength Lane: Bench Press, 3 work sets",
-        "Power Lane: CAT Bench Press, 5 x 3 at 50-70%, max bar speed",
-        "Circuit: front or goblet squat, DB row, lunge, hanging knee raise",
-        "Finisher: shoulder health"
+        "Strength Lane: Deadlift or Romanian Deadlift, 3 work sets",
+        "Power Lane: Trap Bar Jump Shrug, 5 x 3",
+        "Circuit: DB walking lunge, core, DB lateral lunge",
+        "Finisher: shoulder health, Nordic"
        ]
       },
       {
        "day": "Fri",
        "kind": "lift",
-       "title": "Day D - Pull / Rotational",
+       "title": "Day D - Pull / Press / Rotational",
        "lines": [
         "Strength Lane: Pull-up (weighted or bodyweight track)",
         "Power Lane: landmine rotational press or med ball throw, 4 x 5 per side",
-        "Circuit: barbell overhead press, DB single-leg RDL, DB step-up, side plank",
-        "Finisher: shoulder health, Nordic"
+        "Strength Lane: barbell overhead press, 3 work sets",
+        "Circuit: front or goblet squat, side plank, DB step-up",
+        "Finisher: shoulder health"
        ]
       }
      ]

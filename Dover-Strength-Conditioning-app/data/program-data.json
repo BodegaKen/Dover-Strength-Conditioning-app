@@ -44,7 +44,7 @@
                 "reps": 5,
                 "pctE1RM": null,
                 "mode": "test",
-                "note": "Work up to a heavy 5RM (Day 4/Friday). Same e1RM conversion. Missed test is picked up at start of Week 2 Day C.",
+                "note": "Work up to a heavy 5RM (Day 4/Friday). Same e1RM conversion. Missed test is picked up at start of Week 2 Day B (Tuesday).",
                 "day": "Friday"
               },
               "pullup": {
@@ -83,7 +83,7 @@
                   "reps": "10-12",
                   "pctE1RM": "65-70"
                 },
-                "day": "Thursday"
+                "day": "Tuesday"
               },
               "deadlift": {
                 "sets": 3,
@@ -96,15 +96,20 @@
                   "reps": "10-12",
                   "pctE1RM": "65-70"
                 },
-                "day": "Tuesday"
+                "day": "Thursday"
               },
               "ohp": {
                 "sets": 3,
                 "reps": 5,
                 "pctE1RM": 75,
                 "mode": "load",
-                "note": "Day D accessory station, dosed off the tested OHP e1RM, not found-weight.",
-                "day": "Friday"
+                "note": "Day D second main lift, after the pull-up.",
+                "day": "Friday",
+                "backoff": {
+                  "sets": 1,
+                  "reps": "10-12",
+                  "pctE1RM": "65-70"
+                }
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
@@ -151,7 +156,7 @@
                   "reps": "10-12",
                   "pctE1RM": "65-70"
                 },
-                "day": "Thursday"
+                "day": "Tuesday"
               },
               "deadlift": {
                 "sets": 4,
@@ -164,15 +169,20 @@
                   "reps": "10-12",
                   "pctE1RM": "65-70"
                 },
-                "day": "Tuesday"
+                "day": "Thursday"
               },
               "ohp": {
                 "sets": 3,
                 "reps": 5,
                 "pctE1RM": 80,
                 "mode": "load",
-                "note": "Day D accessory station, dosed off the tested OHP e1RM, not found-weight.",
-                "day": "Friday"
+                "note": "Day D second main lift, after the pull-up.",
+                "day": "Friday",
+                "backoff": {
+                  "sets": 1,
+                  "reps": "10-12",
+                  "pctE1RM": "65-70"
+                }
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
@@ -200,7 +210,7 @@
                 "reps": 5,
                 "pctE1RM": 82.5,
                 "mode": "load",
-                "note": "Scheduled volume dip (3x5, not 4x5) before Week 5's peak",
+                "note": "Scheduled volume dip (3x5, not 4x5) before Week 5's heaviest week",
                 "backoff": {
                   "sets": 1,
                   "reps": "10-12",
@@ -213,20 +223,7 @@
                 "reps": 5,
                 "pctE1RM": 82.5,
                 "mode": "load",
-                "note": "Scheduled volume dip (3x5, not 4x5) before Week 5's peak",
-                "backoff": {
-                  "sets": 1,
-                  "reps": "10-12",
-                  "pctE1RM": "65-70"
-                },
-                "day": "Thursday"
-              },
-              "deadlift": {
-                "sets": 3,
-                "reps": 5,
-                "pctE1RM": 82.5,
-                "mode": "load",
-                "note": "Scheduled volume dip (3x5, not 4x5) before Week 5's peak Alternates with Romanian Deadlift every other week; on RDL weeks the % is a ceiling, not a target.",
+                "note": "Scheduled volume dip (3x5, not 4x5) before Week 5's heaviest week",
                 "backoff": {
                   "sets": 1,
                   "reps": "10-12",
@@ -234,18 +231,36 @@
                 },
                 "day": "Tuesday"
               },
+              "deadlift": {
+                "sets": 3,
+                "reps": 5,
+                "pctE1RM": 82.5,
+                "mode": "load",
+                "note": "Scheduled volume dip (3x5, not 4x5) before Week 5's heaviest week Alternates with Romanian Deadlift every other week; on RDL weeks the % is a ceiling, not a target.",
+                "backoff": {
+                  "sets": 1,
+                  "reps": "10-12",
+                  "pctE1RM": "65-70"
+                },
+                "day": "Thursday"
+              },
               "ohp": {
                 "sets": 3,
                 "reps": 5,
                 "pctE1RM": 82.5,
                 "mode": "load",
-                "note": "Day D accessory station, dosed off the tested OHP e1RM, not found-weight.",
-                "day": "Friday"
+                "note": "Day D second main lift, after the pull-up.",
+                "day": "Friday",
+                "backoff": {
+                  "sets": 1,
+                  "reps": "10-12",
+                  "pctE1RM": "65-70"
+                }
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
                 "scheme": "Weighted track: 3x5 @ 82.5% of tested weighted 5RM e1RM (same weekly exceptions as other main lifts), back-off = 10-12 bodyweight-only reps. Bodyweight/Assisted track: 3 sets x max reps (after 2 warm-up sets of 3-5), progressing toward 8+ reps to graduate onto the Weighted track; no back-off set.",
-                "note": "Scheduled volume dip (3x5, not 4x5) before Week 5's peak",
+                "note": "Scheduled volume dip (3x5, not 4x5) before Week 5's heaviest week",
                 "day": "Friday",
                 "weightedPlan": {
                   "sets": 3,
@@ -268,7 +283,7 @@
                 "reps": 4,
                 "pctE1RM": 85,
                 "mode": "load",
-                "note": "Peak week: 4x4 (not 4x5) at 85% e1RM, per Prilepin's Chart reasoning",
+                "note": "Heaviest week: 4 reps per set instead of 5.",
                 "backoff": {
                   "sets": 1,
                   "reps": "10-12",
@@ -281,20 +296,7 @@
                 "reps": 4,
                 "pctE1RM": 85,
                 "mode": "load",
-                "note": "Peak week: 4x4 (not 4x5) at 85% e1RM, per Prilepin's Chart reasoning",
-                "backoff": {
-                  "sets": 1,
-                  "reps": "10-12",
-                  "pctE1RM": "65-70"
-                },
-                "day": "Thursday"
-              },
-              "deadlift": {
-                "sets": 4,
-                "reps": 4,
-                "pctE1RM": 85,
-                "mode": "load",
-                "note": "Peak week: 4x4 (not 4x5) at 85% e1RM, per Prilepin's Chart reasoning Alternates with Romanian Deadlift every other week; on RDL weeks the % is a ceiling, not a target.",
+                "note": "Heaviest week: 4 reps per set instead of 5.",
                 "backoff": {
                   "sets": 1,
                   "reps": "10-12",
@@ -302,18 +304,36 @@
                 },
                 "day": "Tuesday"
               },
+              "deadlift": {
+                "sets": 4,
+                "reps": 4,
+                "pctE1RM": 85,
+                "mode": "load",
+                "note": "Heaviest week: 4 reps per set instead of 5. Alternates with Romanian Deadlift every other week; on RDL weeks the % is a ceiling, not a target.",
+                "backoff": {
+                  "sets": 1,
+                  "reps": "10-12",
+                  "pctE1RM": "65-70"
+                },
+                "day": "Thursday"
+              },
               "ohp": {
                 "sets": 3,
                 "reps": 4,
                 "pctE1RM": 85,
                 "mode": "load",
-                "note": "Day D accessory station, dosed off the tested OHP e1RM, not found-weight. 3 sets of 4 (not 5) this week, the same peak-week rep-scheme fix as the main lifts.",
-                "day": "Friday"
+                "note": "Day D second main lift, after the pull-up. Heaviest week: 4 reps per set instead of 5.",
+                "day": "Friday",
+                "backoff": {
+                  "sets": 1,
+                  "reps": "10-12",
+                  "pctE1RM": "65-70"
+                }
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
                 "scheme": "Weighted track: 4x4 @ 85% of tested weighted 5RM e1RM (same weekly exceptions as other main lifts), back-off = 10-12 bodyweight-only reps. Bodyweight/Assisted track: 4 sets x max reps (after 2 warm-up sets of 3-5), progressing toward 8+ reps to graduate onto the Weighted track; no back-off set.",
-                "note": "Peak week: 4x4 (not 4x5) at 85% e1RM, per Prilepin's Chart reasoning",
+                "note": "Heaviest week: 4 reps per set instead of 5.",
                 "day": "Friday",
                 "weightedPlan": {
                   "sets": 4,
@@ -399,7 +419,7 @@
                   "reps": "10-12",
                   "pctE1RM": "65-70"
                 },
-                "day": "Thursday"
+                "day": "Tuesday"
               },
               "deadlift": {
                 "sets": 4,
@@ -412,15 +432,20 @@
                   "reps": "10-12",
                   "pctE1RM": "65-70"
                 },
-                "day": "Tuesday"
+                "day": "Thursday"
               },
               "ohp": {
                 "sets": 3,
                 "reps": 5,
                 "pctE1RM": 78,
                 "mode": "load",
-                "note": "Day D accessory station, dosed off the tested OHP e1RM, not found-weight.",
-                "day": "Friday"
+                "note": "Day D second main lift, after the pull-up.",
+                "day": "Friday",
+                "backoff": {
+                  "sets": 1,
+                  "reps": "10-12",
+                  "pctE1RM": "65-70"
+                }
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
@@ -448,7 +473,7 @@
                 "reps": 5,
                 "pctE1RM": 82,
                 "mode": "load",
-                "note": "Scheduled volume dip (3x5, not 4x5) before Week 9's peak, of new e1RM",
+                "note": "Scheduled volume dip (3x5, not 4x5) before Week 9's heaviest week, of new e1RM",
                 "backoff": {
                   "sets": 1,
                   "reps": "10-12",
@@ -461,20 +486,7 @@
                 "reps": 5,
                 "pctE1RM": 82,
                 "mode": "load",
-                "note": "Scheduled volume dip (3x5, not 4x5) before Week 9's peak, of new e1RM",
-                "backoff": {
-                  "sets": 1,
-                  "reps": "10-12",
-                  "pctE1RM": "65-70"
-                },
-                "day": "Thursday"
-              },
-              "deadlift": {
-                "sets": 3,
-                "reps": 5,
-                "pctE1RM": 82,
-                "mode": "load",
-                "note": "Scheduled volume dip (3x5, not 4x5) before Week 9's peak, of new e1RM Alternates with Romanian Deadlift every other week; on RDL weeks the % is a ceiling, not a target.",
+                "note": "Scheduled volume dip (3x5, not 4x5) before Week 9's heaviest week, of new e1RM",
                 "backoff": {
                   "sets": 1,
                   "reps": "10-12",
@@ -482,18 +494,36 @@
                 },
                 "day": "Tuesday"
               },
+              "deadlift": {
+                "sets": 3,
+                "reps": 5,
+                "pctE1RM": 82,
+                "mode": "load",
+                "note": "Scheduled volume dip (3x5, not 4x5) before Week 9's heaviest week, of new e1RM Alternates with Romanian Deadlift every other week; on RDL weeks the % is a ceiling, not a target.",
+                "backoff": {
+                  "sets": 1,
+                  "reps": "10-12",
+                  "pctE1RM": "65-70"
+                },
+                "day": "Thursday"
+              },
               "ohp": {
                 "sets": 3,
                 "reps": 5,
                 "pctE1RM": 82,
                 "mode": "load",
-                "note": "Day D accessory station, dosed off the tested OHP e1RM, not found-weight.",
-                "day": "Friday"
+                "note": "Day D second main lift, after the pull-up.",
+                "day": "Friday",
+                "backoff": {
+                  "sets": 1,
+                  "reps": "10-12",
+                  "pctE1RM": "65-70"
+                }
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
                 "scheme": "Weighted track: 3x5 @ 82% of tested weighted 5RM e1RM (same weekly exceptions as other main lifts), back-off = 10-12 bodyweight-only reps. Bodyweight/Assisted track: 3 sets x max reps (after 2 warm-up sets of 3-5), progressing toward 8+ reps to graduate onto the Weighted track; no back-off set.",
-                "note": "Scheduled volume dip (3x5, not 4x5) before Week 9's peak, of new e1RM",
+                "note": "Scheduled volume dip (3x5, not 4x5) before Week 9's heaviest week, of new e1RM",
                 "day": "Friday",
                 "weightedPlan": {
                   "sets": 3,
@@ -516,7 +546,7 @@
                 "reps": 4,
                 "pctE1RM": 85,
                 "mode": "load",
-                "note": "Peak week: 4x4 (not 4x5) at 85% of new e1RM. Closes Phase 1; these numbers carry into Phase 2 Testing Week.",
+                "note": "Heaviest week: 4 reps per set instead of 5. Closes Phase 1; these numbers carry into Phase 2 Testing Week.",
                 "backoff": {
                   "sets": 1,
                   "reps": "10-12",
@@ -529,20 +559,7 @@
                 "reps": 4,
                 "pctE1RM": 85,
                 "mode": "load",
-                "note": "Peak week: 4x4 (not 4x5) at 85% of new e1RM. Closes Phase 1; these numbers carry into Phase 2 Testing Week.",
-                "backoff": {
-                  "sets": 1,
-                  "reps": "10-12",
-                  "pctE1RM": "65-70"
-                },
-                "day": "Thursday"
-              },
-              "deadlift": {
-                "sets": 4,
-                "reps": 4,
-                "pctE1RM": 85,
-                "mode": "load",
-                "note": "Peak week: 4x4 (not 4x5) at 85% of new e1RM. Closes Phase 1; these numbers carry into Phase 2 Testing Week. Alternates with Romanian Deadlift every other week; on RDL weeks the % is a ceiling, not a target.",
+                "note": "Heaviest week: 4 reps per set instead of 5. Closes Phase 1; these numbers carry into Phase 2 Testing Week.",
                 "backoff": {
                   "sets": 1,
                   "reps": "10-12",
@@ -550,18 +567,36 @@
                 },
                 "day": "Tuesday"
               },
+              "deadlift": {
+                "sets": 4,
+                "reps": 4,
+                "pctE1RM": 85,
+                "mode": "load",
+                "note": "Heaviest week: 4 reps per set instead of 5. Closes Phase 1; these numbers carry into Phase 2 Testing Week. Alternates with Romanian Deadlift every other week; on RDL weeks the % is a ceiling, not a target.",
+                "backoff": {
+                  "sets": 1,
+                  "reps": "10-12",
+                  "pctE1RM": "65-70"
+                },
+                "day": "Thursday"
+              },
               "ohp": {
                 "sets": 3,
                 "reps": 4,
                 "pctE1RM": 85,
                 "mode": "load",
-                "note": "Day D accessory station, dosed off the tested OHP e1RM, not found-weight. 3 sets of 4 (not 5) this week, the same peak-week rep-scheme fix as the main lifts.",
-                "day": "Friday"
+                "note": "Day D second main lift, after the pull-up. Heaviest week: 4 reps per set instead of 5.",
+                "day": "Friday",
+                "backoff": {
+                  "sets": 1,
+                  "reps": "10-12",
+                  "pctE1RM": "65-70"
+                }
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
                 "scheme": "Weighted track: 4x4 @ 85% of tested weighted 5RM e1RM (same weekly exceptions as other main lifts), back-off = 10-12 bodyweight-only reps. Bodyweight/Assisted track: 4 sets x max reps (after 2 warm-up sets of 3-5), progressing toward 8+ reps to graduate onto the Weighted track; no back-off set.",
-                "note": "Peak week: 4x4 (not 4x5) at 85% of new e1RM. Closes Phase 1; these numbers carry into Phase 2 Testing Week.",
+                "note": "Heaviest week: 4 reps per set instead of 5. Closes Phase 1; these numbers carry into Phase 2 Testing Week.",
                 "day": "Friday",
                 "weightedPlan": {
                   "sets": 4,
@@ -656,7 +691,7 @@
                   "pctE1RM": 50,
                   "note": "CAT Bench Press - maximal intended bar speed, 50-70% e1RM range. Stays at prescribed % even during Week 5's Strength Lane dip (already submaximal by design)."
                 },
-                "day": "Thursday"
+                "day": "Tuesday"
               },
               "deadlift": {
                 "sets": 3,
@@ -665,14 +700,14 @@
                 "mode": "load",
                 "note": "Fresh off Testing Week - no reintroduction needed Alternates with Romanian Deadlift every other week (% is a ceiling on RDL weeks).",
                 "powerLaneCompanion": "Accompanying Power Lane movement: Trap Bar Jump Shrug, 5 sets x 3 reps at a FIXED 30-40% of this lift's e1RM, all phase (not on the climbing Strength Lane table) - separate exercise from the barbell lift itself, dosed for speed not load.",
-                "day": "Tuesday"
+                "day": "Thursday"
               },
               "ohp": {
                 "sets": 3,
-                "reps": "5-8",
-                "pctE1RM": "70-75 (or RPE 7)",
-                "mode": "fixed",
-                "note": "Day D accessory, FIXED all phase - does NOT climb with the Strength Lane table (fixed after a reviewer caught the climbing version producing a near-maximal 84-86% load inside a 3-round accessory circuit).",
+                "reps": 5,
+                "pctE1RM": 78,
+                "mode": "load",
+                "note": "Day D second Strength Lane lift, after the Power Lane.",
                 "day": "Friday"
               },
               "pullup": {
@@ -717,7 +752,7 @@
                   "pctE1RM": 55,
                   "note": "CAT Bench Press - maximal intended bar speed, 50-70% e1RM range. Stays at prescribed % even during Week 5's Strength Lane dip (already submaximal by design)."
                 },
-                "day": "Thursday"
+                "day": "Tuesday"
               },
               "deadlift": {
                 "sets": 3,
@@ -726,14 +761,14 @@
                 "mode": "load",
                 "note": " Alternates with Romanian Deadlift every other week (% is a ceiling on RDL weeks).",
                 "powerLaneCompanion": "Accompanying Power Lane movement: Trap Bar Jump Shrug, 5 sets x 3 reps at a FIXED 30-40% of this lift's e1RM, all phase (not on the climbing Strength Lane table) - separate exercise from the barbell lift itself, dosed for speed not load.",
-                "day": "Tuesday"
+                "day": "Thursday"
               },
               "ohp": {
                 "sets": 3,
-                "reps": "5-8",
-                "pctE1RM": "70-75 (or RPE 7)",
-                "mode": "fixed",
-                "note": "Day D accessory, FIXED all phase - does NOT climb with the Strength Lane table (fixed after a reviewer caught the climbing version producing a near-maximal 84-86% load inside a 3-round accessory circuit).",
+                "reps": 5,
+                "pctE1RM": 80,
+                "mode": "load",
+                "note": "Day D second Strength Lane lift, after the Power Lane.",
                 "day": "Friday"
               },
               "pullup": {
@@ -778,7 +813,7 @@
                   "pctE1RM": 60,
                   "note": "CAT Bench Press - maximal intended bar speed, 50-70% e1RM range. Stays at prescribed % even during Week 5's Strength Lane dip (already submaximal by design)."
                 },
-                "day": "Thursday"
+                "day": "Tuesday"
               },
               "deadlift": {
                 "sets": 3,
@@ -787,14 +822,14 @@
                 "mode": "load",
                 "note": " Alternates with Romanian Deadlift every other week (% is a ceiling on RDL weeks).",
                 "powerLaneCompanion": "Accompanying Power Lane movement: Trap Bar Jump Shrug, 5 sets x 3 reps at a FIXED 30-40% of this lift's e1RM, all phase (not on the climbing Strength Lane table) - separate exercise from the barbell lift itself, dosed for speed not load.",
-                "day": "Tuesday"
+                "day": "Thursday"
               },
               "ohp": {
                 "sets": 3,
-                "reps": "5-8",
-                "pctE1RM": "70-75 (or RPE 7)",
-                "mode": "fixed",
-                "note": "Day D accessory, FIXED all phase - does NOT climb with the Strength Lane table (fixed after a reviewer caught the climbing version producing a near-maximal 84-86% load inside a 3-round accessory circuit).",
+                "reps": 4,
+                "pctE1RM": 82,
+                "mode": "load",
+                "note": "Day D second Strength Lane lift, after the Power Lane.",
                 "day": "Friday"
               },
               "pullup": {
@@ -839,7 +874,7 @@
                   "pctE1RM": 65,
                   "note": "CAT Bench Press - maximal intended bar speed, 50-70% e1RM range. Stays at prescribed % even during Week 5's Strength Lane dip (already submaximal by design)."
                 },
-                "day": "Thursday"
+                "day": "Tuesday"
               },
               "deadlift": {
                 "sets": 3,
@@ -848,14 +883,14 @@
                 "mode": "load",
                 "note": "Post-Spring-Break dip: both intensity and volume cut (revised from 84%x4) - reuses Phase 1 Week 7's 'conservative restart' figure for a real 8-day layoff Alternates with Romanian Deadlift every other week (% is a ceiling on RDL weeks).",
                 "powerLaneCompanion": "Accompanying Power Lane movement: Trap Bar Jump Shrug, 5 sets x 3 reps at a FIXED 30-40% of this lift's e1RM, all phase (not on the climbing Strength Lane table) - separate exercise from the barbell lift itself, dosed for speed not load.",
-                "day": "Tuesday"
+                "day": "Thursday"
               },
               "ohp": {
                 "sets": 3,
-                "reps": "5-8",
-                "pctE1RM": "70-75 (or RPE 7)",
-                "mode": "fixed",
-                "note": "Day D accessory, FIXED all phase - does NOT climb with the Strength Lane table (fixed after a reviewer caught the climbing version producing a near-maximal 84-86% load inside a 3-round accessory circuit).",
+                "reps": 3,
+                "pctE1RM": 78,
+                "mode": "load",
+                "note": "Day D second Strength Lane lift, after the Power Lane.",
                 "day": "Friday"
               },
               "pullup": {
@@ -900,7 +935,7 @@
                   "pctE1RM": 70,
                   "note": "CAT Bench Press - maximal intended bar speed, 50-70% e1RM range. Stays at prescribed % even during Week 5's Strength Lane dip (already submaximal by design)."
                 },
-                "day": "Thursday"
+                "day": "Tuesday"
               },
               "deadlift": {
                 "sets": 3,
@@ -909,14 +944,14 @@
                 "mode": "load",
                 "note": "Returns to original trajectory post-break. Auto-regulate down 5% if bar speed/technique aren't back to Week 4's standard. Alternates with Romanian Deadlift every other week (% is a ceiling on RDL weeks).",
                 "powerLaneCompanion": "Accompanying Power Lane movement: Trap Bar Jump Shrug, 5 sets x 3 reps at a FIXED 30-40% of this lift's e1RM, all phase (not on the climbing Strength Lane table) - separate exercise from the barbell lift itself, dosed for speed not load.",
-                "day": "Tuesday"
+                "day": "Thursday"
               },
               "ohp": {
                 "sets": 3,
-                "reps": "5-8",
-                "pctE1RM": "70-75 (or RPE 7)",
-                "mode": "fixed",
-                "note": "Day D accessory, FIXED all phase - does NOT climb with the Strength Lane table (fixed after a reviewer caught the climbing version producing a near-maximal 84-86% load inside a 3-round accessory circuit).",
+                "reps": 3,
+                "pctE1RM": 86,
+                "mode": "load",
+                "note": "Day D second Strength Lane lift, after the Power Lane.",
                 "day": "Friday"
               },
               "pullup": {
@@ -1005,7 +1040,7 @@
                   "pctE1RM": 55,
                   "note": "CAT Bench Press - maximal intended bar speed, 50-70% e1RM range. Stays at prescribed % even during Week 5's Strength Lane dip (already submaximal by design)."
                 },
-                "day": "Thursday"
+                "day": "Tuesday"
               },
               "deadlift": {
                 "sets": 3,
@@ -1014,14 +1049,14 @@
                 "mode": "load",
                 "note": "Of new (Week 7 retest) e1RM Alternates with Romanian Deadlift every other week (% is a ceiling on RDL weeks).",
                 "powerLaneCompanion": "Accompanying Power Lane movement: Trap Bar Jump Shrug, 5 sets x 3 reps at a FIXED 30-40% of this lift's e1RM, all phase (not on the climbing Strength Lane table) - separate exercise from the barbell lift itself, dosed for speed not load.",
-                "day": "Tuesday"
+                "day": "Thursday"
               },
               "ohp": {
                 "sets": 3,
-                "reps": "5-8",
-                "pctE1RM": "70-75 (or RPE 7)",
-                "mode": "fixed",
-                "note": "Day D accessory, FIXED all phase - does NOT climb with the Strength Lane table (fixed after a reviewer caught the climbing version producing a near-maximal 84-86% load inside a 3-round accessory circuit).",
+                "reps": 5,
+                "pctE1RM": 80,
+                "mode": "load",
+                "note": "Day D second Strength Lane lift, after the Power Lane.",
                 "day": "Friday"
               },
               "pullup": {
@@ -1066,7 +1101,7 @@
                   "pctE1RM": 60,
                   "note": "CAT Bench Press - maximal intended bar speed, 50-70% e1RM range. Stays at prescribed % even during Week 5's Strength Lane dip (already submaximal by design)."
                 },
-                "day": "Thursday"
+                "day": "Tuesday"
               },
               "deadlift": {
                 "sets": 3,
@@ -1075,14 +1110,14 @@
                 "mode": "load",
                 "note": "Of new e1RM Alternates with Romanian Deadlift every other week (% is a ceiling on RDL weeks).",
                 "powerLaneCompanion": "Accompanying Power Lane movement: Trap Bar Jump Shrug, 5 sets x 3 reps at a FIXED 30-40% of this lift's e1RM, all phase (not on the climbing Strength Lane table) - separate exercise from the barbell lift itself, dosed for speed not load.",
-                "day": "Tuesday"
+                "day": "Thursday"
               },
               "ohp": {
                 "sets": 3,
-                "reps": "5-8",
-                "pctE1RM": "70-75 (or RPE 7)",
-                "mode": "fixed",
-                "note": "Day D accessory, FIXED all phase - does NOT climb with the Strength Lane table (fixed after a reviewer caught the climbing version producing a near-maximal 84-86% load inside a 3-round accessory circuit).",
+                "reps": 4,
+                "pctE1RM": 82,
+                "mode": "load",
+                "note": "Day D second Strength Lane lift, after the Power Lane.",
                 "day": "Friday"
               },
               "pullup": {
@@ -1127,7 +1162,7 @@
                   "pctE1RM": 65,
                   "note": "CAT Bench Press - maximal intended bar speed, 50-70% e1RM range. Stays at prescribed % even during Week 5's Strength Lane dip (already submaximal by design)."
                 },
-                "day": "Thursday"
+                "day": "Tuesday"
               },
               "deadlift": {
                 "sets": 3,
@@ -1136,14 +1171,14 @@
                 "mode": "load",
                 "note": "Of new e1RM Alternates with Romanian Deadlift every other week (% is a ceiling on RDL weeks).",
                 "powerLaneCompanion": "Accompanying Power Lane movement: Trap Bar Jump Shrug, 5 sets x 3 reps at a FIXED 30-40% of this lift's e1RM, all phase (not on the climbing Strength Lane table) - separate exercise from the barbell lift itself, dosed for speed not load.",
-                "day": "Tuesday"
+                "day": "Thursday"
               },
               "ohp": {
                 "sets": 3,
-                "reps": "5-8",
-                "pctE1RM": "70-75 (or RPE 7)",
-                "mode": "fixed",
-                "note": "Day D accessory, FIXED all phase - does NOT climb with the Strength Lane table (fixed after a reviewer caught the climbing version producing a near-maximal 84-86% load inside a 3-round accessory circuit).",
+                "reps": 4,
+                "pctE1RM": 84,
+                "mode": "load",
+                "note": "Day D second Strength Lane lift, after the Power Lane.",
                 "day": "Friday"
               },
               "pullup": {
@@ -1188,7 +1223,7 @@
                   "pctE1RM": 70,
                   "note": "CAT Bench Press - maximal intended bar speed, 50-70% e1RM range. Stays at prescribed % even during Week 5's Strength Lane dip (already submaximal by design)."
                 },
-                "day": "Thursday"
+                "day": "Tuesday"
               },
               "deadlift": {
                 "sets": 3,
@@ -1197,14 +1232,14 @@
                 "mode": "load",
                 "note": "Closes Phase 2. Of new e1RM. Bench/OHP/Pull-up e1RM carry into Phase 3's Day D maintenance lift; Squat/Deadlift aren't used again until Phase 3 Day D's returning-athlete maintenance touch. Alternates with Romanian Deadlift every other week (% is a ceiling on RDL weeks).",
                 "powerLaneCompanion": "Accompanying Power Lane movement: Trap Bar Jump Shrug, 5 sets x 3 reps at a FIXED 30-40% of this lift's e1RM, all phase (not on the climbing Strength Lane table) - separate exercise from the barbell lift itself, dosed for speed not load.",
-                "day": "Tuesday"
+                "day": "Thursday"
               },
               "ohp": {
                 "sets": 3,
-                "reps": "5-8",
-                "pctE1RM": "70-75 (or RPE 7)",
-                "mode": "fixed",
-                "note": "Day D accessory, FIXED all phase - does NOT climb with the Strength Lane table (fixed after a reviewer caught the climbing version producing a near-maximal 84-86% load inside a 3-round accessory circuit).",
+                "reps": 3,
+                "pctE1RM": 86,
+                "mode": "load",
+                "note": "Day D second Strength Lane lift, after the Power Lane.",
                 "day": "Friday"
               },
               "pullup": {
@@ -1572,14 +1607,14 @@
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3).",
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
@@ -1592,7 +1627,7 @@
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Alternates with RDL every other week, % is a ceiling on RDL weeks."
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Alternates with RDL every other week, % is a ceiling on RDL weeks."
               },
               "ohp": {
                 "sets": 2,
@@ -1604,7 +1639,7 @@
               "pullup": {
                 "mode": "weighted|bodyweight",
                 "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3).",
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
@@ -1626,14 +1661,14 @@
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around. Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around. Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around.",
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around.",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
@@ -1646,7 +1681,7 @@
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around. Alternates with RDL every other week, % is a ceiling on RDL weeks."
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around. Alternates with RDL every other week, % is a ceiling on RDL weeks."
               },
               "ohp": {
                 "sets": 2,
@@ -1658,7 +1693,7 @@
               "pullup": {
                 "mode": "weighted|bodyweight",
                 "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around.",
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around.",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
@@ -1680,14 +1715,14 @@
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around. Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around. Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around.",
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around.",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
@@ -1700,7 +1735,7 @@
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around. Alternates with RDL every other week, % is a ceiling on RDL weeks."
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around. Alternates with RDL every other week, % is a ceiling on RDL weeks."
               },
               "ohp": {
                 "sets": 2,
@@ -1712,7 +1747,7 @@
               "pullup": {
                 "mode": "weighted|bodyweight",
                 "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around.",
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Contingent/bonus date - only runs if that year's emergency days are used; not planned around.",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
@@ -1734,14 +1769,14 @@
                 "reps": 3,
                 "pctE1RM": 78,
                 "mode": "maintenance",
-                "note": "One-session re-entry ramp: 78% e1RM x3 (not Week 11's 86% x3) - the bridge's two most reliable sessions (May 25, June 4) sit 10 days apart once the two contingent bonus dates are discounted; holding Week 11's peak load across that internal gap would recreate a cold-start-at-high-load scenario. Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
+                "note": "One-session re-entry ramp: 78% e1RM x3 (not Week 11's 86% x3) - the bridge's two most reliable sessions (May 25, June 4) sit 10 days apart once the two contingent bonus dates are discounted; holding Week 11's heaviest-week load across that internal gap would recreate a cold-start-at-high-load scenario. Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 78,
                 "mode": "maintenance",
-                "note": "One-session re-entry ramp: 78% e1RM x3 (not Week 11's 86% x3) - the bridge's two most reliable sessions (May 25, June 4) sit 10 days apart once the two contingent bonus dates are discounted; holding Week 11's peak load across that internal gap would recreate a cold-start-at-high-load scenario.",
+                "note": "One-session re-entry ramp: 78% e1RM x3 (not Week 11's 86% x3) - the bridge's two most reliable sessions (May 25, June 4) sit 10 days apart once the two contingent bonus dates are discounted; holding Week 11's heaviest-week load across that internal gap would recreate a cold-start-at-high-load scenario.",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
@@ -1754,7 +1789,7 @@
                 "reps": 3,
                 "pctE1RM": 78,
                 "mode": "maintenance",
-                "note": "One-session re-entry ramp: 78% e1RM x3 (not Week 11's 86% x3) - the bridge's two most reliable sessions (May 25, June 4) sit 10 days apart once the two contingent bonus dates are discounted; holding Week 11's peak load across that internal gap would recreate a cold-start-at-high-load scenario. Alternates with RDL every other week, % is a ceiling on RDL weeks."
+                "note": "One-session re-entry ramp: 78% e1RM x3 (not Week 11's 86% x3) - the bridge's two most reliable sessions (May 25, June 4) sit 10 days apart once the two contingent bonus dates are discounted; holding Week 11's heaviest-week load across that internal gap would recreate a cold-start-at-high-load scenario. Alternates with RDL every other week, % is a ceiling on RDL weeks."
               },
               "ohp": {
                 "sets": 2,
@@ -1766,7 +1801,7 @@
               "pullup": {
                 "mode": "weighted|bodyweight",
                 "scheme": "Weighted track: 3 sets x 3 @ 78% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "One-session re-entry ramp: 78% e1RM x3 (not Week 11's 86% x3) - the bridge's two most reliable sessions (May 25, June 4) sit 10 days apart once the two contingent bonus dates are discounted; holding Week 11's peak load across that internal gap would recreate a cold-start-at-high-load scenario.",
+                "note": "One-session re-entry ramp: 78% e1RM x3 (not Week 11's 86% x3) - the bridge's two most reliable sessions (May 25, June 4) sit 10 days apart once the two contingent bonus dates are discounted; holding Week 11's heaviest-week load across that internal gap would recreate a cold-start-at-high-load scenario.",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
@@ -1788,14 +1823,14 @@
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3).",
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
@@ -1808,7 +1843,7 @@
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Alternates with RDL every other week, % is a ceiling on RDL weeks."
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Alternates with RDL every other week, % is a ceiling on RDL weeks."
               },
               "ohp": {
                 "sets": 2,
@@ -1820,7 +1855,7 @@
               "pullup": {
                 "mode": "weighted|bodyweight",
                 "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3).",
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
@@ -1842,14 +1877,14 @@
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3).",
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
@@ -1862,7 +1897,7 @@
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Alternates with RDL every other week, % is a ceiling on RDL weeks."
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Alternates with RDL every other week, % is a ceiling on RDL weeks."
               },
               "ohp": {
                 "sets": 2,
@@ -1874,7 +1909,7 @@
               "pullup": {
                 "mode": "weighted|bodyweight",
                 "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3).",
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
@@ -1896,14 +1931,14 @@
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Strength Lane only (Trap Bar Jump Squat Power Lane companion also continues, fixed 30-40% e1RM, not shown here)."
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3).",
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
@@ -1916,7 +1951,7 @@
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3). Alternates with RDL every other week, % is a ceiling on RDL weeks."
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3). Alternates with RDL every other week, % is a ceiling on RDL weeks."
               },
               "ohp": {
                 "sets": 2,
@@ -1928,7 +1963,7 @@
               "pullup": {
                 "mode": "weighted|bodyweight",
                 "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM, same Strength-Lane logic as Squat/Bench/Deadlift above. Bodyweight/Assisted: same max-rep structure as the full program's Day D.",
-                "note": "Holds at Phase 2 Week 11's peak numbers (86% e1RM x3).",
+                "note": "Holds at Phase 2 Week 11's heaviest-week numbers (86% e1RM x3).",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
