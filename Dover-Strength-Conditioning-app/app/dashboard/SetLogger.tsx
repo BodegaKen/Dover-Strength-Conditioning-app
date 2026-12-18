@@ -359,7 +359,8 @@ export default function SetLogger({
               {sectionNotes?.[s] && <p className="text-xs text-muted mt-0.5">{sectionNotes[s]}</p>}
             </div>
           )}
-          {items.map((ex) => renderCard(ex))}
+          {/* Circuit stations carry their run-order number (station 1, 2, 3, 4, then back to 1). */}
+          {items.map((ex, i) => renderCard(s === "accessory" && items.length > 1 ? { ...ex, label: `${i + 1}. ${ex.label}` } : ex))}
         </div>
       ))}
 

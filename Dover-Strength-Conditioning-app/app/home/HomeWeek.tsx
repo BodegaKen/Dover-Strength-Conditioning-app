@@ -252,7 +252,7 @@ function DayPanel({ view, version, picked, readOnly, where }: { view: HomeDayVie
             <div className="text-xs uppercase tracking-wide text-accent font-display font-semibold">{SECTION_TITLE[s]}</div>
             {day.notes[s as keyof typeof day.notes] && <p className="text-xs text-muted mt-0.5">{day.notes[s as keyof typeof day.notes]}</p>}
           </div>
-          {items.map(card)}
+          {items.map((it, i) => card(s === "accessory" && items.length > 1 ? { ...it, label: `${i + 1}. ${it.label}` } : it))}
         </div>
       ))}
       {!locked && prog.total > 0 && (

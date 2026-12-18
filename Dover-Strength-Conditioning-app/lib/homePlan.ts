@@ -120,9 +120,19 @@ const SWAPS: Record<string, SwapPair> = {
     BODYWEIGHT: { label: "Fast Wood Chop with a water jug", note: "Low to high, fast but controlled.", unit: "per side", entry: "reps" },
   },
   // Accessory circuit
-  acc_db_bench: { DUMBBELL: FLOOR_PRESS.DUMBBELL, BODYWEIGHT: { label: "Push-up", entry: "reps" } },
+  // Day B also has the barbell bench (home: floor press / slow push-up), so the DB bench station gets a different
+  // home press rather than the same exercise twice.
+  acc_db_bench: {
+    DUMBBELL: { label: "Push-up", note: "Harder: feet on a chair.", entry: "reps" },
+    BODYWEIGHT: { label: "Close-grip Push-up", note: "Hands under the shoulders, elbows close to the body.", entry: "reps" },
+  },
   acc_cable_row: ROW,
-  acc_db_row: ROW,
+  // Day B's pull-up station already becomes a one-arm row when there is no bar, so the DB Row station uses the
+  // two-arm bent-over version at home.
+  acc_db_row: {
+    DUMBBELL: { label: "Two-arm Bent-over Dumbbell Row", note: "Hinge forward, flat back, pull both dumbbells to the ribs." },
+    BODYWEIGHT: { label: "Two-arm Bent-over Backpack Row", note: "Loaded backpack held by its straps in both hands; hinge forward, flat back.", entry: "reps" },
+  },
   acc_calf_raise: {
     DUMBBELL: { label: "Dumbbell Calf Raise on a stair edge", note: "Pause at the top, 3-second lowering. Single-leg if the dumbbells are light." },
     BODYWEIGHT: { label: "Single-leg Calf Raise on a stair edge", note: "Pause at the top, 3-second lowering.", unit: "per leg", entry: "reps" },

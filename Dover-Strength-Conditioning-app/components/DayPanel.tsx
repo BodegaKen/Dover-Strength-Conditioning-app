@@ -51,7 +51,7 @@ function ReadOnlyDay({ day, latest, bodyweight }: { day: PlanDay; latest: Latest
               const v = viewOf(e, latest, bodyweight);
               return (
                 <li key={i} className="px-3 py-2 text-sm">
-                  <span className="font-semibold">{e.label}</span>
+                  <span className="font-semibold">{s === "accessory" && items.length > 1 ? `${i + 1}. ${e.label}` : e.label}</span>
                   {(hasDose(e) || v.pctLabel) && (
                     <span className="text-muted">
                       {" "}
