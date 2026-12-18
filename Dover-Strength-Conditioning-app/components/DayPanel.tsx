@@ -16,6 +16,8 @@ const PLAN_DAYS = phaseCal.days as unknown as Record<string, [string, PlanKind]>
 const PLAN_PHASES = phaseCal.phases as unknown as Record<string, { label: string; color: string }>;
 const CLOSED_DAYS = new Set(phaseCal.closed as string[]);
 const SINGLE_DAYS = new Set(phaseCal.single as string[]);
+// Scheduled sessions that did not run (date -> reason), e.g. Fri Dec 11, 2026 (wrestling tournament).
+const CANCELLED = ((phaseCal as any).cancelled ?? {}) as Record<string, string>;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const SECTION_LABEL: Record<PlanSection, string> = { warmup: "Warm-up", main: "Main work", accessory: "Accessory", finisher: "Finisher" };
 
@@ -110,7 +112,9 @@ export default async function DayPanel({ iso, user }: { iso: string; user: DayPa
     const period = getPeriod(at.trackKey, at.week);
     heading = `${track?.name ?? at.trackKey} · ${period?.label ?? `Week ${at.week}`}`;
 
-    if (at.trackKey === "phase0") {
+    if (CANCELLED[iso]) {
+      body = <p className="text-sm text-muted">{CANCELLED[iso]}</p>;
+    } else if (at.trackKey === "phase0") {
       const w = PHASE0_WEEKS[at.week - 1];
       const label = `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8))}`;
       const d = w?.days.find((x) => x.day.endsWith(label));

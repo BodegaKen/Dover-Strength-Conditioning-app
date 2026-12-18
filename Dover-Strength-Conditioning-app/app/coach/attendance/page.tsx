@@ -256,9 +256,15 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
       const w = PHASE0_WEEKS[i - 1];
       if (!w) return [];
       const year = w.dates.match(/(\d{4})$/)?.[1];
-      return w.days.map((d) => {
+      const cancelled = ((phaseCal as any).cancelled ?? {}) as Record<string, string>;
+      const isoOf = (day: string) => {
+        const m = day.match(/^(\w+),\s+([A-Z][a-z]{2}) (\d{1,2})$/);
+        return year && m && MONTH[m[2]] ? `${year}-${pad(MONTH[m[2]])}-${pad(Number(m[3]))}` : null;
+      };
+      // A cancelled session (e.g. Fri Dec 11, wrestling tournament) is not one of the week's sessions.
+      return w.days.filter((d) => { const iso = isoOf(d.day); return !(iso && cancelled[iso]); }).map((d) => {
         const m = d.day.match(/^(\w+),\s+([A-Z][a-z]{2}) (\d{1,2})$/);
-        const iso = year && m && MONTH[m[2]] ? `${year}-${pad(MONTH[m[2]])}-${pad(Number(m[3]))}` : null;
+        const iso = isoOf(d.day);
         const mark = iso ? markKey.get(`${a.id}|${iso}`) : undefined;
         const home = m ? homeDoneSession.has(`${a.id}|phase0|${i}|${m[1]}`) : false;
         return { label: m ? m[1].slice(0, 3) : d.day, title: d.day + (mark === false ? " (marked absent)" : mark === true ? " (marked present)" : home ? " (done at home)" : ""), state: mark === true || (mark !== false && home) ? "done" : "none" } as Chip;

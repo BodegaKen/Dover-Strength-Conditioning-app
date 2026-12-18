@@ -1,6 +1,6 @@
 {
  "updated": "2026-11-21",
- "note": "Dates only, from the lifting-phase calendar (DPS 2026-27). s = scheduled session, t = max-test day, o = optional session, c = only if school is open that day (district emergency make-up day). Phase 4 (in-season), the Camp Bridge and the blackout week are not listed because their dates are not set. closed = no school for students (district closures and staff in-service days); single = single-session day for students. Nov 19-20 and 23-24 are single-session for PK-8 only, so they are not listed.",
+ "note": "Dates only, from the lifting-phase calendar (DPS 2026-27). s = scheduled session, t = max-test day, o = optional session, c = only if school is open that day (district emergency make-up day). Phase 4 (in-season), the Camp Bridge and the blackout week are not listed because their dates are not set. closed = no school for students (district closures and staff in-service days); single = single-session day for students. Nov 19-20 and 23-24 are single-session for PK-8 only, so they are not listed. cancelled = a scheduled session that did not run (date -> reason); it is not counted as a session.",
  "phases": {
   "prep": {
    "label": "Pre-Testing Prep",
@@ -49,10 +49,6 @@
    "o"
   ],
   "2026-12-10": [
-   "prep",
-   "o"
-  ],
-  "2026-12-11": [
    "prep",
    "o"
   ],
@@ -524,5 +520,8 @@
   "2027-04-09",
   "2027-06-16",
   "2027-06-17"
- ]
+ ],
+ "cancelled": {
+  "2026-12-11": "Lifting cancelled: wrestling tournament."
+ }
 }
