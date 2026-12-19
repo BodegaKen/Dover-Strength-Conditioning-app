@@ -90,20 +90,44 @@ const P3: Record<number, WeekInfo> = {
   6: { dates: "Jul 26-29, 2027" },
 };
 
-// Phase 2-3 Bridge 2027: one session per date (period index = session), Tuesdays Track Day 1 and Fridays Track
-// Day 2, matching data/program-data.json bridge_2_3 sessions (dateHint) and the Phase 2 Coaching Copy. May 28 and
-// Jun 1 are bonus dates that run only if the district uses its emergency days.
-const BRIDGE: Record<number, { iso: string; dates: string; day: "Track Day 1" | "Track Day 2"; note?: string }> = {
-  1: { iso: "2027-05-25", dates: "Tue May 25, 2027", day: "Track Day 1" },
-  2: { iso: "2027-05-28", dates: "Fri May 28, 2027", day: "Track Day 2", note: "Bonus session: runs only if the school uses its emergency days." },
-  3: { iso: "2027-06-01", dates: "Tue Jun 1, 2027", day: "Track Day 1", note: "Bonus session: runs only if the school uses its emergency days." },
-  4: { iso: "2027-06-04", dates: "Fri Jun 4, 2027", day: "Track Day 2" },
-  5: { iso: "2027-06-08", dates: "Tue Jun 8, 2027", day: "Track Day 1" },
-  6: { iso: "2027-06-11", dates: "Fri Jun 11, 2027", day: "Track Day 2" },
-  7: { iso: "2027-06-15", dates: "Tue Jun 15, 2027", day: "Track Day 1" },
+// Phase 2-3 Bridge 2027 = Phase 2 Weeks 12-15 (period 1-4), matching data/program-data.json bridge_2_3 and the
+// Phase 2 Coaching Copy. Standard 4-day athletes run Days A-D (Week 13: Memorial Day moves Day A to Tuesday and
+// Day B to Wednesday, below in DAY_ON_DATE); Multi-Sport athletes run Tuesdays (Multi-Sport Day 1) and Fridays
+// (Multi-Sport Day 2). May 27, May 28 and Jun 1 are contingent emergency days.
+const EMERGENCY = "is a contingent emergency day - closed by default. Plan on training; if it's closed, skip it.";
+const BRIDGE: Record<number, WeekInfo> = {
+  1: {
+    dates: "May 24-28, 2027",
+    note: "Phase 2-3 Bridge: Week 11's sessions and loads, held.",
+    dayNotes: {
+      Thursday: `Thu May 27 ${EMERGENCY}`,
+      Friday: `Fri May 28 ${EMERGENCY}`,
+      "Multi-Sport Day 2": `Fri May 28 ${EMERGENCY}`,
+    },
+  },
+  2: {
+    dates: "May 31-Jun 4, 2027",
+    note: "No school Mon May 31 (Memorial Day).",
+    dayNotes: {
+      Monday: `No school Mon May 31 (Memorial Day). Do this day (Day A, Back Squat) on Tuesday, Jun 1. Tue Jun 1 ${EMERGENCY}`,
+      Tuesday: "Do this day (Day B, Bench Press) on Wednesday, Jun 2.",
+      "Multi-Sport Day 1": `Tue Jun 1 ${EMERGENCY}`,
+    },
+  },
+  3: { dates: "Jun 7-11, 2027" },
+  4: { dates: "Jun 14-15, 2027", note: "Last Bridge week: 78% x3. Tue Jun 15 is the last session before Phase 3's Test Week (Mon Jun 21)." },
 };
-const BRIDGE_DAY_ON: Record<string, string> = Object.fromEntries(Object.values(BRIDGE).map((b) => [b.iso, b.day]));
-export const BRIDGE_DATES = BRIDGE;
+// Multi-Sport athletes' Bridge days by date (Tuesdays Day 1, Fridays Day 2).
+const BRIDGE_MS_DAY_ON: Record<string, string> = {
+  "2027-05-25": "Multi-Sport Day 1",
+  "2027-05-28": "Multi-Sport Day 2",
+  "2027-06-01": "Multi-Sport Day 1",
+  "2027-06-04": "Multi-Sport Day 2",
+  "2027-06-08": "Multi-Sport Day 1",
+  "2027-06-11": "Multi-Sport Day 2",
+  "2027-06-15": "Multi-Sport Day 1",
+};
+export const BRIDGE_WEEKS = BRIDGE;
 
 export function weekInfo(trackKey: string, week: number): WeekInfo | null {
   if (trackKey === "phase0") {
@@ -113,10 +137,7 @@ export function weekInfo(trackKey: string, week: number): WeekInfo | null {
   if (trackKey === "phase1") return P1[week] ?? null;
   if (trackKey === "phase2") return P2[week] ?? null;
   if (trackKey === "phase3") return P3[week] ?? null;
-  if (trackKey === "bridge_2_3") {
-    const b = BRIDGE[week];
-    return b ? { dates: b.dates, note: b.note } : null;
-  }
+  if (trackKey === "bridge_2_3") return BRIDGE[week] ?? null;
   return null;
 }
 
@@ -125,10 +146,6 @@ const MONTH_NUM: Record<string, number> = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May:
 // ISO start/end dates of a week, parsed from its display string ("Jan 11-15, 2027", "Jun 28-Jul 1, 2027",
 // "Oct 26 - Nov 1, 2026"). Null when the week has no dates (e.g. in-season weeks).
 export function weekRangeISO(trackKey: string, week: number): { start: string; end: string } | null {
-  if (trackKey === "bridge_2_3") {
-    const b = BRIDGE[week];
-    return b ? { start: b.iso, end: b.iso } : null; // a Bridge "week" is its one session date
-  }
   const info = weekInfo(trackKey, week);
   if (!info) return null;
   const m = info.dates.match(/^([A-Z][a-z]{2}) (\d{1,2})\s*-\s*(?:([A-Z][a-z]{2}) )?(\d{1,2}), (\d{4})$/);
@@ -174,9 +191,14 @@ const DAY_ON_DATE: Record<string, string | null> = {
   "2027-02-16": "Monday",
   "2027-02-17": "Tuesday",
   "2027-03-26": null, // First Spring Break day: Day D is skipped
+  "2027-05-31": null, // Memorial Day (Bridge Week 13): Day A moves to Tuesday
+  "2027-06-01": "Monday",
+  "2027-06-02": "Tuesday",
 };
 
-export function planDayForDate(iso: string, weekday: string): string | null {
-  if (iso in BRIDGE_DAY_ON) return BRIDGE_DAY_ON[iso]; // Bridge days are named Track Day 1 / 2, not weekdays
+// variant: the athlete's training track. In the Phase 2-3 Bridge, Multi-Sport athletes' days are named
+// Multi-Sport Day 1 / 2 and fall on Tuesdays and Fridays only; everyone else (and the default) follows the weekday.
+export function planDayForDate(iso: string, weekday: string, variant?: string | null): string | null {
+  if (variant === "MULTI_SPORT" && weekForDate(iso)?.trackKey === "bridge_2_3") return BRIDGE_MS_DAY_ON[iso] ?? null;
   return iso in DAY_ON_DATE ? DAY_ON_DATE[iso] : weekday;
 }

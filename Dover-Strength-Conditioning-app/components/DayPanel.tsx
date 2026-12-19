@@ -100,7 +100,9 @@ export default async function DayPanel({ iso, user }: { iso: string; user: DayPa
   const closed = CLOSED_DAYS.has(iso);
   const single = SINGLE_DAYS.has(iso);
   const at = weekForDate(iso);
-  const dayName = at ? planDayForDate(iso, weekday) : null;
+  const dayName = at ? planDayForDate(iso, weekday, user?.trainingTrack) : null;
+  // Phase 2-3 Bridge, coach view: the Multi-Sport version on the dates it runs, under the standard day.
+  const msDayName = at?.trackKey === "bridge_2_3" && !user ? planDayForDate(iso, weekday, "MULTI_SPORT") : null;
   const info = at ? weekInfo(at.trackKey, at.week) : null;
   const dayNote = at ? info?.dayNotes?.[dayName ?? weekday] : undefined;
 
@@ -170,12 +172,24 @@ export default async function DayPanel({ iso, user }: { iso: string; user: DayPa
         position: user?.position,
       }).filter((d) => !d.isTest);
       const day = planDays.find((d) => d.day === dayName);
+      const msDay = msDayName
+        ? buildPlanDays({ trackKey: at.trackKey, period, variant: "MULTI_SPORT", pullupMode: "BODYWEIGHT", position: null }).find((d) => d.day === msDayName)
+        : undefined;
+      const msNote = msDayName ? info?.dayNotes?.[msDayName] : undefined;
       if (!day) {
         body = <p className="text-sm text-muted">No barbell session is scheduled on this date.</p>;
       } else {
         body = (
           <div className="flex flex-col gap-2">
+            {msDay && <div className="text-xs uppercase tracking-wide font-semibold text-accent">Standard 4-day athletes</div>}
             <ReadOnlyDay day={day} latest={{}} bodyweight={null} />
+            {msDay && (
+              <>
+                <div className="text-xs uppercase tracking-wide font-semibold text-accent mt-2">Multi-Sport athletes: {msDay.day}</div>
+                {msNote && <div className="text-sm rounded-md border border-warning bg-warning-bg px-3 py-2">{msNote}</div>}
+                <ReadOnlyDay day={msDay} latest={{}} bodyweight={null} />
+              </>
+            )}
             <p className="text-xs text-muted">
               {user
                 ? "Percentages only. Your weights and logging are on the This Week tab."

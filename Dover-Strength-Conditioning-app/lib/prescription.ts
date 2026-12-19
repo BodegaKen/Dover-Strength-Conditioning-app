@@ -15,6 +15,8 @@ export type RawLift = {
   // Pull-up only: structured version of the prose in `scheme`, one per track.
   weightedPlan?: { sets: number; reps: string; pctE1RM?: number; atTestedWeight?: boolean };
   bodyweightPlan?: { sets: number; reps: string };
+  // Phase 2-3 Bridge only: what Multi-Sport athletes do differently that week (e.g. a re-entry load).
+  multiSport?: { pctE1RM?: number; note?: string };
 };
 
 export type Period = {

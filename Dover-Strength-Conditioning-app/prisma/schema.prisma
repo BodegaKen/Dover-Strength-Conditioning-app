@@ -110,7 +110,7 @@ model SetLog {
   date        String   // ISO yyyy-mm-dd the work was actually performed
   trackKey    String   // e.g. "phase1"
   week        Int
-  planDay     String   // "Monday", "Track Day 1", "GD-4 (Lift Day 1)", "Session"
+  planDay     String   // "Monday", "Multi-Sport Day 1", "GD-4 (Lift Day 1)", "Session"
   variant     String   @default("FULL")       // "FULL" | "MULTI_SPORT"
   pullupMode  String   @default("BODYWEIGHT") // "BODYWEIGHT" | "WEIGHTED"
   lift        String   // "squat" | "bench" | "deadlift" | "ohp" | "pullup"
@@ -183,7 +183,7 @@ model HomeLog {
   date        String   // ISO yyyy-mm-dd the work was actually done
   trackKey    String   // "phase1" | "phase2"
   week        Int
-  planDay     String   // "Monday", "Track Day 1", ...
+  planDay     String   // "Monday", "Multi-Sport Day 1", ...
   version     String   // "DUMBBELL" | "BODYWEIGHT"
   item        String   // the station's storage key
   setNumber   Int

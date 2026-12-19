@@ -530,34 +530,90 @@
   },
   "Phase 2–3 Bridge": {
    "name": "Phase 2–3 Bridge",
-   "dates": "Tue May 25 - Tue Jun 15, 2027",
-   "dateNote": "Tuesday and Friday. Five confirmed dates: May 25, Jun 4, Jun 8, Jun 11, Jun 15. May 28 and Jun 1 are bonus dates that only happen if the district uses its emergency school days. Test Week opens Mon Jun 21, six days after the last session.",
+   "dates": "Mon May 24 - Tue Jun 15, 2027",
+   "dateNote": "Two versions. Standard 4-day athletes: Phase 2 Weeks 12-15, Mon/Tue/Thu/Fri. Multi-Sport athletes: Tuesdays and Fridays. Mon May 31 is Memorial Day. May 27, May 28 and Jun 1 are contingent emergency days: plan on training, skip if closed. No sessions Jun 16-17. Test Week opens Mon Jun 21, six days after the last session.",
    "facts": [
     {
      "label": "Length",
-     "value": "3 weeks, 5 confirmed sessions (7 if both bonus dates run)"
+     "value": "About 3.5 weeks: Phase 2 Weeks 12-15 (Week 15 is Mon Jun 14 and Tue Jun 15 only)"
     },
     {
      "label": "Sessions",
-     "value": "2 a week: Tuesday (Track Day 1) and Friday (Track Day 2), about 55-65 min each"
+     "value": "Standard 4-day: up to 4 a week (Days A-D). Multi-Sport: 2 a week, Tuesday (Multi-Sport Day 1) and Friday (Multi-Sport Day 2)"
     },
     {
      "label": "Who",
-     "value": "Voluntary and coach-judged, same as the Multi-Sport Maintenance Track. Spring-sport athletes already on the track simply keep going."
+     "value": "Voluntary and coach-judged. Each athlete stays on the version they trained in Phase 2."
     },
     {
      "label": "Goal",
-     "value": "Close the 4.5-week gap so nobody goes cold into Test Week sprinting. A cold-start safety measure, not a strength builder."
+     "value": "Close the 4.5-week gap so nobody goes cold into Test Week sprinting. Week 11's loads held, no new maxes."
     }
    ],
    "keyDates": [
-    "Memorial Day (Mon May 31) and graduation (Thu Jun 17) are why it runs Tuesday/Friday instead of Monday/Thursday.",
-    "Loads are held at Phase 2 Week 11's level. Jun 4 and Jun 8 run at 78% e1RM because each follows about two weeks since that lift was last trained."
+    "Loads: Strength Lane 86% e1RM x3 (Week 11's numbers), CAT Bench 70%, jumps 30-40%. Week 15 (Jun 14-15) is lighter at 78% x3.",
+    "Re-entry rule: a lift last trained 10 or more days ago runs its first Bridge session at 78% x3. In a normal year that is Jun 3-4 and the Jun 7 squat (standard) and Jun 4 and Jun 8 (Multi-Sport).",
+    "Week 13: Memorial Day (Mon May 31) moves Day A to Tue Jun 1 and Day B to Wed Jun 2, with one Nordic session that week (Day C)."
    ],
-   "weeksTitle": "The weekly pattern",
+   "weeksTitle": "The two weekly patterns",
    "weeks": [
     {
-     "label": "Weekly pattern",
+     "label": "Standard 4-day (Phase 2 Weeks 12-15)",
+     "days": [
+      {
+       "day": "Mon",
+       "kind": "lift",
+       "title": "Day A - Squat",
+       "lines": [
+        "NMT warm-up",
+        "Back Squat, then Trap Bar Jump Squat 5 x 3",
+        "Circuit, as in Week 11",
+        "Finisher: shoulder health, Nordic"
+       ]
+      },
+      {
+       "day": "Tue",
+       "kind": "lift",
+       "title": "Day B - Push",
+       "lines": [
+        "NMT warm-up",
+        "Bench Press, then CAT Bench Press 5 x 3",
+        "Circuit, as in Week 11",
+        "Finisher: shoulder health"
+       ]
+      },
+      {
+       "day": "Wed",
+       "kind": "rest",
+       "title": "Open",
+       "lines": []
+      },
+      {
+       "day": "Thu",
+       "kind": "lift",
+       "title": "Day C - Hinge",
+       "lines": [
+        "NMT warm-up",
+        "Romanian Deadlift, then Trap Bar Jump Shrug 5 x 3",
+        "Circuit, as in Week 11",
+        "Finisher: shoulder health, Nordic"
+       ]
+      },
+      {
+       "day": "Fri",
+       "kind": "lift",
+       "title": "Day D - Pull / Press / Rotational",
+       "lines": [
+        "NMT warm-up",
+        "Pull-up (weighted or bodyweight track), rotational power 4 x 5 per side",
+        "Barbell Overhead Press",
+        "Finisher: shoulder health"
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Multi-Sport (Tuesday/Friday)",
      "days": [
       {
        "day": "Mon",
@@ -568,7 +624,7 @@
       {
        "day": "Tue",
        "kind": "lift",
-       "title": "Track Day 1 - Squat + Push",
+       "title": "Multi-Sport Day 1 - Squat + Push",
        "lines": [
         "NMT warm-up",
         "Back Squat, then Trap Bar Jump Squat 5 x 3",
@@ -591,7 +647,7 @@
       {
        "day": "Fri",
        "kind": "lift",
-       "title": "Track Day 2 - Hinge + Pull",
+       "title": "Multi-Sport Day 2 - Hinge + Pull",
        "lines": [
         "NMT warm-up",
         "Romanian Deadlift, then Trap Bar Jump Shrug 5 x 3",

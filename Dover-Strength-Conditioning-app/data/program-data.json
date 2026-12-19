@@ -1595,26 +1595,33 @@
     "bridges": [
       {
         "key": "bridge_2_3",
-        "name": "Phase 2 to 3 Bridge (Multi-Sport Maintenance Track continuation, May 25 - June 15)",
-        "description": "Continues Phase 2's Multi-Sport Maintenance Track on a Tuesday/Friday pattern (Tuesdays Track Day 1: Squat + Bench; Fridays Track Day 2: Romanian Deadlift + Pull-up), at Week 11's load, with re-entry dips on Fri June 4 and Tue June 8. Closes the gap before Phase 3's Test Week (about 6 days, down from 4.5 weeks unbridged).",
-        "sessions": [
+        "name": "Phase 2 to 3 Bridge (May 24 - June 15)",
+        "description": "Phase 2 Weeks 12-15, at Week 11's loads. Standard 4-day athletes run the normal Phase 2 week (Day A Squat, Day B Push, Day C Hinge with the Romanian Deadlift, Day D Pull-up + Overhead Press). Multi-Sport athletes run Tuesdays (Multi-Sport Day 1: Squat + Bench) and Fridays (Multi-Sport Day 2: Romanian Deadlift + Pull-up). Re-entry rule: a lift last trained 10 or more days ago runs its first Bridge session at 78% e1RM x3. Week 15 (Jun 14-15) is lighter at 78% x3. Closes the gap before Phase 3's Test Week (about 6 days, down from 4.5 weeks unbridged).",
+        "notEncoded": [
+          "Warm-up, ramp, Power Lane, accessory circuit, finisher and Nordic come from the Phase 2 Week 11 code (lib/plan.ts, lib/sessionContent.ts), not from this data. Multi-Sport athletes get the Multi-Sport track days.",
+          "The 78% rows are where the re-entry rule lands in a normal year (the contingent days May 27, May 28 and Jun 1 closed). The rule is asked of the athlete, not detected by the app."
+        ],
+        "weeks": [
           {
-            "date": "May 25",
-            "label": "Track Day 1 - Tue May 25",
+            "week": 12,
+            "label": "Week 12",
+            "date": "May 24-28",
             "lifts": {
               "squat": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Week 11's numbers: 86% x3. If you did not squat on Monday, May 17, do 78% x3 today."
+                "note": "Week 11's numbers: 86% x3. If you did not squat on Monday, May 17, do 78% x3 today.",
+                "day": "Monday"
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Week 11's numbers: 86% x3.",
+                "note": "Week 11's numbers: 86% x3. If it has been 10 or more days since you last did this lift, do 78% x3 today.",
+                "day": "Tuesday",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
@@ -1622,30 +1629,26 @@
                   "note": "CAT Bench Press stays at 70% e1RM every Bridge session."
                 }
               },
-              "ohp": {
-                "sets": 2,
-                "reps": "10-12",
-                "pctE1RM": null,
-                "mode": "fixed_touch",
-                "note": "Light dumbbell Overhead Press touch, 2 x 10-12 at a found weight, in the Track Day 1 finisher."
-              }
-            }
-          },
-          {
-            "date": "May 28",
-            "label": "Track Day 2 - Fri May 28 (bonus)",
-            "lifts": {
               "deadlift": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Week 11's numbers: 86% x3. Bonus session: runs only if the school uses its emergency days."
+                "note": "Week 11's numbers: 86% x3. If it has been 10 or more days since you last did this lift, do 78% x3 today.",
+                "day": "Thursday"
+              },
+              "ohp": {
+                "sets": 3,
+                "reps": 3,
+                "pctE1RM": 86,
+                "mode": "maintenance",
+                "note": "Week 11's numbers: 86% x3. If it has been 10 or more days since you last did this lift, do 78% x3 today.",
+                "day": "Friday"
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
-                "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM. Bodyweight/Assisted: 4 sets x max reps.",
-                "note": "Weighted track: Week 11's numbers, 86% x3. Bonus session: runs only if the school uses its emergency days.",
+                "note": "Weighted track: Week 11's numbers, 86% x3. If it has been 10 or more days since you last did this lift, do 78% x3 today.",
+                "day": "Friday",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
@@ -1659,22 +1662,25 @@
             }
           },
           {
-            "date": "June 1",
-            "label": "Track Day 1 - Tue Jun 1 (bonus)",
+            "week": 13,
+            "label": "Week 13",
+            "date": "May 31-Jun 4",
             "lifts": {
               "squat": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Week 11's numbers: 86% x3. Bonus session: runs only if the school uses its emergency days."
+                "note": "Week 11's numbers: 86% x3. If it has been 10 or more days since you last did this lift, do 78% x3 today.",
+                "day": "Monday"
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Week 11's numbers: 86% x3. Bonus session: runs only if the school uses its emergency days.",
+                "note": "Week 11's numbers: 86% x3. If it has been 10 or more days since you last did this lift, do 78% x3 today.",
+                "day": "Tuesday",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
@@ -1682,30 +1688,26 @@
                   "note": "CAT Bench Press stays at 70% e1RM every Bridge session."
                 }
               },
-              "ohp": {
-                "sets": 2,
-                "reps": "10-12",
-                "pctE1RM": null,
-                "mode": "fixed_touch",
-                "note": "Light dumbbell Overhead Press touch, 2 x 10-12 at a found weight, in the Track Day 1 finisher."
-              }
-            }
-          },
-          {
-            "date": "June 4",
-            "label": "Track Day 2 - Fri Jun 4 (re-entry session)",
-            "lifts": {
               "deadlift": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 78,
                 "mode": "maintenance",
-                "note": "Re-entry session: 78% x3 today."
+                "note": "Re-entry session: 78% x3 today.",
+                "day": "Thursday"
+              },
+              "ohp": {
+                "sets": 3,
+                "reps": 3,
+                "pctE1RM": 78,
+                "mode": "maintenance",
+                "note": "Re-entry session: 78% x3 today.",
+                "day": "Friday"
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
-                "scheme": "Weighted track: 3 sets x 3 @ 78% of tested weighted e1RM. Bodyweight/Assisted: 4 sets x max reps.",
                 "note": "Weighted track: re-entry session, 78% x3 today.",
+                "day": "Friday",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
@@ -1719,53 +1721,56 @@
             }
           },
           {
-            "date": "June 8",
-            "label": "Track Day 1 - Tue Jun 8 (re-entry session)",
+            "week": 14,
+            "label": "Week 14",
+            "date": "Jun 7-11",
             "lifts": {
               "squat": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 78,
                 "mode": "maintenance",
-                "note": "Re-entry session: 78% x3 today."
+                "note": "Re-entry session: 78% x3 today.",
+                "day": "Monday"
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
-                "pctE1RM": 78,
+                "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Re-entry session: 78% x3 today.",
+                "note": "Week 11's numbers: 86% x3. If it has been 10 or more days since you last did this lift, do 78% x3 today.",
+                "day": "Tuesday",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
                   "pctE1RM": 70,
                   "note": "CAT Bench Press stays at 70% e1RM every Bridge session."
+                },
+                "multiSport": {
+                  "pctE1RM": 78,
+                  "note": "Re-entry session: 78% x3 today."
                 }
               },
-              "ohp": {
-                "sets": 2,
-                "reps": "10-12",
-                "pctE1RM": null,
-                "mode": "fixed_touch",
-                "note": "Light dumbbell Overhead Press touch, 2 x 10-12 at a found weight, in the Track Day 1 finisher."
-              }
-            }
-          },
-          {
-            "date": "June 11",
-            "label": "Track Day 2 - Fri Jun 11",
-            "lifts": {
               "deadlift": {
                 "sets": 3,
                 "reps": 3,
                 "pctE1RM": 86,
                 "mode": "maintenance",
-                "note": "Week 11's numbers: 86% x3."
+                "note": "Week 11's numbers: 86% x3. If it has been 10 or more days since you last did this lift, do 78% x3 today.",
+                "day": "Thursday"
+              },
+              "ohp": {
+                "sets": 3,
+                "reps": 3,
+                "pctE1RM": 86,
+                "mode": "maintenance",
+                "note": "Week 11's numbers: 86% x3. If it has been 10 or more days since you last did this lift, do 78% x3 today.",
+                "day": "Friday"
               },
               "pullup": {
                 "mode": "weighted|bodyweight",
-                "scheme": "Weighted track: 3 sets x 3 @ 86% of tested weighted e1RM. Bodyweight/Assisted: 4 sets x max reps.",
-                "note": "Weighted track: Week 11's numbers, 86% x3.",
+                "note": "Weighted track: Week 11's numbers, 86% x3. If it has been 10 or more days since you last did this lift, do 78% x3 today.",
+                "day": "Friday",
                 "weightedPlan": {
                   "sets": 3,
                   "reps": "3",
@@ -1779,41 +1784,34 @@
             }
           },
           {
-            "date": "June 15",
-            "label": "Track Day 1 - Tue Jun 15 (last Bridge session)",
+            "week": 15,
+            "label": "Week 15",
+            "date": "Jun 14-15",
             "lifts": {
               "squat": {
                 "sets": 3,
                 "reps": 3,
-                "pctE1RM": 86,
+                "pctE1RM": 78,
                 "mode": "maintenance",
-                "note": "Week 11's numbers: 86% x3."
+                "note": "Last Bridge week: 78% x3 today.",
+                "day": "Monday"
               },
               "bench": {
                 "sets": 3,
                 "reps": 3,
-                "pctE1RM": 86,
+                "pctE1RM": 78,
                 "mode": "maintenance",
-                "note": "Week 11's numbers: 86% x3.",
+                "note": "Last Bridge week: 78% x3 today.",
+                "day": "Tuesday",
                 "powerLaneCAT": {
                   "sets": 5,
                   "reps": 3,
                   "pctE1RM": 70,
                   "note": "CAT Bench Press stays at 70% e1RM every Bridge session."
                 }
-              },
-              "ohp": {
-                "sets": 2,
-                "reps": "10-12",
-                "pctE1RM": null,
-                "mode": "fixed_touch",
-                "note": "Light dumbbell Overhead Press touch, 2 x 10-12 at a found weight, in the Track Day 1 finisher."
               }
             }
           }
-        ],
-        "notEncoded": [
-          "Nordic hamstring lower, shoulder-health finisher and NMT warm-up come from the Multi-Sport track code (lib/plan.ts, lib/sessionContent.ts), not from this data."
         ]
       },
       {

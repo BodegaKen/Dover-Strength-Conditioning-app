@@ -47,14 +47,15 @@ export function nextRollCallDate(date: string, dir: 1 | -1): string | null {
 }
 
 // The date a weekday-named plan day actually runs in a week, following closure moves (MLK Day etc. move
-// Monday's Day A to Tuesday). Null for days not named for a weekday (Multi-Sport "Track Day 1") or not run.
+// Monday's Day A to Tuesday). Null for days not named for a weekday (Phase 1-2 Multi-Sport "Multi-Sport Day 1")
+// or not run. In the Phase 2-3 Bridge the Multi-Sport days have dates (Tuesdays and Fridays).
 export function dateOfPlanDay(trackKey: string, week: number, planDay: string): string | null {
   const rng = weekRangeISO(trackKey, week);
   if (!rng) return null;
   for (let i = 0; i < 7; i++) {
     const d = addDaysISO(rng.start, i);
     if (d > rng.end) break;
-    if (planDayForDate(d, weekdayOf(d)) === planDay) return d;
+    if (planDayForDate(d, weekdayOf(d)) === planDay || planDayForDate(d, weekdayOf(d), "MULTI_SPORT") === planDay) return d;
   }
   return null;
 }

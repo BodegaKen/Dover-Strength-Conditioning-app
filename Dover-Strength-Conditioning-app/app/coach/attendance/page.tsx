@@ -72,7 +72,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
     if (!e.trackKey || e.week == null || !e.planDay) return false;
     const sched = dateOfPlanDay(e.trackKey, e.week, e.planDay);
     if (sched) return presentOn.has(`${athleteId}|${sched}`);
-    // Multi-Sport "Track Day 1/2" have no fixed weekday: covered if the player was tapped Present that week.
+    // Phase 1-2 Multi-Sport days have no fixed weekday: covered if the player was tapped Present that week.
     const rng = weekRangeISO(e.trackKey, e.week);
     if (!rng) return false;
     for (let k = 0; k < 7; k++) {
@@ -290,7 +290,7 @@ export default async function AttendancePage({ searchParams: searchParamsP }: { 
       days = [];
     }
     const mine = rowsByAthleteWeek.get(`${a.id}|${i}`) ?? [];
-    // Present marks this week on scheduled dates, for plan days not tied to a weekday (Multi-Sport "Track Day 1/2"):
+    // Present marks this week on scheduled dates, for plan days not tied to a weekday (Phase 1-2 Multi-Sport days):
     // the n-th such day counts as done once the athlete has n Present marks in the week.
     const wk = weekRangeISO(logKey, i);
     let floatingPresent = 0;
